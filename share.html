@@ -5,35 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>แชร์ข้อมูลเวรพยาบาลตรวจการ</title>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="flex-lux.js"></script>
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Sarabun", "Noto Sans Thai", sans-serif;
-    background: #F8FAFC; color: #0F172A;
+    background: radial-gradient(circle at 50% 30%, #18265F 0%, #0F1B4C 70%); color: #FAF5E8;
   }
   .card {
     max-width: 360px; width: calc(100% - 32px); padding: 28px 24px;
-    background: #FFFFFF; border-radius: 20px; box-shadow: 0 4px 20px rgba(15,23,42,0.08);
-    text-align: center;
+    background: transparent; border: 2px solid #D4AF37; border-radius: 18px; text-align: center;
+    box-shadow: inset 0 0 0 4px #0F1B4C, inset 0 0 0 5px #9C7A2E, 0 18px 40px rgba(0,0,0,0.35);
   }
-  h1 { font-size: 18px; margin: 0 0 6px; }
-  .sub { font-size: 13px; color: #64748B; margin-bottom: 20px; }
+  h1 { font-size: 18px; margin: 0 0 6px; color: #D4AF37; }
+  .sub { font-size: 13px; color: #EBD28C; margin-bottom: 20px; }
   .spinner {
     width: 36px; height: 36px; margin: 8px auto 16px;
-    border: 3px solid #E2E8F0; border-top-color: #0EA5E9; border-radius: 50%;
+    border: 3px solid rgba(235,210,140,0.25); border-top-color: #D4AF37; border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   button {
     width: 100%; padding: 14px; border: 0; border-radius: 12px;
     font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px;
-    background: #0EA5E9; color: #fff;
+    background: linear-gradient(90deg, #9C7A2E, #EBD28C, #9C7A2E); color: #0F1B4C;
   }
-  button.ghost { background: #E2E8F0; color: #0F172A; }
-  .msg-ok  { color: #16A34A; font-size: 14px; margin-top: 10px; }
-  .msg-err { color: #DC2626; font-size: 14px; margin-top: 10px; }
+  button.ghost { background: rgba(250,245,232,0.12); color: #FAF5E8; border: 1px solid #9C7A2E; }
+  .msg-ok  { color: #86EFAC; font-size: 14px; margin-top: 10px; }
+  .msg-err { color: #FCA5A5; font-size: 14px; margin-top: 10px; }
   .hidden { display: none; }
 </style>
 </head>
@@ -80,12 +81,54 @@
     return json.data; // Flex Message JSON สำเร็จรูปจาก Apps Script
   }
 
+  // รูปประจำตัวพยาบาลตรวจการทุกคน (ชีต Sup คอลัมน์ pIC) จากส่วนเสริม SupExt.gs
+  async function fetchSupPics() {
+    try {
+      const res = await fetch(GAS_ENDPOINT + '?action=supPics');
+      const json = await res.json();
+      return (json && json.success && Array.isArray(json.data)) ? json.data : [];
+    } catch (e) { return []; }
+  }
+
+  async function lineProfilePic() {
+    try { const p = await liff.getProfile(); return p.pictureUrl || ''; } catch (e) { return ''; }
+  }
+
+  // แปลงการ์ดเดิมจากเซิร์ฟเวอร์ เป็นการ์ดตั๋วหรูโทนกรมท่า-ทอง พร้อมรูปผู้รายงาน (ถ้าแปลงไม่ได้ ใช้การ์ดเดิม)
+  function toLuxFlex(oldFlex, mode, pics, profilePic) {
+    try {
+      if (!window.SupFlex) return oldFlex;
+      const p = SupFlex.parseLegacyFlex(oldFlex);
+      if (!p.items.length) return oldFlex;
+      const items = SupFlex.normalizeItems(p.items);
+      const sup = SupFlex.supervisorFromItems(items);
+      const key = String(sup || '').replace(/\s+/g, '');
+      const hit = key ? (pics.find(x => String(x.name).replace(/\s+/g, '') === key)
+                      || pics.find(x => { const n = String(x.name).replace(/\s+/g, ''); return n && (n.includes(key) || key.includes(n)); })) : null;
+      return SupFlex.build({
+        altText: p.altText || modeLabel(mode),
+        title: p.title || modeLabel(mode),
+        subtitle: p.subtitle,
+        eyebrow: mode === 'report' ? 'D A I L Y   R E P O R T' : 'S U P E R V I S O R   O N   D U T Y',
+        items: items,
+        reporterName: sup,
+        photoUrl: (hit && hit.pic) || profilePic || '',
+        footerUri: p.footerUri || ('https://liff.line.me/' + LIFF_ID + '?mode=' + encodeURIComponent(mode)),
+        footerLabel: '🔗 แชร์ต่อในไลน์'
+      });
+    } catch (e) {
+      console.error('[toLuxFlex]', e);
+      return oldFlex;
+    }
+  }
+
   async function autoShare() {
     const mode = getMode();
     $('period').textContent = modeLabel(mode);
 
     try {
-      const flex = await fetchFlex(mode);
+      const [oldFlex, pics, profilePic] = await Promise.all([fetchFlex(mode), fetchSupPics(), lineProfilePic()]);
+      const flex = toLuxFlex(oldFlex, mode, pics, profilePic);
       $('title').textContent = 'เลือกผู้รับ...';
 
       if (!liff.isApiAvailable('shareTargetPicker')) {
