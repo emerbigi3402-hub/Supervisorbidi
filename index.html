@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="flex-lux.js"></script>
   <style>
     /* ========== 🔍 BASE STYLES & PC ========== */
     :root { font-size: 16px; }
@@ -486,6 +487,18 @@
   .ros-afternoon{border-left:3px solid #3b82f6;background:#eff6ff;color:#1d4ed8;}
   .ros-badge{font-size:10px;padding:3px 4px;border-radius:6px;margin-bottom:2px;line-height:1.3;display:block;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
   @media (min-width:768px){.ros-badge{font-size:11px;padding:4px;white-space:normal;}}
+  /* ป้ายนับถอยหลังวันหมดอายุใบประกอบวิชาชีพ */
+  .lic-badge{display:inline-flex;align-items:center;gap:2px;font-size:.72em;font-weight:800;padding:1px 8px;border-radius:999px;margin-left:6px;line-height:1.55;white-space:nowrap;border:1px solid;vertical-align:middle;}
+  .lic-green{background:#DCFCE7;color:#166534;border-color:#86EFAC;}
+  .lic-yellow{background:#FEF9C3;color:#854D0E;border-color:#FACC15;}
+  .lic-orange{background:#FFEDD5;color:#9A3412;border-color:#FB923C;}
+  .lic-red{background:#FEE2E2;color:#B91C1C;border-color:#F87171;animation:licPulse 1.6s ease-in-out infinite;}
+  @keyframes licPulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.55);}50%{box-shadow:0 0 0 4px rgba(248,113,113,0);}}
+  .hr-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;flex-shrink:0;background:#fff;}
+  /* แลกเวร */
+  .swap-sig{border:2px dashed #cbd5e1;border-radius:12px;background:#fff;touch-action:none;width:100%;height:140px;display:block;cursor:crosshair;}
+  .swap-hist{font-size:11px;background:rgba(255,255,255,.75);border-radius:10px;padding:6px 8px;margin-top:6px;color:#334155;}
+  .swap-hist img{height:26px;max-width:70px;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:4px;vertical-align:middle;}
   .ros-modal{position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.4);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:8px;}
   .ros-modal.open{display:flex;}
   .ros-close{cursor:pointer;transition:.3s;}
@@ -821,6 +834,8 @@
         .then(() => {
           liffReady = true;
           liffInitError = null;
+          // เก็บรูปโปรไฟล์ LINE ของผู้ใช้ไว้ใช้บนการ์ด Flex (กรณีไม่พบรูปพยาบาลตรวจการในชีต Sup)
+          try { if (liff.isLoggedIn()) liff.getProfile().then(p => { window.__liffPic = p.pictureUrl || ''; window.__liffName = p.displayName || ''; }).catch(() => {}); } catch (e) {}
           console.log('[LIFF] init สำเร็จ — isInClient:', liff.isInClient(), '| isLoggedIn:', liff.isLoggedIn(), '| OS:', liff.getOS ? liff.getOS() : '-');
         })
         .catch(err => {
@@ -841,7 +856,10 @@
       getAppData:         { method: 'GET',  args: ['filterMonth', 'filterYear'] },
       saveRecord:         { method: 'POST', args: ['sheetName', 'data', 'filterMonth', 'filterYear'] },
       deleteRecord:       { method: 'POST', args: ['sheetName', 'rowId', 'filterMonth', 'filterYear'] },
-      uploadImageToDrive: { method: 'POST', args: ['base64', 'fileName', 'mimeType'] }
+      uploadImageToDrive: { method: 'POST', args: ['base64', 'fileName', 'mimeType'] },
+      // ส่วนเสริม (ไฟล์ SupExt.gs): บันทึกแลกเวร
+      getSwaps:           { method: 'GET',  args: [] },
+      saveSwap:           { method: 'POST', args: ['data'] }
     };
 
     function apiCall(action, positionalArgs) {
@@ -1018,6 +1036,7 @@
     const ROSTER_API_URL = 'https://script.google.com/macros/s/AKfycby1NKy7Je20n5WwaQHE_gB2ZH2Jx295UnFUOKxF64lao0jodJ3WXWV2iKC4GqGr32K3/exec';
     const ROS_MONTHS = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
     let ROS_DATA = [], ROS_PICS = [], ROS_LOADED = false, rosViewDate = new Date();
+    let ROS_SWAPS = []; // ประวัติการแลกเวร (ชีต "แลกเวร" ในระบบหลัก)
 
     async function rosCall(action, data, tries){
       tries = tries || (action === 'getData' ? 3 : 1);
@@ -1051,7 +1070,11 @@
     async function rosFetch(silent){
       if (!silent) Swal.fire({ title:'กำลังโหลด...', allowEscapeKey:false, allowOutsideClick:false, didOpen:() => Swal.showLoading() });
       try {
-        const data = await rosCall('getData');
+        const [data, swaps] = await Promise.all([
+          rosCall('getData'),
+          apiCall('getSwaps', []).catch(err => { console.warn('[แลกเวร] โหลดประวัติไม่สำเร็จ', err); return null; })
+        ]);
+        if (Array.isArray(swaps)) ROS_SWAPS = swaps;
         ROS_DATA = [...(data.nurses || []), ...(data.consults || [])];
         ROS_PICS = data.pics || [];
         ROS_LOADED = true;
@@ -1078,7 +1101,7 @@
         const dayColor = dow === 0 ? 'text-rose-500' : (dow === 6 ? 'text-indigo-500' : 'text-slate-400');
         html += `<div class="ros-cell p-1 md:p-2 ${isToday ? 'today' : ''} ${dow === 0 || dow === 6 ? 'weekend' : ''}" onclick="rosShowDetails(${day}, ${vM}, ${vY})">
             <div class="text-right text-[10px] font-bold ${dayColor} mb-1">${day}</div>
-            <div class="space-y-[2px]">${evs.map(ev => `<div class="ros-badge ${rosIsMorning(ev) ? 'ros-morning' : 'ros-afternoon'}">${rosIsMorning(ev) ? 'ช ' : 'บ '}${esc(ev.name)} ${ev.type === 'ที่ปรึกษาเวร' ? '(หมอ)' : ''}</div>`).join('')}</div>
+            <div class="space-y-[2px]">${evs.map(ev => `<div class="ros-badge ${rosIsMorning(ev) ? 'ros-morning' : 'ros-afternoon'}">${rosSwapsFor(ev).length ? '🔄' : ''}${rosIsMorning(ev) ? 'ช ' : 'บ '}${esc(ev.name)} ${ev.type === 'ที่ปรึกษาเวร' ? '(หมอ)' : ''}</div>`).join('')}</div>
           </div>`;
       }
       document.getElementById('rosDays').innerHTML = html;
@@ -1109,17 +1132,145 @@
       document.getElementById('rosViewTitle').innerText = tDate;
       ROS_DAY_EVS = ROS_DATA.filter(it => it.date === tDate).sort((a,b) => (rosIsMorning(b) - rosIsMorning(a)));
       let html = ROS_DAY_EVS.map((ev, i) => `
-        <div class="flex justify-between p-3 mb-2 rounded-xl items-center ${rosIsMorning(ev) ? 'ros-morning' : 'ros-afternoon'} border border-white shadow-sm">
-          <div><p class="mb-0 font-black text-sm">${rosIsMorning(ev) ? 'ช ' : 'บ '}${esc(ev.name)} <span class="text-[10px] font-normal opacity-80">(${esc(ev.note)}${ev.type === 'ที่ปรึกษาเวร' ? ' • ที่ปรึกษา' : ''})</span></p></div>
-          <div class="flex gap-2">
-            <button onclick="rosEditSingle(${i})" class="w-7 h-7 rounded-full bg-white text-teal-600 shadow flex justify-center items-center hover:bg-teal-50 text-[11px]" title="แก้ไข"><i class="fas fa-edit"></i></button>
-            <button onclick="rosDeleteSingle(${i})" class="w-7 h-7 rounded-full bg-white text-rose-500 shadow flex justify-center items-center hover:bg-rose-50 text-[11px]" title="ลบ"><i class="fas fa-trash"></i></button>
+        <div class="p-3 mb-2 rounded-xl ${rosIsMorning(ev) ? 'ros-morning' : 'ros-afternoon'} border border-white shadow-sm">
+          <div class="flex justify-between items-center gap-2">
+            <div><p class="mb-0 font-black text-sm">${rosIsMorning(ev) ? 'ช ' : 'บ '}${esc(ev.name)} <span class="text-[10px] font-normal opacity-80">(${esc(ev.note)}${ev.type === 'ที่ปรึกษาเวร' ? ' • ที่ปรึกษา' : ''})</span></p></div>
+            <div class="flex gap-2 items-center">
+              <button onclick="rosOpenSwap(${i})" class="h-7 px-3 rounded-full bg-amber-500 hover:bg-amber-600 text-white shadow flex justify-center items-center gap-1 text-[11px] font-bold" title="แลกเวร"><i class="fas fa-right-left"></i> แลกเวร</button>
+              <button onclick="rosEditSingle(${i})" class="w-7 h-7 rounded-full bg-white text-teal-600 shadow flex justify-center items-center hover:bg-teal-50 text-[11px]" title="แก้ไข"><i class="fas fa-edit"></i></button>
+              <button onclick="rosDeleteSingle(${i})" class="w-7 h-7 rounded-full bg-white text-rose-500 shadow flex justify-center items-center hover:bg-rose-50 text-[11px]" title="ลบ"><i class="fas fa-trash"></i></button>
+            </div>
           </div>
+          ${rosSwapHistoryHtml(ev)}
         </div>`).join('');
       if (!ROS_DAY_EVS.length) html = '<p class="text-center text-slate-400 py-4 text-xs italic">ไม่มีข้อมูลเวร</p>';
       html += `<div class="mt-4 pt-4 border-t border-slate-100"><button onclick="rosAddShift('${esc(tDate)}')" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 rounded-lg text-xs flex justify-center items-center gap-2"><i class="fas fa-plus"></i> เพิ่มเวร (Manual)</button></div>`;
       document.getElementById('rosViewContent').innerHTML = html;
       rosOpen('rosViewModal');
+    }
+
+    // ===================== แลกเวร =====================
+    // เก็บประวัติในชีต "แลกเวร" (ทุกครั้งที่แลกต่อ = แถวใหม่) แล้วเปลี่ยนชื่อในปฏิทินเป็นผู้รับคนล่าสุด
+    function rosSwapsFor(ev){
+      const same = (a, b) => String(a == null ? '' : a).trim() === String(b == null ? '' : b).trim();
+      let c = ROS_SWAPS.filter(r => same(r['วันที่เวร'], ev.date) && same(r['เวร'], ev.note) && same(r['ประเภทเวร'], ev.type));
+      if (!c.length) return [];
+      let byRow = c.filter(r => same(r['แถวตารางเวร'], ev.rowIndex));
+      let list = byRow.length ? byRow : c.filter(r => same(r['ผู้รับแลกเวร'], ev.name) || same(r['ผู้ขอแลกเวร'], ev.name));
+      return list.slice().sort((a, b) => (Number(a['ครั้งที่']) || 0) - (Number(b['ครั้งที่']) || 0));
+    }
+
+    function rosSwapHistoryHtml(ev){
+      const list = rosSwapsFor(ev);
+      if (!list.length) return '';
+      const sig = u => String(u || '').trim() ? `<img src="${esc(imgSrc(u, 240))}" alt="ลายมือชื่อ">` : '';
+      return `<div class="swap-hist"><div class="font-bold text-amber-700 mb-1"><i class="fas fa-right-left"></i> ประวัติการแลกเวร</div>
+        ${list.map(r => `<div class="py-1 border-t border-slate-100 first:border-0">
+          <span class="font-bold">ครั้งที่ ${esc(r['ครั้งที่'] || '-')}</span> • ขอแลก ${esc(r['วันที่ขอแลก'] || '-')}<br>
+          ${esc(r['ผู้ขอแลกเวร'] || '-')} ${sig(r['ลงชื่อผู้ขอแลกเวร'])} <i class="fas fa-arrow-right text-amber-500 mx-1"></i> <b>${esc(r['ผู้รับแลกเวร'] || '-')}</b> ${sig(r['ลงชื่อผู้รับแลกเวร'])}
+        </div>`).join('')}</div>`;
+    }
+
+    const SIG_PADS = {};
+    function sigInit(id){
+      const c = document.getElementById(id); if (!c) return;
+      const dpr = window.devicePixelRatio || 1, W = c.offsetWidth || 300, H = c.offsetHeight || 140;
+      c.width = Math.max(1, Math.round(W * dpr)); c.height = Math.max(1, Math.round(H * dpr));
+      const ctx = c.getContext('2d');
+      ctx.scale(dpr, dpr); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#0F1B4C'; ctx.fillStyle = '#0F1B4C';
+      const pad = { c, ctx, inked: false, drawing: false, last: null };
+      SIG_PADS[id] = pad;
+      const pos = e => { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * (W / (r.width || W)), y: (e.clientY - r.top) * (H / (r.height || H)) }; };
+      c.addEventListener('pointerdown', e => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (_) {} pad.drawing = true; pad.last = pos(e); ctx.beginPath(); ctx.arc(pad.last.x, pad.last.y, 1.2, 0, Math.PI * 2); ctx.fill(); pad.inked = true; });
+      c.addEventListener('pointermove', e => { if (!pad.drawing) return; e.preventDefault(); const p = pos(e); ctx.beginPath(); ctx.moveTo(pad.last.x, pad.last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); pad.last = p; });
+      ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => { pad.drawing = false; }));
+    }
+    function sigClear(id){
+      const p = SIG_PADS[id]; if (!p) return;
+      p.ctx.save(); p.ctx.setTransform(1, 0, 0, 1, 0, 0); p.ctx.clearRect(0, 0, p.c.width, p.c.height); p.ctx.restore(); p.inked = false;
+    }
+    // คืนค่า base64 ของภาพลายมือชื่อ (พื้นขาว PNG ย่อให้กว้างไม่เกิน 600px)
+    function sigBase64(id){
+      const p = SIG_PADS[id]; if (!p || !p.inked) return '';
+      const scale = Math.min(1, 600 / p.c.width);
+      const out = document.createElement('canvas');
+      out.width = Math.round(p.c.width * scale); out.height = Math.round(p.c.height * scale);
+      const x = out.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, out.width, out.height); x.drawImage(p.c, 0, 0, out.width, out.height);
+      return out.toDataURL('image/png').split(',')[1];
+    }
+
+    function rosNowText(){
+      const d = new Date();
+      return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear() + 543} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function rosOpenSwap(i){
+      const ev = ROS_DAY_EVS[i]; if (!ev) return;
+      rosClose('rosViewModal');
+      const prior = rosSwapsFor(ev);
+      const names = new Set();
+      ROS_DATA.forEach(x => { if (x.name) names.add(String(x.name).trim()); });
+      const supKey = getNameKey('Sup');
+      (globalData.tables['Sup'] || []).forEach(r => { if (r[supKey]) names.add(String(r[supKey]).trim()); });
+      names.delete(String(ev.name).trim());
+      const box = 'w-full border border-slate-300 rounded-lg px-3 py-2 text-sm';
+      Swal.fire({
+        title: '<i class="fas fa-right-left text-amber-500"></i> แลกเวร',
+        width: 560,
+        html: `<div class="text-left space-y-3 text-sm">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="text-[11px] text-slate-400">วันที่ขอแลก (อัตโนมัติ)</div><div class="font-bold text-slate-700">${esc(rosNowText())}</div></div>
+              <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="text-[11px] text-slate-400">เวรที่ขอแลก</div><div class="font-bold text-slate-700">${esc(ev.date)} • ${esc(ev.note)}${ev.type === 'ที่ปรึกษาเวร' ? ' • ที่ปรึกษา' : ''}</div></div>
+            </div>
+            ${prior.length ? `<div class="text-[12px] text-amber-700 bg-amber-50 border border-amber-100 rounded-lg p-2"><i class="fas fa-circle-info"></i> เวรนี้แลกมาแล้ว ${prior.length} ครั้ง รายการนี้จะบันทึกเป็นครั้งที่ ${prior.length + 1}</div>` : ''}
+            <div class="rounded-xl border border-rose-100 bg-rose-50/50 p-3">
+              <label class="font-bold text-rose-700 text-xs">ผู้ขอแลกเวร</label>
+              <input id="swp-req" class="${box} bg-white mt-1 mb-2" value="${esc(ev.name)}" readonly>
+              <div class="flex justify-between items-end"><label class="font-bold text-rose-700 text-xs">ลงชื่อผู้ขอแลกเวร</label><button type="button" onclick="sigClear('swp-sigA')" class="text-[11px] text-slate-500 underline">ล้างลายเซ็น</button></div>
+              <canvas id="swp-sigA" class="swap-sig mt-1"></canvas>
+            </div>
+            <div class="rounded-xl border border-teal-100 bg-teal-50/50 p-3">
+              <label class="font-bold text-teal-700 text-xs">ผู้รับแลกเวร</label>
+              <input id="swp-rec" class="${box} bg-white mt-1 mb-2" list="swp-names" placeholder="พิมพ์หรือเลือกชื่อ" autocomplete="off">
+              <datalist id="swp-names">${[...names].sort((a, b) => a.localeCompare(b, 'th')).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+              <div class="flex justify-between items-end"><label class="font-bold text-teal-700 text-xs">ลงชื่อผู้รับแลกเวร</label><button type="button" onclick="sigClear('swp-sigB')" class="text-[11px] text-slate-500 underline">ล้างลายเซ็น</button></div>
+              <canvas id="swp-sigB" class="swap-sig mt-1"></canvas>
+            </div>
+          </div>`,
+        didOpen: () => { sigInit('swp-sigA'); sigInit('swp-sigB'); },
+        showCancelButton: true, focusConfirm: false, allowOutsideClick: false,
+        confirmButtonText: '<i class="fas fa-check"></i> บันทึกการแลกเวร', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#d97706',
+        preConfirm: () => {
+          const receiver = document.getElementById('swp-rec').value.trim();
+          if (!receiver) { Swal.showValidationMessage('กรุณาระบุชื่อผู้รับแลกเวร'); return false; }
+          if (receiver === String(ev.name).trim()) { Swal.showValidationMessage('ผู้รับแลกเวรต้องเป็นคนละคนกับผู้ขอแลก'); return false; }
+          const sigA = sigBase64('swp-sigA'), sigB = sigBase64('swp-sigB');
+          if (!sigA) { Swal.showValidationMessage('กรุณาลงชื่อผู้ขอแลกเวร'); return false; }
+          if (!sigB) { Swal.showValidationMessage('กรุณาลงชื่อผู้รับแลกเวร'); return false; }
+          return { receiver, sigA, sigB };
+        }
+      }).then(r => { if (r.isConfirmed) rosSubmitSwap(ev, r.value); });
+    }
+
+    async function rosSubmitSwap(ev, v){
+      Swal.fire({ title: 'กำลังบันทึกการแลกเวร...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        await apiCall('saveSwap', [{
+          shiftDate: ev.date, shift: ev.note, rosterType: ev.type, rosterRow: ev.rowIndex,
+          requester: String(ev.name).trim(), receiver: v.receiver,
+          sigRequester: v.sigA, sigReceiver: v.sigB, recordedBy: window.__liffName || ''
+        }]);
+      } catch (e) {
+        return Swal.fire('บันทึกไม่สำเร็จ', esc(e.message || String(e)), 'error');
+      }
+      try {
+        await rosCall('saveSingleEntry', { rowIndex: ev.rowIndex, date: ev.date, name: v.receiver, note: ev.note, type: ev.type === 'ที่ปรึกษาเวร' ? 'ที่ปรึกษาเวรตรวจการ' : 'พยาบาลตรวจการ' });
+      } catch (e) {
+        await rosFetch(true);
+        return Swal.fire('บันทึกการแลกแล้ว แต่ยังเปลี่ยนชื่อในปฏิทินไม่ได้', 'กรุณากดแก้ไขเวรนี้ แล้วใส่ชื่อ "' + esc(v.receiver) + '" อีกครั้ง<br><small>' + esc(e.message || String(e)) + '</small>', 'warning');
+      }
+      await rosFetch(true);
+      Swal.fire({ icon: 'success', title: 'แลกเวรเรียบร้อย', html: `${esc(ev.date)} • ${esc(ev.note)}<br><b>${esc(ev.name)}</b> → <b>${esc(v.receiver)}</b>`, timer: 2200, showConfirmButton: false });
     }
 
     async function rosSave(payload, msg){
@@ -1564,6 +1715,40 @@
       };
     }
 
+    // ===== การ์ด Flex โทนกรมท่า-ทอง ลายเหล็กดัด พร้อมรูปพยาบาลตรวจการผู้รายงาน (ไฟล์ flex-lux.js) =====
+    function supPhotoFor(name) {
+      let n = String(name || '').replace(/\s+/g, '').trim();
+      if (!n) return '';
+      let key = getNameKey('Sup');
+      let rows = globalData.tables['Sup'] || [];
+      let row = rows.find(r => String(r[key] || '').replace(/\s+/g, '') === n)
+             || rows.find(r => { let x = String(r[key] || '').replace(/\s+/g, ''); return x && (x.includes(n) || n.includes(x)); });
+      let pic = row ? String(row['pIC'] || '').trim() : '';
+      if (pic) return pic;
+      // ไม่มีรูปในรายชื่อพยาบาลตรวจการ ใช้รูปจากรายชื่อบุคลากร (HR) แทน
+      let hrKey = getNameKey('HR');
+      let hr = (globalData.tables['HR'] || []).find(r => String(r[hrKey] || '').replace(/\s+/g, '') === n && isUrl(r[HR_PHOTO_COL]));
+      return hr ? String(hr[HR_PHOTO_COL]).trim() : '';
+    }
+
+    function buildLuxFlexMessage(options, text) {
+      if (!window.SupFlex) return buildFlexMessage(options.altText, options.title, options.subtitle, text, options.accentColor, options.headerIcon, options.autoShareMode);
+      let items = SupFlex.itemsFromText(text);
+      let rec = (globalData.tables['Data'] || []).find(r => r['ID'] === currentDailyRecordId) || {};
+      let supName = SupFlex.supervisorFromItems(items) || String(rec['พยาบาลตรวจการ'] || '').split('/')[0].trim();
+      return SupFlex.build({
+        altText: options.altText,
+        title: options.title,
+        subtitle: options.subtitle,
+        eyebrow: options.autoShareMode === 'report' ? 'D A I L Y   R E P O R T' : 'S U P E R V I S O R   O N   D U T Y',
+        items: items,
+        reporterName: supName,
+        photoUrl: supPhotoFor(supName) || window.__liffPic || '',
+        footerUri: options.autoShareMode ? buildAutoShareLink(options.autoShareMode) : `https://liff.line.me/${LIFF_ID}`,
+        footerLabel: '🔗 แชร์ต่อในไลน์'
+      });
+    }
+
     // ฟังก์ชันกลาง: เรียก shareTargetPicker พร้อม Flex Message ที่สร้างจากข้อความในกล่องที่ระบุ
     function shareTextViaLine(elementId, options) {
       const text = document.getElementById(elementId).value;
@@ -1595,7 +1780,7 @@
         return;
       }
 
-      const flexMsg = buildFlexMessage(options.altText, options.title, options.subtitle, text, options.accentColor, options.headerIcon, options.autoShareMode);
+      const flexMsg = buildLuxFlexMessage(options, text);
 
       Swal.fire({ title: 'กำลังเปิดหน้าเลือกผู้รับ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       liff.shareTargetPicker([flexMsg], { isMultiple: true })
@@ -3075,7 +3260,15 @@
         thead.innerHTML = `<tr>${hHtml}<th class="px-4 py-3 text-center font-medium text-gray-500">จัดการ</th></tr>`;
         let isDataSheet = currentSheet === 'Data'; // ✅ ใหม่: ตาราง "ข้อมูลรายเวร(ย้อนหลัง)" กดแถวเพื่อเปิดหน้าบันทึกเวรประจำวันแบบเต็มได้เลย
         tbody.innerHTML = rows.map((row, idx) => {
-          let tdHtml = visibleHeaders.map(h => `<td class="px-4 py-3 text-gray-600 truncate max-w-[150px]">${esc(row[h] ?? '-')}</td>`).join('');
+          let hrNameKey = currentSheet === 'HR' ? getNameKey('HR') : null;
+          let tdHtml = visibleHeaders.map(h => {
+            if (h === hrNameKey) {
+              let pic = String(row[HR_PHOTO_COL] || '').trim();
+              let av = isUrl(pic) ? `<img src="${esc(imgSrc(pic, 120))}" class="hr-avatar" alt="">` : `<span class="hr-avatar inline-flex items-center justify-center text-gray-300"><i class="fa-solid fa-user"></i></span>`;
+              return `<td class="px-4 py-3 text-gray-700"><div class="flex items-center gap-2">${av}<span class="font-semibold">${esc(row[h] ?? '-')}</span>${licenseBadge(row[HR_LIC_EXP_COL])}</div></td>`;
+            }
+            return `<td class="px-4 py-3 text-gray-600 truncate max-w-[150px]">${esc(row[h] ?? '-')}</td>`;
+          }).join('');
           let pk = row['Code'] || row['ID'] || (currentSheet === 'แผนก' ? row['แผนก'] : '');
           let rowClickAttr = isDataSheet ? ` onclick='openDailyRecordFromTable("${esc(row['ID'])}")' style="cursor:pointer;"` : '';
           return `<tr class="hover:bg-white transition duration-150"${rowClickAttr}>${tdHtml}
@@ -3118,7 +3311,14 @@
       let html = '<div class="text-left max-h-[60vh] overflow-auto text-sm grid grid-cols-1 md:grid-cols-2 gap-2 p-2">';
       for (let key in row) {
         if (key !== 'ID' && key !== 'Code' && row[key] !== undefined && row[key] !== null && String(row[key]).trim() !== '') {
-          html += `<div class="bg-gray-50 p-2 rounded border border-gray-200"><strong class="text-teal-700 block text-xs">${esc(key)}:</strong> <span class="break-words">${esc(row[key])}</span></div>`;
+          let val = String(row[key]);
+          let shown = `<span class="break-words">${esc(val)}</span>`;
+          if ((key === HR_PHOTO_COL || key === HR_LIC_FILE_COL) && !isUrl(val)) continue;
+          if (key === HR_LIC_EXP_COL && !parseAnyDate(val)) continue;
+          if (key === HR_PHOTO_COL || key === 'pIC') shown = `<img src="${esc(imgSrc(val, 240))}" class="w-24 h-24 object-cover rounded-full border-2 border-amber-400 mt-1" alt="">`;
+          else if (key === HR_LIC_FILE_COL || key === 'แนบรูป') shown = `<a href="${esc(val)}" target="_blank" class="text-cyan-600 underline"><i class="fa-solid fa-file-lines"></i> เปิดไฟล์</a>`;
+          else if (key === HR_LIC_EXP_COL) shown += licenseBadge(val);
+          html += `<div class="bg-gray-50 p-2 rounded border border-gray-200"><strong class="text-teal-700 block text-xs">${esc(key)}:</strong> ${shown}</div>`;
         }
       }
       html += '</div>';
@@ -3227,7 +3427,7 @@
             ${names.length ? names.map(n => `
               <label class="flex items-center gap-2 px-2 py-2 rounded-lg hover:bg-gray-50 cursor-pointer" data-name="${esc(n)}">
                 <input type="checkbox" class="w-5 h-5 accent-teal-600" value="${esc(n)}" ${selected.includes(n) ? 'checked' : ''}>
-                <span>${esc(n)}</span>
+                <span>${esc(n)}</span>${hrLicenseBadgeFor(n)}
               </label>`).join('') : '<p class="text-gray-400 text-sm px-2 py-2">ยังไม่มีรายชื่อในแผนกนี้</p>'}
           </div>
           <div class="flex gap-2 mt-2 pt-2 border-t border-gray-100">
@@ -3269,7 +3469,7 @@
         let current = hidden.value ? hidden.value.split(',').map(s=>s.trim()).filter(Boolean) : [];
         container.innerHTML = current.map(val => `
             <span class="inline-flex items-center gap-1 bg-teal-100 text-teal-800 px-2 py-1 rounded-md font-semibold mb-1 shadow-sm border border-teal-200 text-[1.4rem]">
-                ${esc(val)}
+                ${esc(val)}${hrLicenseBadgeFor(val)}
                 <button type="button" onclick="removeBadge('${esc(headerId)}', '${esc(val)}')" class="text-teal-500 hover:text-red-500 focus:outline-none ml-2 text-[1.6rem]"><i class="fa-solid fa-times"></i></button>
             </span>
         `).join('');
@@ -3346,6 +3546,132 @@
       let d = String(deptName).trim();
       if (/^OPD\s*Med(\s*\d+)?$/i.test(d)) return 'OPD Med';
       return d;
+    }
+
+    // ===== รายชื่อบุคลากร (HR): รูปภาพ / วันหมดอายุใบประกอบ / ไฟล์ใบประกอบ =====
+    const HR_PHOTO_COL = 'รูปภาพ', HR_LIC_EXP_COL = 'วันหมดอายุใบประกอบ', HR_LIC_FILE_COL = 'ไฟล์ใบประกอบ';
+    const TH_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+    function isUrl(u) { return /^https?:\/\//i.test(String(u || '').trim()); }
+    function imgSrc(u, w) { return (window.SupFlex && SupFlex.driveImg(u, w)) || String(u || ''); }
+
+    // อ่านวันที่ได้หลายรูปแบบ: 14/4/2570, 2027-04-14, ค่าวันที่จากชีต
+    function parseAnyDate(v) {
+      let t = String(v == null ? '' : v).trim();
+      if (!t || /^\d+(\.\d+)?$/.test(t)) return null; // ช่องว่าง หรือเลข 0 ที่ฟอร์มเก่าบันทึกไว้
+      let m, d = null;
+      if ((m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) {
+        let y = +m[3]; if (y > 2400) y -= 543; d = new Date(y, +m[2] - 1, +m[1]);
+      } else if (/T\d{2}:\d{2}/.test(t) && !isNaN(Date.parse(t))) {
+        d = new Date(t); d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      } else if ((m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) {
+        let y = +m[1]; if (y > 2400) y -= 543; d = new Date(y, +m[2] - 1, +m[3]);
+      } else if (!isNaN(Date.parse(t))) {
+        d = new Date(t); d = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+      if (!d || isNaN(d)) return null;
+      if (d.getFullYear() > 2400) d.setFullYear(d.getFullYear() - 543);
+      return d;
+    }
+    function toInputDate(v) {
+      let d = parseAnyDate(v); if (!d) return '';
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function fromInputDate(iso) {
+      let m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      return m ? `${+m[3]}/${+m[2]}/${+m[1] + 543}` : '';
+    }
+    function addMonths(d, n) { let x = new Date(d); x.setMonth(x.getMonth() + n); return x; }
+    function thaiShortDate(d) { return `${d.getDate()} ${TH_MONTHS_SHORT[d.getMonth()]} ${d.getFullYear() + 543}`; }
+
+    // ป้ายนับถอยหลัง: น้อยกว่า 6 เดือน = เหลือง, น้อยกว่า 3 เดือน = ส้ม, น้อยกว่า 30 วัน = แดง
+    function licenseBadge(v) {
+      let d = parseAnyDate(v); if (!d) return '';
+      let today = new Date(); today.setHours(0, 0, 0, 0);
+      let days = Math.round((d - today) / 86400000);
+      let cls, text;
+      if (days < 0) { cls = 'lic-red'; text = 'หมดอายุ'; }
+      else {
+        text = days.toLocaleString('th-TH') + ' วัน';
+        if (days < 30) cls = 'lic-red';
+        else if (d < addMonths(today, 3)) cls = 'lic-orange';
+        else if (d < addMonths(today, 6)) cls = 'lic-yellow';
+        else cls = 'lic-green';
+      }
+      let tip = `ใบประกอบวิชาชีพหมดอายุ ${thaiShortDate(d)}` + (days >= 0 ? ` (เหลืออีก ${days} วัน)` : ` (เลยมาแล้ว ${-days} วัน)`);
+      return `<span class="lic-badge ${cls}" title="${esc(tip)}">⏳ ${esc(text)}</span>`;
+    }
+
+    function hrRowByName(name) {
+      let n = String(name || '').trim(); if (!n) return null;
+      let key = getNameKey('HR');
+      let rows = (globalData.tables['HR'] || []).filter(r => String(r[key] || '').trim() === n);
+      return rows.find(r => String(r[HR_LIC_EXP_COL] || '').trim()) || rows[0] || null;
+    }
+    function hrLicenseBadgeFor(name) { let r = hrRowByName(name); return r ? licenseBadge(r[HR_LIC_EXP_COL]) : ''; }
+
+    // แสดงช่องใบประกอบเฉพาะตำแหน่งพยาบาลวิชาชีพ (RN)
+    function toggleHrLicenseFields() {
+      let pos = (document.getElementById('input_ตำแหน่ง') || {}).value || '';
+      let show = /RN/i.test(pos);
+      document.querySelectorAll('#dataForm [data-lic]').forEach(el => el.classList.toggle('hidden', !show));
+    }
+
+    function onLicenseDateChange(el) {
+      let hid = document.getElementById('hidden_lic_exp');
+      if (hid) hid.value = fromInputDate(el.value);
+      let b = document.getElementById('lic_exp_badge');
+      if (b) b.innerHTML = hid && hid.value ? licenseBadge(hid.value) : '';
+    }
+
+    // ย่อรูปก่อนอัปโหลด (ด้านยาวสุด max px, JPEG) — ใช้กับรูปบุคลากร
+    function shrinkImageFile(file, max) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onerror = () => resolve(null);
+        reader.onload = e => {
+          const img = new Image();
+          img.onerror = () => resolve(String(e.target.result));
+          img.onload = () => {
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+            const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.88));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // อัปโหลดรูปภาพ / ไฟล์ใบประกอบ ของบุคลากร เข้า Google Drive (ใช้ฟังก์ชันอัปโหลดเดิมของระบบ)
+    async function handleHrFileUpload(input, header, kind) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.size > 10 * 1024 * 1024) { input.value = ''; return Swal.fire('ไฟล์ใหญ่เกินไป', 'กรุณาเลือกไฟล์ไม่เกิน 10 MB', 'warning'); }
+      Swal.fire({ title: kind === 'photo' ? 'กำลังอัปโหลดรูป...' : 'กำลังอัปโหลดไฟล์...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      let dataUrl, mime = file.type || 'application/octet-stream', name = file.name;
+      if (kind === 'photo' && /^image\//.test(mime)) {
+        dataUrl = await shrinkImageFile(file, 640);
+        mime = 'image/jpeg'; name = name.replace(/\.[^.]+$/, '') + '.jpg';
+      } else {
+        dataUrl = await new Promise(res => { const r = new FileReader(); r.onload = e => res(String(e.target.result)); r.onerror = () => res(null); r.readAsDataURL(file); });
+      }
+      if (!dataUrl) { input.value = ''; return Swal.fire('ข้อผิดพลาด', 'อ่านไฟล์ไม่สำเร็จ', 'error'); }
+      google.script.run
+        .withSuccessHandler(url => {
+          let hid = document.getElementById('hidden_img_' + header);
+          let prev = document.getElementById('preview_img_' + header);
+          if (hid) hid.value = url;
+          if (prev) prev.innerHTML = kind === 'photo'
+            ? `<img src="${esc(imgSrc(url, 240))}" class="w-24 h-24 object-cover rounded-full border-2 border-amber-400 shadow-sm" alt="รูปบุคลากร">`
+            : `<a href="${esc(url)}" target="_blank" class="text-cyan-600 underline"><i class="fa-solid fa-file-lines"></i> ดูไฟล์ใบประกอบ</a>`;
+          Swal.fire({ icon: 'success', title: 'อัปโหลดสำเร็จ', timer: 1200, showConfirmButton: false });
+        })
+        .withFailureHandler(err => Swal.fire('ข้อผิดพลาด', err.message, 'error'))
+        .uploadImageToDrive(dataUrl.split(',')[1], name, mime);
     }
 
     function handleImageUpload(input, header) {
@@ -3508,6 +3834,13 @@
         let isDeptTypeField = targetSheet === 'แผนก' && header === 'ประเภท';
         let isDeptNameField = targetSheet === 'แผนก' && header === 'แผนก';
         let isSupPic = targetSheet === 'Sup' && header === 'pIC';
+        let isHrPhoto = targetSheet === 'HR' && header === HR_PHOTO_COL;
+        let isHrLicExp = targetSheet === 'HR' && header === HR_LIC_EXP_COL;
+        let isHrLicFile = targetSheet === 'HR' && header === HR_LIC_FILE_COL;
+        // ฟอร์มรุ่นก่อนอาจบันทึกเลข 0 ไว้ในช่องใหม่ ให้ถือว่าว่าง
+        if ((isHrPhoto || isHrLicFile) && !isUrl(rowData[header])) rowData[header] = '';
+        if (isHrLicExp && !parseAnyDate(rowData[header])) rowData[header] = '';
+        if (isHrPhoto || isHrLicFile || isHrLicExp) value = rowData[header] ?? '';
 
         let iconHtml = ''; let labelColor = 'text-gray-600';
         if (isRN) { iconHtml = '<i class="fa-solid fa-user-nurse text-blue-600 mr-1"></i>'; labelColor = 'text-blue-700'; }
@@ -3615,7 +3948,7 @@
         }
         else if (isHRPosition) {
           // ✅ ใหม่: ตำแหน่งของบุคลากร (ชีต HR) เป็นดรอปดาวน์คงที่ ไม่ใช่ช่องพิมพ์อิสระอีกต่อไป
-          inputHtml = `<select name="${esc(header)}" id="input_${esc(header)}" ${isRequired} class="w-full border-gray-300 bg-white focus:ring-2 focus:ring-teal-400 rounded-xl px-4 py-3 border">
+          inputHtml = `<select name="${esc(header)}" id="input_${esc(header)}" ${isRequired} onchange="toggleHrLicenseFields()" class="w-full border-gray-300 bg-white focus:ring-2 focus:ring-teal-400 rounded-xl px-4 py-3 border">
             <option value="">-- เลือกตำแหน่ง --</option>
             ${['พนักงาน', 'RN', 'PN', 'NA'].map(p => `<option value="${p}" ${value === p ? 'selected' : ''}>${p}</option>`).join('')}
           </select>`;
@@ -3647,6 +3980,34 @@
                 <input type="file" accept="image/*" onchange="handleSupPicUpload(this, '${esc(header)}')" class="hidden">
               </label>
             </div>`;
+        }
+        else if (isHrPhoto) {
+          let pv = String(value || '').trim()
+            ? `<img src="${esc(imgSrc(value, 240))}" class="w-24 h-24 object-cover rounded-full border-2 border-amber-400 shadow-sm" alt="รูปบุคลากร">`
+            : `<div class="w-24 h-24 flex items-center justify-center rounded-full border-2 border-dashed border-gray-300 text-gray-400"><i class="fa-solid fa-user text-3xl"></i></div>`;
+          inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_img_${esc(header)}" value="${esc(value)}"/>
+            <div class="flex items-center gap-3">
+              <div id="preview_img_${esc(header)}">${pv}</div>
+              <label class="flex-1 cursor-pointer bg-amber-50 border border-amber-200 text-amber-700 font-semibold rounded-xl px-4 py-3 text-center hover:bg-amber-100 transition text-sm">
+                <i class="fa-solid fa-camera mr-1"></i> เลือกรูปภาพ
+                <input type="file" accept="image/*" onchange="handleHrFileUpload(this, '${esc(header)}', 'photo')" class="hidden">
+              </label>
+            </div>`;
+        }
+        else if (isHrLicExp) {
+          inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_lic_exp" value="${esc(value)}"/>
+            <div class="flex items-center gap-2">
+              <input type="date" id="input_lic_exp" value="${esc(toInputDate(value))}" onchange="onLicenseDateChange(this)" class="flex-1 w-full bg-white focus:ring-2 focus:ring-teal-400 border-gray-300 rounded-xl px-4 py-3 border">
+              <span id="lic_exp_badge">${licenseBadge(value)}</span>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">ไม่บังคับ ถ้าใส่วันหมดอายุ ระบบจะนับถอยหลังให้ท้ายชื่อ</p>`;
+        }
+        else if (isHrLicFile) {
+          let pv = String(value || '').trim() ? `<a href="${esc(value)}" target="_blank" class="text-cyan-600 underline"><i class="fa-solid fa-file-lines"></i> ดูไฟล์ใบประกอบเดิม</a>` : '';
+          inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_img_${esc(header)}" value="${esc(value)}"/>
+            <input type="file" accept="image/*,application/pdf" onchange="handleHrFileUpload(this, '${esc(header)}', 'file')" class="w-full bg-white cursor-pointer rounded-xl border p-2"/>
+            <div id="preview_img_${esc(header)}" class="mt-2 text-sm">${pv}</div>
+            <p class="text-xs text-gray-400 mt-1">ไม่บังคับ แนบได้ทั้งรูปภาพและ PDF</p>`;
         }
         else if (isEKG) {
           inputHtml = `<input type="text" name="${esc(header)}" id="input_${esc(header)}" value="${esc(value)}" placeholder="พิมพ์รายชื่อ" class="w-full bg-rose-50 focus:ring-2 focus:ring-rose-400 text-rose-700 font-semibold border-rose-200 rounded-xl px-4 py-3 border">`;
@@ -3703,7 +4064,7 @@
           ? `<div class="md:col-span-2 lg:col-span-2 bg-pink-50/40 border border-pink-100 rounded-2xl p-3">
               ${inputHtml}
             </div>`
-          : `<div data-field="${esc(header)}">
+          : `<div data-field="${esc(header)}"${(isHrLicExp || isHrLicFile) ? ' data-lic="1"' : ''}>
             <label class="font-bold ${labelColor}" title="${esc(header)}">${iconHtml} ${esc(primaryHeaders[header] ? String(header).replace(/\s*1$/, '') : header)} ${labelStar}</label>
             ${inputHtml}
           </div>`;
@@ -3711,6 +4072,7 @@
       form.innerHTML += `<input type="hidden" name="_targetSheet" value="${esc(targetSheet)}">`;
       if (targetSheet === 'แผนก' && idx !== null) form.innerHTML += `<input type="hidden" name="_origPk" value="${esc(rowData['แผนก'] || '')}">`;
       if (targetSheet === 'IPD') layoutIpdForm(form);
+      if (targetSheet === 'HR') toggleHrLicenseFields();
 
       const modal = document.getElementById('formModal');
       const modalContent = document.getElementById('modalContent');
