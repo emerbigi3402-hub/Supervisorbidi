@@ -90,20 +90,8 @@
       main { height: auto !important; min-height: 100vh !important; width: 100% !important; }
       #table-view, #daily-record-view, #daily-dashboard-view, #monthly-dashboard-view { flex: none !important; height: auto !important; min-height: 60vh !important; overflow: visible !important; }
 
-      /* 1. เมนูด้านข้าง: บังคับแถวเดียว (nowrap) ตัวหนังสือพอดี ไม่ตกแถว */
-      aside#sidebar { width: 85vw !important; max-width: 350px !important; border-radius: 0 !important; }
-      aside#sidebar h2 { font-size: 1.5rem !important; padding: 1.5rem 0 !important; }
-      aside#sidebar nav button { 
-        font-size: 1.25rem !important; 
-        padding: 1.25rem !important; 
-        margin-bottom: 0.8rem !important; 
-        border-radius: 1rem !important; 
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-      }
-      aside#sidebar nav button i { font-size: 1.5rem !important; margin-right: 1rem !important; }
-      aside#sidebar .p-6 { padding: 1.5rem !important; }
+      /* 1. เมนูด้านข้าง (แบบใหม่ โทนครีม): กว้างพอดีจอมือถือ */
+      aside#sidebar { width: 86vw !important; max-width: 320px !important; }
 
       /* 2. Header & Filter */
       header.glass-card { padding: 1.2rem !important; }
@@ -496,6 +484,58 @@
   @keyframes licPulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.55);}50%{box-shadow:0 0 0 4px rgba(248,113,113,0);}}
   .hr-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;flex-shrink:0;background:#fff;}
   /* แถบสถานะสัญญาณ / รายการรอส่ง */
+  /* ===== เมนูด้านข้าง สไตล์แผนปฏิบัติงาน โทนครีม ===== */
+  .sv-side{width:288px;max-width:86vw;background:linear-gradient(180deg,#FFFCF5 0%,#FBF4E4 55%,#F5EAD2 100%);border-right:1px solid #E8D9B5;
+    box-shadow:14px 0 40px -18px rgba(90,64,20,.35);border-radius:0 26px 26px 0;transition:transform .34s cubic-bezier(.2,.7,.2,1);will-change:transform;}
+  .sv-side::after{content:'';position:absolute;top:0;bottom:0;right:5px;width:1px;background:linear-gradient(transparent,rgba(201,162,74,.45),transparent);pointer-events:none;}
+  .sv-brand{display:flex;align-items:center;gap:10px;padding:16px 14px 12px 18px;border-bottom:1px solid #EEE2C6;}
+  .sv-emblem{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:17px;color:#fff;
+    background:radial-gradient(circle at 32% 28%,#E9C874,#B98A2E 75%);box-shadow:0 0 0 3px rgba(201,162,74,.16),0 4px 10px rgba(150,110,30,.25);}
+  .sv-brand-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1;}
+  .sv-brand-txt small{font-size:9px;letter-spacing:.26em;color:#A57F2C;font-weight:700;}
+  .sv-brand-txt b{font-size:15.5px;color:#1F2A44;font-weight:800;}
+  .sv-brand-txt em{font-style:normal;font-size:11px;color:#8A7A5A;}
+  .sv-close{width:34px;height:34px;border-radius:50%;color:#8A7A5A;display:grid;place-items:center;transition:background .2s,color .2s;}
+  .sv-close:hover{background:#F3E6C8;color:#B4232A;}
+  .sv-nav{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:6px 0 10px;scrollbar-width:thin;scrollbar-color:#E2CF9F transparent;}
+  .sv-group{font-size:10.5px;letter-spacing:.18em;color:#A57F2C;font-weight:800;margin:14px 24px 4px;display:flex;align-items:center;gap:8px;}
+  .sv-group::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#E8D9B5,transparent);}
+  .sv-item,.sv-close,.sv-user{font:inherit;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .sv-item{display:flex;align-items:center;gap:11px;width:calc(100% - 20px);margin:2px 10px;padding:7px 10px;border-radius:14px;text-align:left;color:#3B4255;
+    position:relative;overflow:hidden;transition:background .25s,color .25s,transform .2s;}
+  .sv-item::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.75),transparent);transform:skewX(-18deg);transition:left .6s cubic-bezier(.2,.7,.2,1);pointer-events:none;}
+  .sv-item:hover::after{left:120%;}
+  .sv-item:hover{background:rgba(201,162,74,.10);transform:translateX(2px);}
+  .sv-item:active{transform:scale(.98);}
+  .sv-ico{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14.5px;color:#A57F2C;background:#fff;border:1px solid #E8D9B5;transition:box-shadow .3s,background .3s,color .3s;}
+  .sv-lbl{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+  .sv-lbl b{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sv-lbl small{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9C8F74;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .sv-item.active{background:linear-gradient(90deg,rgba(201,162,74,.26),rgba(201,162,74,.04));color:#1F2A44;}
+  .sv-item.active::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(#F4DC97,#B98A2E);}
+  .sv-item.active .sv-ico{color:#fff;border-color:#C9A24A;background:radial-gradient(circle at 32% 28%,#E9C874,#B98A2E 75%);box-shadow:0 0 0 3px rgba(201,162,74,.16),0 0 16px rgba(201,162,74,.45);}
+  #sidebar:not(.\-translate-x-full) .sv-item{animation:svIn .32s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 16ms);}
+  @keyframes svIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:none;}}
+  .sv-foot{padding:10px 12px 14px;border-top:1px solid #EEE2C6;}
+  .sv-user{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:14px;background:#fff !important;border:1px solid #EEE2C6 !important;text-align:left;transition:box-shadow .2s;}
+  .sv-user:hover{box-shadow:0 4px 14px rgba(150,110,30,.15);}
+  .sv-avatar{width:36px;height:36px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#F3E6C8;color:#A57F2C;border:2px solid #E2C67E;}
+  .sv-avatar img{width:100%;height:100%;object-fit:cover;}
+  .sv-user .sv-lbl b{font-size:13.5px;color:#1F2A44;}
+  .sv-user .sv-lbl small{letter-spacing:0;text-transform:none;font-size:11px;}
+  .sv-chev{margin-left:auto;color:#C9A24A;font-size:12px;}
+  @media (prefers-reduced-motion: reduce){.sv-side,.sv-item{transition:none;}#sidebar:not(.\-translate-x-full) .sv-item{animation:none;}}
+  #authGate{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#FFFCF5 0%,#F5EAD2 100%);}
+  #authGate .ag-card{background:#fff;border-radius:22px;max-width:380px;width:100%;padding:28px 22px;text-align:center;border:1px solid #EEE2C6;box-shadow:0 24px 60px rgba(90,64,20,.22);}
+  #authGate .ag-icon{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;background:radial-gradient(circle at 32% 28%,#E9C874,#B98A2E 75%);}
+  #authGate h2{font-size:19px;font-weight:800;color:#1F2A44;margin-bottom:6px;}
+  #authGate p{font-size:14px;color:#5B5444;margin-bottom:16px;line-height:1.55;}
+  #authGate .ag-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:14px;background:#06C755;color:#fff;font-weight:800;font-size:15px;}
+  #authGate .ag-link{display:block;margin:12px auto 0;font-size:13px;color:#8A7A5A;text-decoration:underline;}
+  .ward-pill{display:inline-flex;align-items:center;cursor:pointer;position:relative;}
+  .ward-pill input{position:absolute;opacity:0;pointer-events:none;}
+  .ward-pill span{padding:5px 11px;border-radius:999px;border:1px solid #DCCFAE;background:#fff;font-size:13px;color:#3B4255;transition:background .15s;}
+  .ward-pill input:checked + span{background:#B98A2E;border-color:#B98A2E;color:#fff;font-weight:700;}
   #netBadge{position:fixed;left:12px;bottom:12px;z-index:9990;display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(15,23,42,.18);border:1px solid transparent;max-width:calc(100vw - 24px);}
   #netBadge.nb-gray{background:#334155;color:#fff;}
   #netBadge.nb-amber{background:#FEF3C7;color:#92400E;border-color:#FCD34D;}
@@ -547,12 +587,14 @@
 
   <div id="sidebar-overlay" class="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 hidden transition-opacity" onclick="closeSidebar()"></div>
 
-  <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 glass shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col rounded-r-3xl">
-    <div class="p-6 flex justify-between items-center border-b border-gray-200">
-      <h2 class="font-bold text-xl text-teal-700"><i class="fa-solid fa-hospital-user"></i> ระบบจัดการเวร</h2>
-      <button onclick="closeSidebar()" class="text-gray-500 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+  <aside id="sidebar" class="sv-side fixed inset-y-0 left-0 z-50 transform -translate-x-full flex flex-col">
+    <div class="sv-brand">
+      <span class="sv-emblem"><i class="fa-solid fa-user-nurse"></i></span>
+      <span class="sv-brand-txt"><small>SMART SUPERVISOR</small><b>ระบบจัดการเวร</b><em>สถาบันบำราศนราดูร</em></span>
+      <button type="button" onclick="closeSidebar()" class="sv-close" aria-label="ปิดเมนู"><i class="fa-solid fa-xmark"></i></button>
     </div>
-    <nav class="flex-1 p-4 space-y-2 overflow-y-auto" id="menu-container"></nav>
+    <nav class="sv-nav" id="menu-container"></nav>
+    <div class="sv-foot" id="sv-foot"></div>
   </aside>
 
   <main class="w-full min-h-screen flex flex-col p-3 md:p-5 max-w-[1600px] mx-auto">
@@ -745,6 +787,9 @@
       </div>
     </div>
 
+    <div id="ward-entry-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
+    <div id="users-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
+
     <div id="rosUploadModal" class="ros-modal" onclick="if(event.target===this) rosClose('rosUploadModal')">
       <div class="bg-white rounded-[1.5rem] w-full max-w-sm shadow-2xl relative overflow-hidden flex flex-col p-6">
         <div class="absolute top-4 right-4 text-2xl text-slate-400 ros-close z-10" onclick="rosClose('rosUploadModal')">&times;</div>
@@ -849,11 +894,13 @@
       if (typeof liff === 'undefined') {
         liffInitError = 'LIFF SDK โหลดไม่สำเร็จ (สคริปต์จาก static.line-scdn.net อาจถูกบล็อกหรือเน็ตช้า)';
         console.error('[LIFF]', liffInitError);
+        authReadyResolve();
         return;
       }
       if (!LIFF_ID || LIFF_ID === 'YOUR_LIFF_ID_HERE') {
         liffInitError = 'ยังไม่ได้ตั้งค่า LIFF_ID ในโค้ด';
         console.warn('[LIFF]', liffInitError);
+        authReadyResolve();
         return;
       }
       liff.init({ liffId: LIFF_ID })
@@ -861,12 +908,26 @@
           liffReady = true;
           liffInitError = null;
           // เก็บรูปโปรไฟล์ LINE ของผู้ใช้ไว้ใช้บนการ์ด Flex (กรณีไม่พบรูปพยาบาลตรวจการในชีต Sup)
-          try { if (liff.isLoggedIn()) liff.getProfile().then(p => { window.__liffPic = p.pictureUrl || ''; window.__liffName = p.displayName || ''; }).catch(() => {}); } catch (e) {}
+          // และเก็บโทเค็น/รหัสผู้ใช้ LINE ไว้ยืนยันตัวตนกับเซิร์ฟเวอร์
+          let prof = Promise.resolve(null);
+          try {
+            if (liff.isLoggedIn()) {
+              AUTH.token = liff.getAccessToken() || '';
+              prof = liff.getProfile().then(p => {
+                window.__liffPic = p.pictureUrl || ''; window.__liffName = p.displayName || '';
+                AUTH.uid = p.userId || '';
+                try { if (AUTH.uid) localStorage.setItem('supv:lastUid', AUTH.uid); } catch (e) {}
+                return p;
+              }).catch(() => null);
+            }
+          } catch (e) {}
+          Promise.race([prof, new Promise(r => setTimeout(r, 4000))]).then(() => authReadyResolve());
           console.log('[LIFF] init สำเร็จ — isInClient:', liff.isInClient(), '| isLoggedIn:', liff.isLoggedIn(), '| OS:', liff.getOS ? liff.getOS() : '-');
         })
         .catch(err => {
           liffInitError = (err && err.message) || String(err);
           console.error('[LIFF] init ไม่สำเร็จ:', err);
+          authReadyResolve();
         });
     }
 
@@ -876,6 +937,372 @@
     // ==========================================================================
     function buildAutoShareLink(mode) {
       return `https://liff.line.me/${SHARE_LIFF_ID}?mode=${mode}`;
+    }
+
+    // =====================================================================
+    // 👤 ผู้ใช้และสิทธิ์: ยืนยันตัวตนด้วยบัญชี LINE (LIFF) — แอดมิน / ทีมบริหาร / สุป / ตึก
+    //   เซิร์ฟเวอร์เป็นผู้ตรวจสิทธิ์และกรองข้อมูล หน้าเว็บแสดงเมนูตามสิทธิ์
+    // =====================================================================
+    const AUTH = { token: '', uid: '', me: null, meLoaded: false };
+    let authReadyResolve = null;
+    const authReady = new Promise(res => { authReadyResolve = res; });
+    setTimeout(() => authReadyResolve && authReadyResolve(), 7000); // ไม่รอ LINE นานเกินไป
+    function lastUid() { try { return localStorage.getItem('supv:lastUid') || ''; } catch (e) { return ''; } }
+    function snapKey() { return 'appSnap:' + (AUTH.uid || lastUid() || 'anon'); }
+    function waitAuth(ms) { return Promise.race([authReady, new Promise(r => setTimeout(r, ms || 7000))]); }
+
+    function myUser() { const u = AUTH.me && AUTH.me.user; return (u && u.status === 'อนุมัติ') ? u : null; }
+    function hasRole(r) { const u = myUser(); return !!(u && u.roles.indexOf(r) > -1); }
+    function isWardOnly() { const u = myUser(); return !!(u && u.roles.length && u.roles.every(r => r === 'ตึก')); }
+
+    // เมนูที่แต่ละบทบาทเห็น (null = เห็นทั้งหมด) — มีหลายบทบาทเห็นรวมกัน
+    function allowedSheets() {
+      const u = myUser();
+      if (!u) return null;
+      if (hasRole('แอดมิน') || hasRole('สุป')) return null;
+      const s = new Set();
+      if (hasRole('ตึก')) ['WardEntry', 'DailyDashboard', 'MonthlyDashboard', 'HR'].forEach(x => s.add(x));
+      if (hasRole('ทีมบริหาร')) ['DailyRecord', 'DailyDashboard'].forEach(x => s.add(x));
+      return s;
+    }
+    function visibleMenus() {
+      const list = menuItems.slice();
+      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" คือหน้ากรอกยอดตึกของตัวเอง
+      const wardLabel = (hasRole('แอดมิน') || hasRole('สุป') || hasRole('ทีมบริหาร')) ? 'กรอกยอดตึก' : 'บันทึกข้อมูลรายวัน';
+      if (hasRole('ตึก') || hasRole('แอดมิน')) list.unshift({ label: wardLabel, sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
+      if (hasRole('แอดมิน')) list.push({ label: 'ผู้ใช้และสิทธิ์', sheet: 'Users', icon: 'fa-user-shield', color: '' });
+      const allow = allowedSheets();
+      const shown = allow ? list.filter(m => allow.has(m.sheet)) : list;
+      const gi = m => { const g = (MENU_META[m.sheet] || {}).group; const i = MENU_GROUPS.indexOf(g); return i < 0 ? 99 : i; };
+      return shown.sort((x, y) => gi(x) - gi(y));
+    }
+
+    async function loadMe() {
+      await waitAuth();
+      if (!AUTH.token) { AUTH.meLoaded = true; AUTH.me = null; applyRoleUI(); return; }
+      try {
+        AUTH.me = await apiCallRaw('me', []);
+        if (AUTH.me && AUTH.me.profile && AUTH.me.profile.userId) AUTH.uid = AUTH.me.profile.userId;
+        try { localStorage.setItem('supv:me:' + AUTH.uid, JSON.stringify(AUTH.me)); } catch (e) {}
+      } catch (e) {
+        try { AUTH.me = JSON.parse(localStorage.getItem('supv:me:' + AUTH.uid) || 'null'); } catch (_) { AUTH.me = null; }
+      }
+      AUTH.meLoaded = true;
+      applyRoleUI();
+    }
+
+    // ใช้สิทธิ์กับหน้าเว็บ: ล็อกหน้าจอถ้ายังไม่ได้รับอนุมัติ (เมื่อเปิดล็อก) และจัดเมนูตามบทบาท
+    function applyRoleUI() {
+      const lock = !!(AUTH.me && AUTH.me.lock);
+      const u = AUTH.me && AUTH.me.user;
+      if (lock && !myUser()) {
+        showAuthGate();
+        // ไม่เก็บข้อมูลไว้ในเครื่องของผู้ที่ยังไม่ได้รับสิทธิ์
+        globalData = { tables: {}, headers: {}, dropdowns: { years: [], departments: [] } };
+        LocalStore.del(snapKey()).catch(() => {});
+      } else hideAuthGate();
+      renderMenus();
+      const allow = allowedSheets();
+      if (allow && !isFirstLoad && !allow.has(currentSheet)) switchTab(startSheet());
+    }
+
+    function startSheet() {
+      const allow = allowedSheets();
+      if (!allow || allow.has('DailyRecord')) return 'DailyRecord';
+      return allow.has('WardEntry') ? 'WardEntry' : ([...allow][0] || 'DailyRecord');
+    }
+
+    // ---------- เมนูด้านข้าง (สไตล์แผนปฏิบัติงาน โทนครีม) ----------
+    const MENU_META = {
+      WardEntry:        { group: 'บันทึกข้อมูล', en: 'Ward Census' },
+      DailyRecord:      { group: 'บันทึกข้อมูล', en: 'Daily Record' },
+      Data:             { group: 'บันทึกข้อมูล', en: 'Shift History' },
+      IPD:              { group: 'บันทึกข้อมูล', en: 'Inpatient' },
+      OPD:              { group: 'บันทึกข้อมูล', en: 'Outpatient' },
+      DailyDashboard:   { group: 'แดชบอร์ด', en: 'Daily Dashboard' },
+      MonthlyDashboard: { group: 'แดชบอร์ด', en: 'Monthly Dashboard' },
+      HR:               { group: 'ทะเบียนรายชื่อ', en: 'Staff' },
+      Sup:              { group: 'ทะเบียนรายชื่อ', en: 'Supervisors' },
+      Doc:              { group: 'ทะเบียนรายชื่อ', en: 'Doctors' },
+      'แผนก':           { group: 'ทะเบียนรายชื่อ', en: 'Departments' },
+      Roster:           { group: 'งานประจำ', en: 'Roster' },
+      WISOP:            { group: 'งานประจำ', en: 'Work Instructions' },
+      Users:            { group: 'ผู้ดูแลระบบ', en: 'Users & Roles' }
+    };
+    const MENU_GROUPS = ['บันทึกข้อมูล', 'แดชบอร์ด', 'ทะเบียนรายชื่อ', 'งานประจำ', 'ผู้ดูแลระบบ'];
+
+    function renderMenus() {
+      const items = visibleMenus();
+      let html = '', lastGroup = '';
+      items.forEach((m, i) => {
+        const meta = MENU_META[m.sheet] || { group: 'อื่น ๆ', en: '' };
+        if (meta.group !== lastGroup) { html += `<div class="sv-group">${esc(meta.group)}</div>`; lastGroup = meta.group; }
+        html += `<button type="button" onclick="switchTab('${esc(m.sheet)}')" class="sv-item${currentSheet === m.sheet ? ' active' : ''}" style="--i:${i}">
+            <span class="sv-ico"><i class="fa-solid ${m.icon}"></i></span>
+            <span class="sv-lbl"><b>${esc(m.label)}</b><small>${esc(meta.en)}</small></span>
+          </button>`;
+      });
+      document.getElementById('menu-container').innerHTML = html;
+      const foot = document.getElementById('sv-foot');
+      if (foot) foot.innerHTML = accountMenuHtml();
+    }
+
+    function accountMenuHtml() {
+      const u = AUTH.me && AUTH.me.user;
+      const pic = (u && u.picture) || window.__liffPic || '';
+      const av = pic ? `<img src="${esc(pic)}" alt="">` : `<i class="fa-solid fa-user"></i>`;
+      let name, sub;
+      if (!AUTH.token) { name = 'ยังไม่ได้เข้าสู่ระบบ LINE'; sub = 'แตะเพื่อเข้าสู่ระบบ'; }
+      else if (!AUTH.meLoaded) { name = window.__liffName || 'กำลังตรวจสอบบัญชี...'; sub = ''; }
+      else if (!u) { name = window.__liffName || 'ผู้ใช้ LINE'; sub = 'แตะเพื่อลงทะเบียนใช้งาน'; }
+      else if (u.status === 'อนุมัติ') { name = u.name; sub = (u.roles || []).join(' • ') + (u.wards && u.wards.length ? ' • ' + u.wards.join(', ') : ''); }
+      else if (u.status === 'ระงับ') { name = u.name; sub = 'บัญชีถูกระงับ'; }
+      else { name = u.name; sub = 'รอแอดมินอนุมัติ'; }
+      return `<button type="button" class="sv-user" onclick="openAccount()">
+          <span class="sv-avatar">${av}</span>
+          <span class="sv-lbl"><b>${esc(name)}</b><small>${esc(sub)}</small></span>
+          <i class="fa-solid fa-chevron-right sv-chev"></i>
+        </button>`;
+    }
+
+    // ---------- หน้าลงทะเบียน / รออนุมัติ ----------
+    function showAuthGate() {
+      let g = document.getElementById('authGate');
+      if (!g) { g = document.createElement('div'); g.id = 'authGate'; document.body.appendChild(g); }
+      const u = AUTH.me && AUTH.me.user;
+      const canLogin = typeof liff !== 'undefined' && liffReady && !liff.isLoggedIn();
+      let body;
+      if (!AUTH.token) {
+        body = `<div class="ag-icon"><i class="fa-brands fa-line"></i></div><h2>กรุณาเปิดระบบผ่าน LINE</h2>
+          <p>ระบบนี้ให้ใช้เฉพาะผู้ที่ลงทะเบียนด้วยบัญชี LINE แล้ว</p>
+          ${canLogin ? `<button type="button" class="ag-btn" onclick="liff.login({ redirectUri: location.href })"><i class="fa-brands fa-line"></i> เข้าสู่ระบบด้วย LINE</button>` : ''}`;
+      } else if (!u) {
+        body = `<div class="ag-icon"><i class="fa-solid fa-user-plus"></i></div><h2>ลงทะเบียนใช้งานระบบ</h2>
+          <p>ลงทะเบียนครั้งเดียว แล้วรอแอดมินอนุมัติ</p>
+          <button type="button" class="ag-btn" onclick="openRegister()"><i class="fa-solid fa-pen"></i> ลงทะเบียน</button>`;
+      } else if (u.status === 'ระงับ') {
+        body = `<div class="ag-icon"><i class="fa-solid fa-ban"></i></div><h2>บัญชีนี้ถูกระงับการใช้งาน</h2><p>กรุณาติดต่อแอดมินของระบบ</p>`;
+      } else {
+        body = `<div class="ag-icon"><i class="fa-solid fa-hourglass-half"></i></div><h2>ลงทะเบียนแล้ว รอแอดมินอนุมัติ</h2>
+          <p><b>${esc(u.name)}</b><br>${esc((u.roles || []).join(', '))}${u.wards && u.wards.length ? ' • ตึก ' + esc(u.wards.join(', ')) : ''}</p>
+          <button type="button" class="ag-btn" onclick="recheckMe()"><i class="fa-solid fa-rotate"></i> ตรวจสอบอีกครั้ง</button>
+          <button type="button" class="ag-link" onclick="openRegister()">แก้ไขข้อมูลที่ลงทะเบียน</button>`;
+      }
+      g.innerHTML = `<div class="ag-card">${body}</div>`;
+      g.style.display = 'flex';
+    }
+    function hideAuthGate() { const g = document.getElementById('authGate'); if (g) g.style.display = 'none'; }
+    async function recheckMe() {
+      Swal.fire({ title: 'กำลังตรวจสอบ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      await loadMe();
+      Swal.close();
+      if (myUser()) { toastMsg('ได้รับอนุมัติแล้ว กำลังโหลดข้อมูล...'); reloadAfterApproval(); }
+    }
+
+    function reloadAfterApproval() {
+      if (isFirstLoad || !(globalData.tables && globalData.tables['Data'])) fetchData(); else refreshAppInBackground(0);
+    }
+
+    function openAccount() {
+      const u = AUTH.me && AUTH.me.user;
+      if (!AUTH.token) { if (typeof liff !== 'undefined' && liffReady && !liff.isLoggedIn()) liff.login({ redirectUri: location.href }); else Swal.fire({ icon: 'info', title: 'กรุณาเปิดระบบผ่าน LINE', text: 'การลงทะเบียนใช้บัญชี LINE ของคุณ' }); return; }
+      if (!u) return openRegister();
+      Swal.fire({
+        title: 'บัญชีของฉัน',
+        html: `<div class="text-left text-sm space-y-2">
+            <div><b>ชื่อ:</b> ${esc(u.name)}</div>
+            <div><b>บทบาท:</b> ${esc((u.roles || []).join(', ') || '-')}</div>
+            <div><b>ตึก:</b> ${esc((u.wards || []).join(', ') || '-')}</div>
+            <div><b>สถานะ:</b> ${esc(u.status)}</div>
+            <div class="text-xs text-slate-400">ล็อกสิทธิ์: ${AUTH.me.lock ? 'เปิดอยู่' : 'ยังปิดอยู่ (ทุกคนใช้ได้ตามเดิม)'}</div></div>`,
+        showCancelButton: true, confirmButtonText: 'ขอเปลี่ยนข้อมูล', cancelButtonText: 'ปิด', confirmButtonColor: '#0d9488'
+      }).then(r => { if (r.isConfirmed) openRegister(); });
+    }
+
+    function wardCheckboxes(depts, selected, name) {
+      const groups = {};
+      (depts || []).forEach(d => { const t = d.type || 'อื่น ๆ'; (groups[t] = groups[t] || []).push(d.name); });
+      return Object.keys(groups).map(t => `<div class="mt-2"><div class="text-xs font-bold text-slate-500 mb-1">${esc(t)}</div><div class="flex flex-wrap gap-1">${groups[t].map(n =>
+        `<label class="ward-pill"><input type="checkbox" name="${name}" value="${esc(n)}" ${selected.indexOf(n) > -1 ? 'checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div></div>`).join('');
+    }
+
+    function openRegister() {
+      const me = AUTH.me || {};
+      const u = me.user || {};
+      const roles = u.roles || [];
+      let names = [];
+      try { const supKey = getNameKey('Sup'); names = [...new Set(((globalData.tables || {})['Sup'] || []).map(r => String(r[supKey] || '').replace(/\s+/g, ' ').trim()).filter(Boolean))]; } catch (e) {}
+      Swal.fire({
+        title: me.firstUser ? 'ลงทะเบียน (ผู้ใช้คนแรกจะเป็นแอดมิน)' : 'ลงทะเบียนใช้งานระบบ',
+        width: 620,
+        html: `<div class="text-left text-sm space-y-3">
+            <div><label class="font-bold">ชื่อ-นามสกุล</label>
+              <input id="rg-name" class="w-full border rounded-lg px-3 py-2 mt-1" list="rg-names" value="${esc(u.name || '')}" placeholder="ชื่อ-นามสกุลจริง (ใช้จับคู่กับชื่อพยาบาลตรวจการ)">
+              <datalist id="rg-names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
+            <div><label class="font-bold">บทบาท (เลือกได้หลายอย่าง)</label>
+              <div class="flex flex-wrap gap-2 mt-1">${['ตึก', 'สุป', 'ทีมบริหาร'].map(r => `<label class="ward-pill"><input type="checkbox" name="rg-role" value="${r}" ${roles.indexOf(r) > -1 ? 'checked' : ''}><span>${r === 'ตึก' ? 'พยาบาลประจำตึก' : r === 'สุป' ? 'พยาบาลตรวจการ (สุป)' : 'ทีมบริหาร'}</span></label>`).join('')}</div></div>
+            <div><label class="font-bold">ตึกที่ปฏิบัติงาน (สำหรับพยาบาลประจำตึก เลือกได้หลายตึก)</label>
+              ${wardCheckboxes(me.depts, u.wards || [], 'rg-ward')}</div>
+            <p class="text-xs text-slate-400">ระบบใช้บัญชี LINE ของคุณยืนยันตัวตน ${me.firstUser ? '• คุณเป็นผู้ใช้คนแรก จะได้สิทธิ์แอดมินทันที' : '• หลังส่งแล้วรอแอดมินอนุมัติ'}</p>
+          </div>`,
+        showCancelButton: true, confirmButtonText: 'ส่งลงทะเบียน', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#0d9488', focusConfirm: false,
+        preConfirm: () => {
+          const name = document.getElementById('rg-name').value.trim();
+          const rs = [...document.querySelectorAll('input[name="rg-role"]:checked')].map(x => x.value);
+          const ws = [...document.querySelectorAll('input[name="rg-ward"]:checked')].map(x => x.value);
+          if (!name) { Swal.showValidationMessage('กรุณาใส่ชื่อ-นามสกุล'); return false; }
+          if (!rs.length) { Swal.showValidationMessage('กรุณาเลือกบทบาท'); return false; }
+          if (rs.indexOf('ตึก') > -1 && !ws.length) { Swal.showValidationMessage('กรุณาเลือกตึกที่ปฏิบัติงาน'); return false; }
+          return { name, roles: rs, wards: ws };
+        }
+      }).then(async r => {
+        if (!r.isConfirmed) { if (AUTH.me && AUTH.me.lock && !myUser()) showAuthGate(); return; }
+        Swal.fire({ title: 'กำลังส่งข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        try {
+          AUTH.me = await apiCallRaw('register', [r.value]);
+          applyRoleUI();
+          const ok = myUser();
+          Swal.fire({ icon: 'success', title: ok ? 'ลงทะเบียนสำเร็จ' : 'ส่งลงทะเบียนแล้ว', text: ok ? 'เริ่มใช้งานได้เลย' : 'กรุณารอแอดมินอนุมัติ', timer: 2500, showConfirmButton: false });
+          if (ok) reloadAfterApproval();
+        } catch (e) { Swal.fire('ลงทะเบียนไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
+      });
+    }
+
+    // ---------- หน้า "กรอกยอดตึก" สำหรับพยาบาลประจำตึก ----------
+    let WARD_SEL = null;
+    function thaiDateStrOf(d) { return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear() + 543}`; }
+    function currentShiftNow() {
+      const now = new Date(), d = new Date(now), mins = now.getHours() * 60 + now.getMinutes();
+      let shift;
+      if (mins < 30) { d.setDate(d.getDate() - 1); shift = 'เวรบ่าย'; }
+      else if (mins < 510) shift = 'เวรดึก';
+      else if (mins < 990) shift = 'เวรเช้า';
+      else shift = 'เวรบ่าย';
+      return { date: thaiDateStrOf(d), shift };
+    }
+    function myWardDepts() {
+      const u = myUser();
+      const depts = globalData.tables['แผนก'] || [];
+      const wards = u ? (u.wards || []) : [];
+      return wards.length ? depts.filter(d => wards.indexOf(String(d['แผนก']).trim()) > -1) : (hasRole('แอดมิน') ? depts : []);
+    }
+    function showWardEntry() {
+      const view = document.getElementById('ward-entry-view');
+      if (!view) return;
+      if (!WARD_SEL) WARD_SEL = currentShiftNow();
+      const { date, shift } = WARD_SEL;
+      const id = date + shift;
+      const hasShift = (globalData.tables['Data'] || []).some(r => String(r['ID'] || '').trim() === id);
+      const depts = myWardDepts();
+      const prevId = currentDailyRecordId;
+      currentDailyRecordId = id;
+      let cards = '';
+      try { cards = depts.map(d => generateCard(d, d['ประเภท'] === 'OPD' ? 'OPD' : 'IPD', date, shift)).join(''); } finally { if (!hasShift) currentDailyRecordId = prevId; }
+      const u = myUser();
+      view.innerHTML = `<div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-xl md:text-2xl font-bold text-emerald-800"><i class="fa-solid fa-hospital-user mr-2"></i>กรอกยอดตึก</h2>
+            <div class="text-sm text-slate-500">${u ? esc(u.name) : ''}</div>
+          </div>
+          <div class="flex flex-wrap gap-2 items-end mb-4">
+            <label class="text-sm font-bold text-slate-600">วันที่<br><input type="date" id="we-date" value="${esc(toInputDate(date))}" onchange="onWardSelChange()" class="border rounded-lg px-3 py-2 mt-1"></label>
+            <label class="text-sm font-bold text-slate-600">เวร<br><select id="we-shift" onchange="onWardSelChange()" class="border rounded-lg px-3 py-2 mt-1">${['เวรเช้า', 'เวรบ่าย', 'เวรดึก'].map(s => `<option ${s === shift ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+            <button type="button" onclick="WARD_SEL = currentShiftNow(); showWardEntry();" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-sm font-bold"><i class="fa-solid fa-clock"></i> เวรปัจจุบัน</button>
+          </div>
+          ${!depts.length ? `<div class="p-6 text-center text-slate-500">บัญชีนี้ยังไม่ได้ผูกกับตึกใด กรุณาแจ้งแอดมิน</div>`
+            : !hasShift ? `<div class="p-6 text-center rounded-xl bg-amber-50 border border-amber-200">
+                <div class="font-bold text-amber-800 mb-2">ยังไม่มีเวรนี้ในระบบ (${esc(date)} ${esc(shift)})</div>
+                <button type="button" onclick="wardStartShift()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold"><i class="fa-solid fa-play"></i> เริ่มกรอกเวรนี้</button>
+                <div class="text-xs text-slate-500 mt-2">ระบบจะสร้างแบบฟอร์มของทุกตึกสำหรับเวรนี้ให้ (ต้องมีสัญญาณอินเทอร์เน็ต)</div></div>`
+            : `<div class="grid grid-cols-2 md:grid-cols-4 gap-3">${cards}</div>
+               <p class="text-xs text-slate-400 mt-3">แตะการ์ดตึกเพื่อกรอกหรือแก้ไข • สีเขียว = กรอกแล้ว • สีแดง = ยังไม่กรอก</p>`}
+        </div>`;
+    }
+    function onWardSelChange() {
+      const iso = document.getElementById('we-date').value;
+      WARD_SEL = { date: fromInputDate(iso) || WARD_SEL.date, shift: document.getElementById('we-shift').value };
+      showWardEntry();
+    }
+    async function wardStartShift() {
+      if (navigator.onLine === false) return Swal.fire({ icon: 'info', title: 'ต้องมีสัญญาณอินเทอร์เน็ต', text: 'การเริ่มเวรใหม่ครั้งแรกต้องเชื่อมต่อระบบ หลังจากนั้นกรอกตอนสัญญาณไม่ดีได้' });
+      Swal.fire({ title: 'กำลังเตรียมแบบฟอร์มเวรนี้...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        await apiCallRaw('ensureShift', [{ date: WARD_SEL.date, shift: WARD_SEL.shift }]);
+        applyFreshAppData(await offlineGetAppData());
+        Swal.close();
+        showWardEntry();
+      } catch (e) { Swal.fire('เริ่มเวรไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
+    }
+
+    // ---------- หน้า "ผู้ใช้และสิทธิ์" สำหรับแอดมิน ----------
+    let USERS_ADMIN = { users: [], lock: false, depts: [], filter: 'รออนุมัติ' };
+    async function showUsersAdmin(reload) {
+      const view = document.getElementById('users-view');
+      if (!view) return;
+      if (reload !== false) {
+        view.innerHTML = '<div class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลดรายชื่อผู้ใช้...</div>';
+        try { const r = await apiCallRaw('adminUsers', []); USERS_ADMIN = Object.assign(USERS_ADMIN, r); }
+        catch (e) { view.innerHTML = `<div class="p-8 text-center text-rose-500">${esc(e.message || String(e))}</div>`; return; }
+      }
+      const all = USERS_ADMIN.users || [];
+      const pend = all.filter(u => u.status === 'รออนุมัติ').length;
+      const list = USERS_ADMIN.filter === 'ทั้งหมด' ? all : all.filter(u => u.status === USERS_ADMIN.filter);
+      const chip = (t, c) => `<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold ${c}">${esc(t)}</span>`;
+      view.innerHTML = `<div class="bg-white rounded-2xl shadow-sm border border-violet-100 p-4 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h2 class="text-xl md:text-2xl font-bold text-violet-800"><i class="fa-solid fa-user-shield mr-2"></i>ผู้ใช้และสิทธิ์</h2>
+            <button type="button" onclick="toggleLock()" class="px-4 py-2 rounded-xl font-bold text-sm ${USERS_ADMIN.lock ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-700'}">
+              <i class="fa-solid ${USERS_ADMIN.lock ? 'fa-lock' : 'fa-lock-open'}"></i> ล็อกสิทธิ์: ${USERS_ADMIN.lock ? 'เปิดอยู่' : 'ปิดอยู่'}</button>
+          </div>
+          <p class="text-xs text-slate-500 mb-3">${USERS_ADMIN.lock ? 'เปิดอยู่: เฉพาะผู้ที่ได้รับอนุมัติเท่านั้นที่ใช้ระบบได้ และเห็นข้อมูลตามบทบาท' : 'ปิดอยู่: ทุกคนยังใช้ระบบได้ตามเดิม ควรให้ทุกคนลงทะเบียนและอนุมัติให้ครบก่อนเปิด'}</p>
+          <div class="flex flex-wrap gap-2 mb-4">${['รออนุมัติ', 'อนุมัติ', 'ระงับ', 'ทั้งหมด'].map(f => `<button type="button" onclick="USERS_ADMIN.filter='${f}'; showUsersAdmin(false)" class="px-3 py-1.5 rounded-full text-sm font-bold ${USERS_ADMIN.filter === f ? 'bg-violet-600 text-white' : 'bg-violet-50 text-violet-700'}">${f}${f === 'รออนุมัติ' && pend ? ` (${pend})` : ''}</button>`).join('')}</div>
+          <div class="space-y-2">${list.length ? list.map(u => `<div class="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50">
+              ${u.picture ? `<img src="${esc(u.picture)}" class="w-10 h-10 rounded-full object-cover" alt="">` : '<i class="fa-solid fa-circle-user text-3xl text-slate-300"></i>'}
+              <div class="flex-1 min-w-[180px]"><div class="font-bold text-slate-800">${esc(u.name)} <span class="text-xs font-normal text-slate-400">LINE: ${esc(u.lineName)}</span></div>
+                <div class="flex flex-wrap gap-1 mt-1">${(u.roles || []).map(r => chip(r, 'bg-violet-100 text-violet-700')).join('')}${(u.wards || []).map(w => chip(w, 'bg-emerald-100 text-emerald-700')).join('')}
+                  ${chip(u.status, u.status === 'อนุมัติ' ? 'bg-teal-100 text-teal-700' : u.status === 'ระงับ' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700')}</div>
+                <div class="text-[11px] text-slate-400 mt-1">ลงทะเบียน ${esc(u.registeredAt)}${u.updatedBy ? ' • ล่าสุดโดย ' + esc(u.updatedBy) + ' ' + esc(u.updatedAt) : ''}</div></div>
+              <div class="flex gap-2">${u.status !== 'อนุมัติ' ? `<button type="button" onclick="adminQuick('${esc(u.userId)}','อนุมัติ')" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-sm font-bold"><i class="fa-solid fa-check"></i> อนุมัติ</button>` : ''}
+                <button type="button" onclick="adminEditUser('${esc(u.userId)}')" class="px-3 py-1.5 rounded-lg bg-white border text-slate-700 text-sm font-bold"><i class="fa-solid fa-pen"></i> แก้ไข</button></div>
+            </div>`).join('') : '<div class="p-6 text-center text-slate-400">ไม่มีรายการ</div>'}</div></div>`;
+    }
+    async function adminSave(payload) {
+      Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try { const r = await apiCallRaw('adminUpdateUser', [payload]); USERS_ADMIN = Object.assign(USERS_ADMIN, r); Swal.close(); showUsersAdmin(false); if (payload.userId === AUTH.uid) loadMe(); }
+      catch (e) { Swal.fire('บันทึกไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
+    }
+    function adminQuick(uid, status) {
+      const u = (USERS_ADMIN.users || []).find(x => x.userId === uid); if (!u) return;
+      adminSave({ userId: uid, name: u.name, roles: u.roles, wards: u.wards, status });
+    }
+    function adminEditUser(uid) {
+      const u = (USERS_ADMIN.users || []).find(x => x.userId === uid); if (!u) return;
+      Swal.fire({
+        title: 'แก้ไขสิทธิ์ผู้ใช้', width: 640,
+        html: `<div class="text-left text-sm space-y-3">
+            <div><label class="font-bold">ชื่อ-นามสกุล</label><input id="ad-name" class="w-full border rounded-lg px-3 py-2 mt-1" value="${esc(u.name)}"></div>
+            <div><label class="font-bold">บทบาท</label><div class="flex flex-wrap gap-2 mt-1">${['แอดมิน', 'ทีมบริหาร', 'สุป', 'ตึก'].map(r => `<label class="ward-pill"><input type="checkbox" name="ad-role" value="${r}" ${u.roles.indexOf(r) > -1 ? 'checked' : ''}><span>${r}</span></label>`).join('')}</div></div>
+            <div><label class="font-bold">ตึก</label>${wardCheckboxes(USERS_ADMIN.depts, u.wards || [], 'ad-ward')}</div>
+            <div><label class="font-bold">สถานะ</label><select id="ad-status" class="w-full border rounded-lg px-3 py-2 mt-1">${['อนุมัติ', 'รออนุมัติ', 'ระงับ'].map(s => `<option ${s === u.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
+          </div>`,
+        showCancelButton: true, confirmButtonText: 'บันทึก', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#7c3aed', focusConfirm: false,
+        preConfirm: () => ({ userId: uid, name: document.getElementById('ad-name').value.trim(),
+          roles: [...document.querySelectorAll('input[name="ad-role"]:checked')].map(x => x.value),
+          wards: [...document.querySelectorAll('input[name="ad-ward"]:checked')].map(x => x.value),
+          status: document.getElementById('ad-status').value })
+      }).then(r => { if (r.isConfirmed) adminSave(r.value); });
+    }
+    async function toggleLock() {
+      const on = !USERS_ADMIN.lock;
+      const approved = (USERS_ADMIN.users || []).filter(u => u.status === 'อนุมัติ').length;
+      const r = await Swal.fire({
+        icon: on ? 'warning' : 'question', title: on ? 'เปิดล็อกสิทธิ์?' : 'ปิดล็อกสิทธิ์?',
+        html: on ? `หลังเปิด เฉพาะผู้ที่ได้รับอนุมัติ (ตอนนี้ ${approved} คน) จะใช้ระบบได้<br>ผู้ที่ยังไม่ลงทะเบียนจะเข้าระบบไม่ได้จนกว่าจะได้รับอนุมัติ` : 'หลังปิด ทุกคนจะใช้ระบบได้ตามเดิมโดยไม่ต้องลงทะเบียน',
+        showCancelButton: true, confirmButtonText: on ? 'เปิดล็อก' : 'ปิดล็อก', cancelButtonText: 'ยกเลิก', confirmButtonColor: on ? '#e11d48' : '#0d9488'
+      });
+      if (!r.isConfirmed) return;
+      try { const res = await apiCallRaw('adminSetLock', [{ on }]); USERS_ADMIN.lock = res.lock; if (AUTH.me) AUTH.me.lock = res.lock; showUsersAdmin(false); toastMsg(res.lock ? 'เปิดล็อกสิทธิ์แล้ว' : 'ปิดล็อกสิทธิ์แล้ว'); }
+      catch (e) { Swal.fire('ไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
     }
 
     const API_ACTIONS = {
@@ -888,7 +1315,14 @@
       saveSwap:           { method: 'POST', args: ['data'] },
       appDataFast:        { method: 'GET',  args: [] },
       saveRecordFast:     { method: 'POST', args: ['data'] },
-      deleteRecordFast:   { method: 'POST', args: ['data'] }
+      deleteRecordFast:   { method: 'POST', args: ['data'] },
+      // ผู้ใช้และสิทธิ์ (ยืนยันตัวตนด้วยบัญชี LINE)
+      me:                 { method: 'GET',  args: [] },
+      register:           { method: 'POST', args: ['data'] },
+      adminUsers:         { method: 'GET',  args: [] },
+      adminUpdateUser:    { method: 'POST', args: ['data'] },
+      adminSetLock:       { method: 'POST', args: ['data'] },
+      ensureShift:        { method: 'POST', args: ['data'] }
     };
 
     // เส้นทางหลัก: โหลด/บันทึก/ลบ/อัปโหลด ผ่านระบบจำข้อมูลในเครื่อง (ใช้งานได้แม้สัญญาณไม่ดี)
@@ -902,6 +1336,14 @@
     }
 
     function apiCallRaw(action, positionalArgs) {
+      return waitAuth().then(() => apiCallRawNow(action, positionalArgs));
+    }
+    function apiErr(res, fallback) {
+      const e = new Error((res && res.error) || fallback);
+      if (res && res.code) e.code = res.code;
+      return e;
+    }
+    function apiCallRawNow(action, positionalArgs) {
       const cfg = API_ACTIONS[action];
       if (!cfg) return Promise.reject(new Error('Unknown action: ' + action));
       const params = { action: action };
@@ -910,7 +1352,8 @@
         if (v !== undefined && v !== null && typeof v === 'object') v = JSON.stringify(v);
         if (v !== undefined && v !== null) params[name] = v;
       });
-      if (cfg.method === 'GET') {
+      if (AUTH.token) params.tk = AUTH.token; // ส่งในเนื้อหาคำขอแบบ POST เท่านั้น ไม่ใส่ในลิงก์
+      if (cfg.method === 'GET' && !AUTH.token) {
         return new Promise((resolve, reject) => {
           const cbName = '__cb_' + Date.now() + '_' + Math.round(Math.random() * 1e6);
           params.callback = cbName;
@@ -923,7 +1366,7 @@
           window[cbName] = function (res) {
             cleanup();
             if (res && res.success) resolve(res.data);
-            else reject(new Error((res && res.error) || 'Unknown server error'));
+            else reject(apiErr(res, 'Unknown server error'));
           };
           script.onerror = () => { cleanup(); reject(new Error('Network error / GAS_WEB_APP_URL ไม่ถูกต้อง')); };
           const qs = Object.keys(params).map(k => encodeURIComponent(k) + '=' + encodeURIComponent(params[k])).join('&');
@@ -942,7 +1385,7 @@
           .then(r => r.json())
           .then(res => {
             if (res && res.success) return res.data;
-            throw new Error((res && res.error) || 'Server error');
+            throw apiErr(res, 'Server error');
           });
       }
     }
@@ -1089,13 +1532,18 @@
 
     async function saveSnapshot(c) {
       if (!c || !c.tables) return;
-      await LocalStore.set('appSnap', c);
+      await LocalStore.set(snapKey(), c);
+      LocalStore.del('appSnap').catch(() => {}); // ลบข้อมูลรูปแบบเดิม (ก่อนมีระบบผู้ใช้)
       const recent = (await LocalStore.get('recentOps')) || [];
       await LocalStore.set('recentOps', recent.filter(op => (op.serverAt || 0) > (Number(c.ts) || 0)));
     }
 
     async function loadCachedApp() {
-      try { const c = await LocalStore.get('appSnap'); return (c && c.tables) ? await buildAppFromSnapshot(c) : null; }
+      try {
+        let c = await LocalStore.get(snapKey());
+        if (!(c && c.tables) && !lastUid()) c = await LocalStore.get('appSnap'); // เครื่องที่เคยใช้ก่อนมีระบบผู้ใช้
+        return (c && c.tables) ? await buildAppFromSnapshot(c) : null;
+      }
       catch (e) { return null; }
     }
 
@@ -1291,7 +1739,8 @@
         if (currentSheet === 'DailyRecord') showDailyRecord(currentDailyRecordId);
         else if (currentSheet === 'DailyDashboard') renderDailyDashboard();
         else if (currentSheet === 'MonthlyDashboard') renderMonthlyDashboard();
-        else if (currentSheet !== 'WISOP' && currentSheet !== 'Roster') renderTable();
+        else if (currentSheet === 'WardEntry') showWardEntry();
+        else if (currentSheet !== 'WISOP' && currentSheet !== 'Roster' && currentSheet !== 'Users') renderTable();
       } catch (e) { console.error(e); }
     }
 
@@ -1487,7 +1936,7 @@
           const p = op.payload || {};
           const prior = ROS_SWAPS.filter(x => x['วันที่เวร'] === p.shiftDate && x['เวร'] === p.shift && String(x['ประเภทเวร']) === String(p.rosterType) && String(x['แถวตารางเวร']) === String(p.rosterRow)).length;
           ROS_SWAPS.push({ __opid: op.id, 'วันที่ขอแลก': op.requestedAt || '', 'วันที่เวร': p.shiftDate, 'เวร': p.shift, 'ประเภทเวร': p.rosterType,
-            'ผู้ขอแลกเวร': p.requester, 'ลงชื่อผู้ขอแลกเวร': 'data:image/png;base64,' + p.sigRequester,
+            'เจ้าของเวร': p.requester, 'ลงชื่อเจ้าของเวร': 'data:image/png;base64,' + p.sigRequester,
             'ผู้รับแลกเวร': p.receiver + ' (รอส่ง)', 'ลงชื่อผู้รับแลกเวร': 'data:image/png;base64,' + p.sigReceiver,
             'ครั้งที่': prior + 1, 'แถวตารางเวร': p.rosterRow });
         }
@@ -1586,7 +2035,7 @@
           ${rosSwapHistoryHtml(ev)}
         </div>`).join('');
       if (!ROS_DAY_EVS.length) html = '<p class="text-center text-slate-400 py-4 text-xs italic">ไม่มีข้อมูลเวร</p>';
-      html += `<div class="mt-4 pt-4 border-t border-slate-100"><button onclick="rosAddShift('${esc(tDate)}')" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 rounded-lg text-xs flex justify-center items-center gap-2"><i class="fas fa-plus"></i> เพิ่มเวร (Manual)</button></div>`;
+      if (hasRole('แอดมิน')) html += `<div class="mt-4 pt-4 border-t border-slate-100"><button onclick="rosAddShift('${esc(tDate)}')" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 rounded-lg text-xs flex justify-center items-center gap-2"><i class="fas fa-plus"></i> เพิ่มเวร (Manual)</button></div>`;
       document.getElementById('rosViewContent').innerHTML = html;
       rosOpen('rosViewModal');
     }
@@ -1598,7 +2047,7 @@
       let c = ROS_SWAPS.filter(r => same(r['วันที่เวร'], ev.date) && same(r['เวร'], ev.note) && same(r['ประเภทเวร'], ev.type));
       if (!c.length) return [];
       let byRow = c.filter(r => same(r['แถวตารางเวร'], ev.rowIndex));
-      let list = byRow.length ? byRow : c.filter(r => same(r['ผู้รับแลกเวร'], ev.name) || same(r['ผู้ขอแลกเวร'], ev.name));
+      let list = byRow.length ? byRow : c.filter(r => same(r['ผู้รับแลกเวร'], ev.name) || same(r['เจ้าของเวร'] || r['ผู้ขอแลกเวร'], ev.name));
       return list.slice().sort((a, b) => (Number(a['ครั้งที่']) || 0) - (Number(b['ครั้งที่']) || 0));
     }
 
@@ -1609,7 +2058,7 @@
       return `<div class="swap-hist"><div class="font-bold text-amber-700 mb-1"><i class="fas fa-right-left"></i> ประวัติการแลกเวร</div>
         ${list.map(r => `<div class="py-1 border-t border-slate-100 first:border-0">
           <span class="font-bold">ครั้งที่ ${esc(r['ครั้งที่'] || '-')}</span> • ขอแลก ${esc(r['วันที่ขอแลก'] || '-')}<br>
-          ${esc(r['ผู้ขอแลกเวร'] || '-')} ${sig(r['ลงชื่อผู้ขอแลกเวร'])} <i class="fas fa-arrow-right text-amber-500 mx-1"></i> <b>${esc(r['ผู้รับแลกเวร'] || '-')}</b> ${sig(r['ลงชื่อผู้รับแลกเวร'])}
+          ${esc(r['เจ้าของเวร'] || r['ผู้ขอแลกเวร'] || '-')} ${sig(r['ลงชื่อเจ้าของเวร'] || r['ลงชื่อผู้ขอแลกเวร'])} <i class="fas fa-arrow-right text-amber-500 mx-1"></i> <b>${esc(r['ผู้รับแลกเวร'] || '-')}</b> ${sig(r['ลงชื่อผู้รับแลกเวร'])}
         </div>`).join('')}</div>`;
     }
 
@@ -1673,9 +2122,9 @@
             </div>
             ${prior.length ? `<div class="text-[12px] text-amber-700 bg-amber-50 border border-amber-100 rounded-lg p-2"><i class="fas fa-circle-info"></i> เวรนี้แลกมาแล้ว ${prior.length} ครั้ง รายการนี้จะบันทึกเป็นครั้งที่ ${prior.length + 1}</div>` : ''}
             <div class="rounded-xl border border-rose-100 bg-rose-50/50 p-3">
-              <label class="font-bold text-rose-700 text-xs">ผู้ขอแลกเวร</label>
+              <label class="font-bold text-rose-700 text-xs">เจ้าของเวร</label>
               <input id="swp-req" class="${box} bg-white mt-1 mb-2" value="${esc(ev.name)}" readonly>
-              <div class="flex justify-between items-end"><label class="font-bold text-rose-700 text-xs">ลงชื่อผู้ขอแลกเวร</label><button type="button" onclick="sigClear('swp-sigA')" class="text-[11px] text-slate-500 underline">ล้างลายเซ็น</button></div>
+              <div class="flex justify-between items-end"><label class="font-bold text-rose-700 text-xs">ลงชื่อเจ้าของเวร</label><button type="button" onclick="sigClear('swp-sigA')" class="text-[11px] text-slate-500 underline">ล้างลายเซ็น</button></div>
               <canvas id="swp-sigA" class="swap-sig mt-1"></canvas>
             </div>
             <div class="rounded-xl border border-teal-100 bg-teal-50/50 p-3">
@@ -1692,9 +2141,9 @@
         preConfirm: () => {
           const receiver = document.getElementById('swp-rec').value.trim();
           if (!receiver) { Swal.showValidationMessage('กรุณาระบุชื่อผู้รับแลกเวร'); return false; }
-          if (receiver === String(ev.name).trim()) { Swal.showValidationMessage('ผู้รับแลกเวรต้องเป็นคนละคนกับผู้ขอแลก'); return false; }
+          if (receiver === String(ev.name).trim()) { Swal.showValidationMessage('ผู้รับแลกเวรต้องเป็นคนละคนกับเจ้าของเวร'); return false; }
           const sigA = sigBase64('swp-sigA'), sigB = sigBase64('swp-sigB');
-          if (!sigA) { Swal.showValidationMessage('กรุณาลงชื่อผู้ขอแลกเวร'); return false; }
+          if (!sigA) { Swal.showValidationMessage('กรุณาลงชื่อเจ้าของเวร'); return false; }
           if (!sigB) { Swal.showValidationMessage('กรุณาลงชื่อผู้รับแลกเวร'); return false; }
           return { receiver, sigA, sigB };
         }
@@ -2469,6 +2918,7 @@
       renderMenus();
       try { switchTab('DailyRecord'); } catch(e) { console.error(e); }
       fetchData();
+      loadMe(); // ตรวจบัญชีผู้ใช้ (รอเข้าสู่ระบบ LINE ก่อน)
       initLiff(); // ✅ แก้ไข: เรียก LIFF init ตอนนี้ที่แน่ใจว่า SDK โหลดเสร็จแล้ว (กัน race condition)
     };
 
@@ -2491,27 +2941,19 @@
       }
     }
 
-    function renderMenus() {
-      document.getElementById('menu-container').innerHTML = menuItems.map(menu => `
-        <button onclick="switchTab('${esc(menu.sheet)}')" class="w-full text-left px-4 py-3 rounded-xl transition-all duration-200 ${currentSheet === menu.sheet ? 'bg-gradient-to-r from-teal-50 to-cyan-50 border-l-4 border-cyan-500 text-teal-800 font-bold shadow-sm' : 'text-gray-600 hover:bg-gray-50'}">
-          <i class="fa-solid ${menu.icon} ${menu.color} w-6"></i> ${esc(menu.label)}
-        </button>
-      `).join('');
-    }
-
     // ✅ แก้ไข: ควบคุมการเปิด-ปิด ปุ่มและตัวกรองตามหน้าที่เลือก
     // ชีตข้อมูลหลัก (master data) ที่ไม่มีวันที่/เวรให้กรอง และอยากให้มีปุ่ม "+ เพิ่มรายชื่อใหม่" ของตัวเอง
     const MASTER_DATA_SHEETS = ['HR', 'Sup', 'Doc', 'แผนก'];
 
     function switchTab(sheetName) {
       currentSheet = sheetName;
-      ['table-view','daily-record-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      ['table-view','daily-record-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
 
       let addBtnContainer = document.getElementById('headerAddBtnContainer');
       let addBtn = document.getElementById('headerAddBtn');
       let filterSection = document.getElementById('filterSection');
 
-      if (sheetName === 'DailyRecord') {
+      if (sheetName === 'DailyRecord' && !allowedSheets()) {
         if(addBtnContainer) addBtnContainer.classList.remove('hidden');
         if(addBtn) {
           addBtn.classList.remove('hidden');
@@ -2519,7 +2961,7 @@
           addBtn.innerHTML = `<i class="fa-solid fa-plus"></i> เพิ่มข้อมูลเวรใหม่`;
         }
         if(filterSection) filterSection.classList.add('hidden');
-      } else if (sheetName === 'WISOP' || sheetName === 'Roster') {
+      } else if (['DailyRecord', 'WISOP', 'Roster', 'WardEntry', 'Users'].includes(sheetName)) {
         if(addBtnContainer) addBtnContainer.classList.add('hidden');
         if(addBtn) addBtn.classList.add('hidden');
         if(filterSection) filterSection.classList.add('hidden');
@@ -2552,6 +2994,12 @@
       } else if (sheetName === 'Roster') {
         document.getElementById('roster-view').classList.remove('hidden');
         showRoster();
+      } else if (sheetName === 'WardEntry') {
+        document.getElementById('ward-entry-view').classList.remove('hidden');
+        showWardEntry();
+      } else if (sheetName === 'Users') {
+        document.getElementById('users-view').classList.remove('hidden');
+        showUsersAdmin();
       } else if (sheetName === 'MonthlyDashboard') {
         document.getElementById('monthly-dashboard-view').classList.remove('hidden');
         initMonthlyFilters();
@@ -2573,6 +3021,8 @@
       else if (currentSheet === 'MonthlyDashboard') { initMonthlyFilters(); renderMonthlyDashboard(); }
       else if (currentSheet === 'WISOP') { wiLoad(); }
       else if (currentSheet === 'Roster') { rosFetch(); }
+      else if (currentSheet === 'WardEntry') { showWardEntry(); }
+      else if (currentSheet === 'Users') { showUsersAdmin(); }
       else renderTable();
     }
 
@@ -2600,7 +3050,10 @@
       const action = new URLSearchParams(location.search).get('action');
       if (!action) return;
 
-      if (action === 'newshift') {
+      if (action === 'ward') {
+        // ทางลัด "กรอกยอดตึก" สำหรับ Rich Menu ของ LINE
+        switchTab('WardEntry');
+      } else if (action === 'newshift') {
         // เปิดโมเดล "เพิ่มข้อมูล (ข้อมูลเวรหลักพยาบาลตรวจการ)" ทันที — ใช้ทางเข้าเดียวกับปุ่ม "เพิ่มข้อมูลเวรใหม่" บนหน้าเว็บปกติ
         openModal(null, 'Data');
       } else if (action === 'newhr') {
@@ -2654,6 +3107,7 @@
           fetchDone = true; clearTimeout(safetyTimer);
           appRefreshing = false; updateNetBadge();
           console.error('[fetchData] failure', err);
+          if (err && err.code === 'AUTH') { if (Swal.isVisible()) Swal.close(); loadMe(); return; }
           if (cached) { toastMsg('ยังเชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กำลังแสดงข้อมูลที่จำไว้ในเครื่อง', 4500); return; }
           Swal.fire('เกิดข้อผิดพลาดของเซิร์ฟเวอร์', (err && err.message) || String(err), 'error');
         })
@@ -2676,7 +3130,7 @@
           const currentYear = new Date().getFullYear() + 543;
           yearSelect.value = yearsList.includes(currentYear) ? currentYear : (yearsList[0] || currentYear);
           isFirstLoad = false;
-          switchTab('DailyRecord');
+          switchTab(startSheet());
           checkUrlShortcutAction(); // ✅ ใหม่: เช็ค URL parameter สำหรับทางลัดจาก Rich Menu (เช่น ?action=newshift)
         } else {
           if (Array.from(yearSelect.options).some(opt => opt.value == currentSelectedYear)) yearSelect.value = currentSelectedYear;
@@ -2698,7 +3152,7 @@
 
     function showDailyRecord(dataId = null) {
       currentSheet = 'DailyRecord';
-      ['table-view','daily-dashboard-view','monthly-dashboard-view'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['table-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
       document.getElementById('daily-record-view').classList.remove('hidden');
       renderMenus();
 
@@ -4858,6 +5312,7 @@
               if (!savedId && globalData.tables['Data'] && globalData.tables['Data'][0]) savedId = globalData.tables['Data'][0]['ID'];
               showDailyRecord(savedId);
             } else if (currentSheet === 'DailyRecord') { showDailyRecord(currentDailyRecordId); }
+            else if (currentSheet === 'WardEntry') { showWardEntry(); }
             else if (currentSheet === 'DailyDashboard') { renderDailyDashboard(); }
             else if (currentSheet === 'MonthlyDashboard') { renderMonthlyDashboard(); }
             else { renderTable(); }
@@ -4884,6 +5339,7 @@
                 if(!res || !res.tables) throw new Error("ลบข้อมูลไม่สำเร็จ");
                 globalData = res;
                 if (currentSheet === 'DailyRecord') showDailyRecord();
+                else if (currentSheet === 'WardEntry') showWardEntry();
                 else if (currentSheet === 'DailyDashboard') renderDailyDashboard();
                 else if (currentSheet === 'MonthlyDashboard') renderMonthlyDashboard();
                 else renderTable();
