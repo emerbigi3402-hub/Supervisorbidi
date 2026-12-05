@@ -72,20 +72,34 @@
     return mode === 'report' ? 'รายงานประจำวัน (ส่งครั้งที่ 2)' : 'สรุปข้อมูลเวรประจำวัน';
   }
 
-  async function fetchFlex(mode) {
-    const url = GAS_ENDPOINT + '?action=flexData&mode=' + encodeURIComponent(mode);
-    const res = await fetch(url);
+  // ส่งโทเค็น LINE ไปยืนยันตัวตนกับเซิร์ฟเวอร์ (แบบ POST ไม่ใส่ในลิงก์) — ใช้ได้ทั้งตอนเปิดและปิดล็อกสิทธิ์
+  async function callApi(params) {
+    const fd = new FormData();
+    Object.keys(params).forEach(k => fd.append(k, params[k]));
+    try { const tk = liff.getAccessToken && liff.getAccessToken(); if (tk) fd.append('tk', tk); } catch (e) {}
+    const res = await fetch(GAS_ENDPOINT, { method: 'POST', body: fd });
     if (!res.ok) throw new Error('โหลดข้อมูลล้มเหลว (' + res.status + ')');
-    const json = await res.json();
-    if (!json.success) throw new Error(json.error || 'โหลดข้อมูลล้มเหลว');
+    return res.json();
+  }
+
+  async function fetchFlex(mode) {
+    let json;
+    try { json = await callApi({ action: 'flexData', mode: mode }); }
+    catch (e) { json = null; }
+    if (!json || (!json.success && json.code !== 'AUTH')) {
+      // สำรอง: วิธีเดิม (ใช้ได้เมื่อยังปิดล็อกสิทธิ์)
+      const res = await fetch(GAS_ENDPOINT + '?action=flexData&mode=' + encodeURIComponent(mode));
+      if (!res.ok) throw new Error('โหลดข้อมูลล้มเหลว (' + res.status + ')');
+      json = await res.json();
+    }
+    if (!json.success) throw new Error(json.code === 'AUTH' ? 'บัญชี LINE นี้ยังไม่ได้รับสิทธิ์ใช้งานระบบ กรุณาลงทะเบียนในระบบก่อน' : (json.error || 'โหลดข้อมูลล้มเหลว'));
     return json.data; // Flex Message JSON สำเร็จรูปจาก Apps Script
   }
 
   // รูปประจำตัวพยาบาลตรวจการทุกคน (ชีต Sup คอลัมน์ pIC) จากส่วนเสริม SupExt.gs
   async function fetchSupPics() {
     try {
-      const res = await fetch(GAS_ENDPOINT + '?action=supPics');
-      const json = await res.json();
+      const json = await callApi({ action: 'supPics' });
       return (json && json.success && Array.isArray(json.data)) ? json.data : [];
     } catch (e) { return []; }
   }
