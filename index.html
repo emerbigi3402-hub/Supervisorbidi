@@ -495,6 +495,32 @@
   .lic-red{background:#FEE2E2;color:#B91C1C;border-color:#F87171;animation:licPulse 1.6s ease-in-out infinite;}
   @keyframes licPulse{0%,100%{box-shadow:0 0 0 0 rgba(248,113,113,.55);}50%{box-shadow:0 0 0 4px rgba(248,113,113,0);}}
   .hr-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;flex-shrink:0;background:#fff;}
+  /* แถบสถานะสัญญาณ / รายการรอส่ง */
+  #netBadge{position:fixed;left:12px;bottom:12px;z-index:9990;display:none;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(15,23,42,.18);border:1px solid transparent;max-width:calc(100vw - 24px);}
+  #netBadge.nb-gray{background:#334155;color:#fff;}
+  #netBadge.nb-amber{background:#FEF3C7;color:#92400E;border-color:#FCD34D;}
+  #netBadge.nb-blue{background:#E0F2FE;color:#075985;border-color:#7DD3FC;}
+  #netBadge.nb-red{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;}
+  #netToast{position:fixed;left:50%;bottom:64px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:9991;background:rgba(15,23,42,.92);color:#fff;padding:9px 16px;border-radius:12px;font-size:13px;transition:all .25s;max-width:90vw;text-align:center;}
+  #netToast.show{opacity:1;transform:translate(-50%,0);}
+  /* หน้าต่างดูรูป/ไฟล์แนบ */
+  #fileViewer{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.82);display:flex;align-items:center;justify-content:center;padding:12px;}
+  #fileViewer .fv-panel{background:#fff;border-radius:16px;width:min(920px,100%);max-height:96vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);}
+  #fileViewer .fv-head{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e2e8f0;}
+  #fileViewer .fv-title{flex:1;font-weight:800;color:#0f172a;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #fileViewer .fv-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:13px;font-weight:700;white-space:nowrap;}
+  #fileViewer .fv-x{background:#fee2e2;color:#b91c1c;}
+  #fileViewer .fv-body{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;background:#f8fafc;min-height:240px;}
+  #fileViewer .fv-body img{max-width:100%;max-height:82vh;object-fit:contain;cursor:zoom-in;}
+  #fileViewer .fv-body img.fv-zoom{max-width:none;max-height:none;cursor:zoom-out;}
+  #fileViewer .fv-body iframe{width:100%;height:82vh;border:0;background:#fff;}
+  #fileViewer .fv-msg{color:#64748b;font-size:14px;padding:24px;text-align:center;}
+  .att-thumb{position:relative;display:inline-block;border-radius:12px;overflow:hidden;border:2px solid #e2e8f0;background:#fff;padding:0;}
+  .att-thumb img{display:block;height:96px;max-width:180px;object-fit:cover;}
+  .att-thumb span{position:absolute;right:4px;bottom:4px;background:rgba(15,23,42,.65);color:#fff;border-radius:8px;padding:1px 6px;font-size:12px;}
+  .att-thumb.att-round, .att-thumb.att-round img{border-radius:50%;width:96px;height:96px;}
+  .att-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc;font-weight:700;font-size:.9em;}
+  .swap-hist img{cursor:zoom-in;}
   /* แลกเวร */
   .swap-sig{border:2px dashed #cbd5e1;border-radius:12px;background:#fff;touch-action:none;width:100%;height:140px;display:block;cursor:crosshair;}
   .swap-hist{font-size:11px;background:rgba(255,255,255,.75);border-radius:10px;padding:6px 8px;margin-top:6px;color:#334155;}
@@ -857,12 +883,25 @@
       saveRecord:         { method: 'POST', args: ['sheetName', 'data', 'filterMonth', 'filterYear'] },
       deleteRecord:       { method: 'POST', args: ['sheetName', 'rowId', 'filterMonth', 'filterYear'] },
       uploadImageToDrive: { method: 'POST', args: ['base64', 'fileName', 'mimeType'] },
-      // ส่วนเสริม (ไฟล์ SupExt.gs): บันทึกแลกเวร
+      // ส่วนเสริม (ไฟล์ SupExt.gs): บันทึกแลกเวร / โหลดข้อมูลแบบเร็ว
       getSwaps:           { method: 'GET',  args: [] },
-      saveSwap:           { method: 'POST', args: ['data'] }
+      saveSwap:           { method: 'POST', args: ['data'] },
+      appDataFast:        { method: 'GET',  args: [] },
+      saveRecordFast:     { method: 'POST', args: ['data'] },
+      deleteRecordFast:   { method: 'POST', args: ['data'] }
     };
 
+    // เส้นทางหลัก: โหลด/บันทึก/ลบ/อัปโหลด ผ่านระบบจำข้อมูลในเครื่อง (ใช้งานได้แม้สัญญาณไม่ดี)
     function apiCall(action, positionalArgs) {
+      const a = positionalArgs || [];
+      if (action === 'getAppData') return offlineGetAppData();
+      if (action === 'saveRecord') return offlineSaveRecord(a[0], a[1]);
+      if (action === 'deleteRecord') return offlineDeleteRecord(a[0], a[1]);
+      if (action === 'uploadImageToDrive') return offlineUpload(a[0], a[1], a[2]);
+      return apiCallRaw(action, a);
+    }
+
+    function apiCallRaw(action, positionalArgs) {
       const cfg = API_ACTIONS[action];
       if (!cfg) return Promise.reject(new Error('Unknown action: ' + action));
       const params = { action: action };
@@ -895,7 +934,11 @@
       } else {
         const fd = new FormData();
         Object.keys(params).forEach(k => fd.append(k, params[k]));
-        return fetch(GAS_WEB_APP_URL, { method: 'POST', body: fd })
+        const ctrl = window.AbortController ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 90000) : null;
+        return fetch(GAS_WEB_APP_URL, { method: 'POST', body: fd, signal: ctrl ? ctrl.signal : undefined })
+          .catch(err => { throw (err && err.name === 'AbortError') ? new Error('Request timeout') : err; })
+          .finally(() => { if (timer) clearTimeout(timer); })
           .then(r => r.json())
           .then(res => {
             if (res && res.success) return res.data;
@@ -932,6 +975,368 @@
       window.google = window.google || {};
       window.google.script = { run: makeRunner(null, null) };
     })();
+
+    // =====================================================================
+    // 📶 ระบบจำข้อมูลในเครื่อง + บันทึกตอนไม่มีสัญญาณ (ส่งขึ้นระบบอัตโนมัติเมื่อสัญญาณกลับมา)
+    //   - ข้อมูลล่าสุดจากเซิร์ฟเวอร์เก็บในเครื่อง เปิดครั้งต่อไปแสดงได้ทันที แล้วค่อยอัปเดตเบื้องหลัง
+    //   - บันทึก/ลบ/แนบรูป/แลกเวร ตอนไม่มีสัญญาณ จะเข้าคิวรอส่งในเครื่อง
+    //   - เก็บใน IndexedDB (พื้นที่เก็บข้อมูลในเบราว์เซอร์ จุได้มากกว่า localStorage) ถ้าใช้ไม่ได้จะใช้ localStorage แทน
+    // =====================================================================
+    const LocalStore = (() => {
+      const DB_NAME = 'supv-offline', STORE = 'kv';
+      let dbp = null;
+      function idb() {
+        if (dbp) return dbp;
+        dbp = new Promise((res, rej) => {
+          try {
+            if (!window.indexedDB) return rej(new Error('no-idb'));
+            const r = indexedDB.open(DB_NAME, 1);
+            r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+            r.onsuccess = () => res(r.result);
+            r.onerror = () => rej(r.error);
+            r.onblocked = () => rej(new Error('idb-blocked'));
+          } catch (e) { rej(e); }
+        });
+        dbp.catch(() => { dbp = null; });
+        return dbp;
+      }
+      function lsKey(k) { return 'supv:' + k; }
+      async function get(key) {
+        try {
+          const db = await idb();
+          return await new Promise((res, rej) => { const q = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+        } catch (e) { try { const v = localStorage.getItem(lsKey(key)); return v ? JSON.parse(v) : undefined; } catch (_) { return undefined; } }
+      }
+      async function set(key, val) {
+        try {
+          const db = await idb();
+          await new Promise((res, rej) => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put(val, key); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); tx.onabort = () => rej(tx.error); });
+          return true;
+        } catch (e) { try { localStorage.setItem(lsKey(key), JSON.stringify(val)); return true; } catch (_) { return false; } }
+      }
+      async function del(key) {
+        try { const db = await idb(); await new Promise(res => { const tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).delete(key); tx.oncomplete = () => res(); tx.onerror = () => res(); }); } catch (e) {}
+        try { localStorage.removeItem(lsKey(key)); } catch (_) {}
+      }
+      return { get, set, del };
+    })();
+
+    let lastOpQueued = false;       // การบันทึกล่าสุดเข้าคิวในเครื่องหรือไม่ (ใช้เปลี่ยนข้อความแจ้งผล)
+    let outboxSyncing = false;
+    let appRefreshing = false;
+    let currentSnapTs = 0;
+
+    function newUuid() {
+      try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch (e) {}
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16); });
+    }
+
+    function isNetErr(e) {
+      const m = String((e && e.message) || e || '');
+      return navigator.onLine === false || (e instanceof TypeError) || /Network error|Request timeout|Failed to fetch|NetworkError|Load failed|network|timeout|aborted|offline/i.test(m);
+    }
+
+    // ข้อมูลแบบย่อ (หัวคอลัมน์ + แถวเป็นอาร์เรย์) -> แบบเดิมที่หน้าเว็บใช้
+    function expandAppData(c) {
+      const app = { tables: {}, headers: Object.assign({}, c.headers || {}), dropdowns: c.dropdowns || { years: [], departments: [] } };
+      Object.keys(c).forEach(k => { if (!['v', 'ts', 'tables', 'headers', 'dropdowns'].includes(k)) app[k] = c[k]; });
+      Object.keys(c.tables || {}).forEach(sh => {
+        const t = c.tables[sh] || { h: [], r: [] };
+        app.tables[sh] = (t.r || []).map(a => { const o = {}; t.h.forEach((h, i) => { o[h] = (a[i] === undefined || a[i] === null) ? '' : a[i]; }); return o; });
+      });
+      Object.defineProperty(app, '__ts', { value: Number(c.ts) || 0, enumerable: false, writable: true });
+      return app;
+    }
+
+    // ---------- ใช้การบันทึก/ลบ กับข้อมูลในเครื่อง (ให้เห็นผลทันทีระหว่างรอส่ง) ----------
+    function localApplyOp(app, op) {
+      if (!app || !app.tables || !op) return;
+      if (op.type === 'save') {
+        const sheet = op.sheet, rec = op.data || {};
+        const heads = (app.headers[sheet] && app.headers[sheet].length) ? app.headers[sheet] : Object.keys(rec).filter(k => k.charAt(0) !== '_');
+        const pkH = heads[0];
+        const rows = app.tables[sheet] = (app.tables[sheet] || []).slice();
+        let lookup = rec[pkH], newPk = rec[pkH];
+        if (sheet === 'Data') { newPk = String(rec['วันที่'] || '').trim() + String(rec['เวร'] || '').trim(); lookup = rec[pkH] || newPk; }
+        if (sheet === 'แผนก') lookup = rec['_origPk'] || rec[pkH];
+        const idx = lookup ? rows.findIndex(r => String(r[pkH]) === String(lookup)) : -1;
+        const obj = {};
+        heads.forEach(h => { obj[h] = rec[h] !== undefined ? rec[h] : (idx >= 0 ? rows[idx][h] : ''); });
+        if (sheet === 'Data') obj[pkH] = newPk;
+        if (idx >= 0) rows[idx] = obj; else rows.unshift(obj);
+        if (sheet === 'Data' && idx >= 0 && String(lookup) !== String(newPk)) {
+          ['IPD', 'OPD'].forEach(s2 => { app.tables[s2] = (app.tables[s2] || []).map(r => String(r['ID']) === String(lookup) ? Object.assign({}, r, { 'ID': newPk, 'วันที่': rec['วันที่'], 'เวร': rec['เวร'] }) : r); });
+        }
+      } else if (op.type === 'delete') {
+        const pkH = (app.headers[op.sheet] || [])[0];
+        if (!pkH) return;
+        app.tables[op.sheet] = (app.tables[op.sheet] || []).filter(r => String(r[pkH]) !== String(op.rowId));
+        if (op.sheet === 'Data') ['IPD', 'OPD'].forEach(s2 => { app.tables[s2] = (app.tables[s2] || []).filter(r => String(r['ID']) !== String(op.rowId)); });
+      }
+    }
+
+    async function getOutbox() { return (await LocalStore.get('outbox')) || []; }
+    async function getFailedOps() { return (await LocalStore.get('outboxFailed')) || []; }
+
+    // สร้างข้อมูลสำหรับแสดงผล = ข้อมูลล่าสุดจากเซิร์ฟเวอร์ + รายการที่ส่งไปแล้วแต่ยังไม่อยู่ในชุดข้อมูล + รายการที่รอส่ง
+    async function buildAppFromSnapshot(c) {
+      const app = expandAppData(c);
+      const recent = (await LocalStore.get('recentOps')) || [];
+      recent.filter(op => (op.serverAt || 0) > (Number(c.ts) || 0)).forEach(op => localApplyOp(app, op));
+      (await getOutbox()).forEach(op => localApplyOp(app, op));
+      return app;
+    }
+
+    async function saveSnapshot(c) {
+      if (!c || !c.tables) return;
+      await LocalStore.set('appSnap', c);
+      const recent = (await LocalStore.get('recentOps')) || [];
+      await LocalStore.set('recentOps', recent.filter(op => (op.serverAt || 0) > (Number(c.ts) || 0)));
+    }
+
+    async function loadCachedApp() {
+      try { const c = await LocalStore.get('appSnap'); return (c && c.tables) ? await buildAppFromSnapshot(c) : null; }
+      catch (e) { return null; }
+    }
+
+    // โหลดข้อมูล: ใช้แบบเร็ว (เซิร์ฟเวอร์จำผลไว้ + ข้อมูลย่อขนาด) ถ้าเซิร์ฟเวอร์ยังไม่รองรับ ใช้แบบเดิม
+    async function offlineGetAppData() {
+      let c = null;
+      try { c = await apiCallRaw('appDataFast', []); }
+      catch (e) { if (!/Unknown action/i.test(e.message)) throw e; }
+      if (c && c.tables) { await saveSnapshot(c); return await buildAppFromSnapshot(c); }
+      const app = await apiCallRaw('getAppData', ['all', 'all']);
+      (await getOutbox()).forEach(op => localApplyOp(app, op));
+      return app;
+    }
+
+    function ensureClientPk(sheet, data) {
+      if (sheet === 'Data' || sheet === 'แผนก') return;
+      const pkH = ((globalData.headers || {})[sheet] || [])[0];
+      if ((pkH === 'ID' || pkH === 'Code') && !String(data[pkH] || '').trim()) data[pkH] = newUuid(); // ส่งซ้ำได้โดยไม่เกิดแถวซ้ำ
+    }
+
+    async function queueOp(op) {
+      const q = await getOutbox();
+      q.push(op);
+      await LocalStore.set('outbox', q);
+      lastOpQueued = true;
+      updateNetBadge();
+      return q.length;
+    }
+
+    async function offlineSaveRecord(sheet, data) {
+      data = Object.assign({}, data || {});
+      ensureClientPk(sheet, data);
+      const op = { id: newUuid(), type: 'save', sheet: sheet, data: data, at: Date.now() };
+      lastOpQueued = false;
+      if (navigator.onLine === false) { await queueOp(op); localApplyOp(globalData, op); return globalData; }
+      try {
+        await resolvePendingFiles(op.data);
+        if (sheet === 'Data') {
+          // ข้อมูลเวรหลัก: รอข้อมูลใหม่ทั้งชุด เพราะเซิร์ฟเวอร์สร้างฟอร์มตึก IPD/OPD ให้อัตโนมัติ
+          const c = await apiCallRaw('saveRecordFast', [{ sheetName: sheet, record: op.data }]);
+          await saveSnapshot(c);
+          const app = await buildAppFromSnapshot(c);
+          currentSnapTs = app.__ts;
+          return app;
+        }
+        await rememberSentOp(op, await apiCallRaw('saveRecordFast', [{ sheetName: sheet, record: op.data, noData: true }]));
+        localApplyOp(globalData, op);
+        refreshAppInBackground(1500);
+        return globalData;
+      } catch (e) {
+        if (/Unknown action/i.test(e.message)) return apiCallRaw('saveRecord', [sheet, data, 'all', 'all']);
+        if (isNetErr(e)) { await queueOp(op); localApplyOp(globalData, op); return globalData; }
+        throw e;
+      }
+    }
+
+    async function offlineDeleteRecord(sheet, rowId) {
+      const op = { id: newUuid(), type: 'delete', sheet: sheet, rowId: rowId, at: Date.now() };
+      lastOpQueued = false;
+      if (navigator.onLine === false) { await queueOp(op); localApplyOp(globalData, op); return globalData; }
+      try {
+        await rememberSentOp(op, await apiCallRaw('deleteRecordFast', [{ sheetName: sheet, rowId: rowId, noData: true }]));
+        localApplyOp(globalData, op);
+        refreshAppInBackground(1500);
+        return globalData;
+      } catch (e) {
+        if (/Unknown action/i.test(e.message)) return apiCallRaw('deleteRecord', [sheet, rowId, 'all', 'all']);
+        if (isNetErr(e)) { await queueOp(op); localApplyOp(globalData, op); return globalData; }
+        throw e;
+      }
+    }
+
+    // ---------- ไฟล์แนบตอนไม่มีสัญญาณ: เก็บไฟล์ไว้ในเครื่องก่อน ใส่รหัสแทนลิงก์ ----------
+    const PENDING_FILE = 'pending-file:';
+    function isPendingFile(v) { return String(v || '').indexOf(PENDING_FILE) === 0; }
+    async function storePendingFile(base64, fileName, mimeType) {
+      const id = newUuid();
+      await LocalStore.set('file:' + id, { b64: base64, name: fileName, mime: mimeType });
+      lastOpQueued = true;
+      return PENDING_FILE + id;
+    }
+    async function offlineUpload(base64, fileName, mimeType) {
+      if (navigator.onLine === false) return storePendingFile(base64, fileName, mimeType);
+      try { return directLink(await apiCallRaw('uploadImageToDrive', [base64, fileName, mimeType]), mimeType); }
+      catch (e) { if (isNetErr(e)) return storePendingFile(base64, fileName, mimeType); throw e; }
+    }
+    async function resolvePendingFiles(obj) {
+      for (const k of Object.keys(obj || {})) {
+        const v = obj[k];
+        if (!isPendingFile(v)) continue;
+        const id = String(v).slice(PENDING_FILE.length);
+        const f = await LocalStore.get('file:' + id);
+        if (!f) { obj[k] = ''; continue; }
+        obj[k] = directLink(await apiCallRaw('uploadImageToDrive', [f.b64, f.name, f.mime]), f.mime);
+        await LocalStore.del('file:' + id);
+      }
+    }
+    function pendingFilePreview() { return '<span class="text-amber-600 font-semibold"><i class="fa-solid fa-cloud-arrow-up"></i> เก็บไฟล์ไว้ในเครื่องแล้ว จะอัปโหลดเมื่อมีสัญญาณ</span>'; }
+
+    // รายการที่ส่งถึงระบบแล้ว แต่ข้อมูลชุดที่จำไว้ยังเก่ากว่า: ให้ยังเห็นผลในหน้าเว็บจนกว่าจะได้ข้อมูลชุดใหม่
+    async function rememberSentOp(op, r) {
+      op.serverAt = (r && r.at) || Date.now();
+      const recent = (await LocalStore.get('recentOps')) || [];
+      recent.push(op);
+      await LocalStore.set('recentOps', recent.slice(-200));
+    }
+
+    // ---------- ส่งคิวขึ้นระบบ ----------
+    async function syncOutbox(manual) {
+      if (outboxSyncing) return;
+      let q = await getOutbox();
+      if (!q.length) { updateNetBadge(); if (manual) toastMsg('ไม่มีรายการรอส่ง'); return; }
+      if (navigator.onLine === false) { updateNetBadge(); if (manual) toastMsg('ยังไม่มีสัญญาณอินเทอร์เน็ต'); return; }
+      outboxSyncing = true; updateNetBadge();
+      let sent = 0, swapSent = 0, snapshot = null;
+      const failed = [];
+      while (q.length) {
+        const op = q[0];
+        try {
+          const lastDataOp = !q.slice(1).some(o => o.type === 'save' || o.type === 'delete');
+          if (op.type === 'save') {
+            await resolvePendingFiles(op.data); await LocalStore.set('outbox', q);
+            if (lastDataOp) snapshot = await apiCallRaw('saveRecordFast', [{ sheetName: op.sheet, record: op.data }]);
+            else await rememberSentOp(op, await apiCallRaw('saveRecordFast', [{ sheetName: op.sheet, record: op.data, noData: true }]));
+          } else if (op.type === 'delete') {
+            if (lastDataOp) snapshot = await apiCallRaw('deleteRecordFast', [{ sheetName: op.sheet, rowId: op.rowId }]);
+            else await rememberSentOp(op, await apiCallRaw('deleteRecordFast', [{ sheetName: op.sheet, rowId: op.rowId, noData: true }]));
+          } else if (op.type === 'swap') {
+            if (!op.swapSaved) { await apiCallRaw('saveSwap', [op.payload]); op.swapSaved = true; await LocalStore.set('outbox', q); }
+            await rosCall('saveSingleEntry', op.roster);
+            swapSent++;
+          }
+          q.shift(); sent++; await LocalStore.set('outbox', q);
+        } catch (e) {
+          if (isNetErr(e)) break;
+          q.shift(); await LocalStore.set('outbox', q);
+          if (op.type === 'save' && /มีอยู่ในระบบแล้ว/.test(e.message)) { sent++; continue; } // ข้อมูลถึงระบบแล้วจากการส่งครั้งก่อน
+          op.error = e.message || String(e); failed.push(op);
+        }
+      }
+      if (failed.length) await LocalStore.set('outboxFailed', (await getFailedOps()).concat(failed));
+      outboxSyncing = false;
+      if (snapshot && snapshot.tables) {
+        await saveSnapshot(snapshot);
+        applyFreshAppData(await buildAppFromSnapshot(snapshot));
+      } else if (sent) {
+        refreshAppInBackground(500);
+      }
+      if (swapSent && currentSheet === 'Roster') rosFetch(true);
+      if (sent) toastMsg(`ส่งข้อมูลที่บันทึกไว้ในเครื่องขึ้นระบบแล้ว ${sent} รายการ`);
+      if (failed.length) showFailedOps();
+      updateNetBadge();
+    }
+
+    async function showFailedOps() {
+      const list = await getFailedOps();
+      if (!list.length) { updateNetBadge(); return; }
+      const label = op => op.type === 'swap' ? `แลกเวร ${esc(op.payload.shiftDate)} ${esc(op.payload.shift)}`
+        : op.type === 'delete' ? `ลบข้อมูล (${esc(op.sheet)})`
+        : `${esc(op.sheet)} • ${esc(op.data['หน่วยงาน'] || op.data['วันที่'] || op.data[getNameKey(op.sheet)] || '')}`;
+      const r = await Swal.fire({
+        icon: 'warning', title: `ส่งไม่สำเร็จ ${list.length} รายการ`,
+        html: `<div class="text-left text-sm space-y-2 max-h-[50vh] overflow-auto">${list.map(op => `<div class="bg-rose-50 border border-rose-100 rounded-lg p-2"><b>${label(op)}</b><br><span class="text-rose-600">${esc(op.error || '')}</span></div>`).join('')}</div>`,
+        showDenyButton: true, showCancelButton: true,
+        confirmButtonText: 'ลองส่งใหม่', denyButtonText: 'ลบรายการเหล่านี้', cancelButtonText: 'ปิด', confirmButtonColor: '#0d9488'
+      });
+      if (r.isConfirmed) {
+        await LocalStore.set('outboxFailed', []);
+        const q = await getOutbox();
+        await LocalStore.set('outbox', list.map(op => { delete op.error; return op; }).concat(q));
+        syncOutbox(true);
+      } else if (r.isDenied) {
+        await LocalStore.set('outboxFailed', []);
+        updateNetBadge();
+      }
+    }
+
+    // ---------- อัปเดตข้อมูลเบื้องหลัง ----------
+    let refreshTimer = null;
+    function refreshAppInBackground(delay) {
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(async () => {
+        if (navigator.onLine === false) return;
+        appRefreshing = true; updateNetBadge();
+        try { applyFreshAppData(await offlineGetAppData()); }
+        catch (e) { console.warn('[refresh] ไม่สำเร็จ', e); }
+        appRefreshing = false; updateNetBadge();
+      }, delay || 0);
+    }
+
+    function rerenderCurrentView() {
+      try {
+        if (currentSheet === 'DailyRecord') showDailyRecord(currentDailyRecordId);
+        else if (currentSheet === 'DailyDashboard') renderDailyDashboard();
+        else if (currentSheet === 'MonthlyDashboard') renderMonthlyDashboard();
+        else if (currentSheet !== 'WISOP' && currentSheet !== 'Roster') renderTable();
+      } catch (e) { console.error(e); }
+    }
+
+    function applyFreshAppData(app) {
+      if (!app || !app.tables) return;
+      globalData = app;
+      currentSnapTs = app.__ts || currentSnapTs;
+      const formOpen = (() => { const m = document.getElementById('formModal'); return m && !m.classList.contains('hidden') && m.style.display !== 'none'; })();
+      if (!formOpen) rerenderCurrentView();
+    }
+
+    // ---------- แถบสถานะสัญญาณ / รายการรอส่ง ----------
+    function toastMsg(text, ms) {
+      let t = document.getElementById('netToast');
+      if (!t) { t = document.createElement('div'); t.id = 'netToast'; document.body.appendChild(t); }
+      t.textContent = text; t.classList.add('show');
+      clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms || 3200);
+    }
+
+    async function updateNetBadge() {
+      let b = document.getElementById('netBadge');
+      if (!b) { b = document.createElement('button'); b.id = 'netBadge'; b.type = 'button'; document.body.appendChild(b); b.addEventListener('click', onNetBadgeClick); }
+      const q = await getOutbox(), f = await getFailedOps();
+      let cls = '', html = '';
+      if (f.length) { cls = 'nb-red'; html = `<i class="fa-solid fa-triangle-exclamation"></i> ส่งไม่สำเร็จ ${f.length} รายการ`; }
+      else if (outboxSyncing) { cls = 'nb-blue'; html = `<i class="fa-solid fa-rotate fa-spin"></i> กำลังส่งข้อมูลที่บันทึกในเครื่อง...`; }
+      else if (navigator.onLine === false) { cls = 'nb-gray'; html = `<i class="fa-solid fa-plane"></i> ไม่มีสัญญาณ • บันทึกลงเครื่องได้${q.length ? ` (รอส่ง ${q.length})` : ''}`; }
+      else if (q.length) { cls = 'nb-amber'; html = `<i class="fa-solid fa-cloud-arrow-up"></i> รอส่ง ${q.length} รายการ • แตะเพื่อส่ง`; }
+      else if (appRefreshing) { cls = 'nb-blue'; html = `<i class="fa-solid fa-rotate fa-spin"></i> กำลังอัปเดตข้อมูล...`; }
+      b.className = cls; b.innerHTML = html; b.style.display = cls ? 'inline-flex' : 'none';
+    }
+    async function onNetBadgeClick() {
+      if ((await getFailedOps()).length) return showFailedOps();
+      syncOutbox(true);
+    }
+
+    window.addEventListener('online', () => { updateNetBadge(); toastMsg('สัญญาณกลับมาแล้ว กำลังส่งข้อมูลที่ค้างไว้...'); syncOutbox(); refreshAppInBackground(3000); });
+    window.addEventListener('offline', () => { updateNetBadge(); toastMsg('ไม่มีสัญญาณ ข้อมูลที่บันทึกจะเก็บไว้ในเครื่องก่อน'); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncOutbox(); });
+    setInterval(() => syncOutbox(), 45000);
+
+    // ไฟล์ช่วยให้เปิดหน้าเว็บได้เร็วขึ้นและเปิดได้แม้ไม่มีสัญญาณ (จำไฟล์หน้าเว็บไว้ในเครื่อง)
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && /github\.io$/.test(location.hostname)) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(e => console.warn('[sw]', e)); });
+    }
 
     const IPD_COL_INDEX = { pat: 14, help: 50, res: 54, hfnc: 55, mask: 56, can: 57 };
     const STAFF_RANGES = { IPD: { rn: [4, 9], na: [12, 13] }, OPD: { rn: [5, 9], na: [12, 13] } };
@@ -1043,7 +1448,11 @@
       let lastErr;
       for (let n = 1; n <= tries; n++) {
         try {
-          const res = await fetch(ROSTER_API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action, data: data || {} }) });
+          const ctrl = window.AbortController ? new AbortController() : null;
+          const tm = ctrl ? setTimeout(() => ctrl.abort(), 60000) : null;
+          const res = await fetch(ROSTER_API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({ action, data: data || {} }), signal: ctrl ? ctrl.signal : undefined })
+            .catch(err => { throw (err && err.name === 'AbortError') ? new Error('Request timeout') : err; })
+            .finally(() => { if (tm) clearTimeout(tm); });
           const txt = await res.text();
           let j; try { j = JSON.parse(txt); } catch(e) { throw new Error(/^\s*</.test(txt) ? 'เซิร์ฟเวอร์ Google ตอบกลับไม่ใช่ข้อมูล (ตรวจการ Deploy/สิทธิ์ "ทุกคน")' : txt.slice(0,120)); }
           if (j && j.success === false) throw new Error(j.message || 'ไม่สำเร็จ');
@@ -1067,8 +1476,38 @@
       if (!ROS_LOADED) rosFetch(); else { rosRenderCalendar(); rosRenderPics(); }
     }
 
+    // ตารางเวร: แสดงข้อมูลที่จำไว้ในเครื่องก่อน แล้วค่อยอัปเดตจากเซิร์ฟเวอร์ (ใช้ได้แม้สัญญาณไม่ดี)
+    async function rosApplyPendingSwaps(){
+      const q = (await getOutbox()).filter(op => op.type === 'swap');
+      q.forEach(op => {
+        const r = op.roster || {};
+        const ev = ROS_DATA.find(x => String(x.rowIndex) === String(r.rowIndex) && x.date === r.date && x.note === r.note);
+        if (ev) ev.name = r.name;
+        if (!ROS_SWAPS.some(x => x.__opid === op.id)) {
+          const p = op.payload || {};
+          const prior = ROS_SWAPS.filter(x => x['วันที่เวร'] === p.shiftDate && x['เวร'] === p.shift && String(x['ประเภทเวร']) === String(p.rosterType) && String(x['แถวตารางเวร']) === String(p.rosterRow)).length;
+          ROS_SWAPS.push({ __opid: op.id, 'วันที่ขอแลก': op.requestedAt || '', 'วันที่เวร': p.shiftDate, 'เวร': p.shift, 'ประเภทเวร': p.rosterType,
+            'ผู้ขอแลกเวร': p.requester, 'ลงชื่อผู้ขอแลกเวร': 'data:image/png;base64,' + p.sigRequester,
+            'ผู้รับแลกเวร': p.receiver + ' (รอส่ง)', 'ลงชื่อผู้รับแลกเวร': 'data:image/png;base64,' + p.sigReceiver,
+            'ครั้งที่': prior + 1, 'แถวตารางเวร': p.rosterRow });
+        }
+      });
+    }
+
     async function rosFetch(silent){
-      if (!silent) Swal.fire({ title:'กำลังโหลด...', allowEscapeKey:false, allowOutsideClick:false, didOpen:() => Swal.showLoading() });
+      let fromCache = false;
+      if (!ROS_LOADED) {
+        try {
+          const c = await LocalStore.get('rosterSnap');
+          if (c && Array.isArray(c.data)) {
+            ROS_DATA = c.data; ROS_PICS = c.pics || []; ROS_SWAPS = c.swaps || [];
+            await rosApplyPendingSwaps();
+            ROS_LOADED = true; fromCache = true;
+            rosRenderCalendar(); rosRenderPics();
+          }
+        } catch (e) {}
+      }
+      if (!silent && !fromCache) Swal.fire({ title:'กำลังโหลด...', allowEscapeKey:false, allowOutsideClick:false, didOpen:() => Swal.showLoading() });
       try {
         const [data, swaps] = await Promise.all([
           rosCall('getData'),
@@ -1077,10 +1516,13 @@
         if (Array.isArray(swaps)) ROS_SWAPS = swaps;
         ROS_DATA = [...(data.nurses || []), ...(data.consults || [])];
         ROS_PICS = data.pics || [];
+        LocalStore.set('rosterSnap', { data: ROS_DATA, pics: ROS_PICS, swaps: ROS_SWAPS, at: Date.now() });
+        await rosApplyPendingSwaps();
         ROS_LOADED = true;
         rosRenderCalendar(); rosRenderPics();
-        if (!silent) Swal.close();
+        if (!silent && !fromCache) Swal.close();
       } catch (e) {
+        if (ROS_LOADED) { if (!silent) toastMsg('ยังเชื่อมต่อไม่ได้ กำลังแสดงตารางเวรที่จำไว้ในเครื่อง', 4500); if (!fromCache && !silent) Swal.close(); return; }
         Swal.fire('ข้อผิดพลาด', esc(e.message || String(e)), 'error');
       }
     }
@@ -1163,7 +1605,7 @@
     function rosSwapHistoryHtml(ev){
       const list = rosSwapsFor(ev);
       if (!list.length) return '';
-      const sig = u => String(u || '').trim() ? `<img src="${esc(imgSrc(u, 240))}" alt="ลายมือชื่อ">` : '';
+      const sig = u => String(u || '').trim() ? `<img src="${esc(imgSrc(u, 240))}" alt="ลายมือชื่อ" data-u="${esc(u)}" onclick="openFileViewer(this.dataset.u, 'ลายมือชื่อ')">` : '';
       return `<div class="swap-hist"><div class="font-bold text-amber-700 mb-1"><i class="fas fa-right-left"></i> ประวัติการแลกเวร</div>
         ${list.map(r => `<div class="py-1 border-t border-slate-100 first:border-0">
           <span class="font-bold">ครั้งที่ ${esc(r['ครั้งที่'] || '-')}</span> • ขอแลก ${esc(r['วันที่ขอแลก'] || '-')}<br>
@@ -1208,11 +1650,18 @@
       const ev = ROS_DAY_EVS[i]; if (!ev) return;
       rosClose('rosViewModal');
       const prior = rosSwapsFor(ev);
-      const names = new Set();
-      ROS_DATA.forEach(x => { if (x.name) names.add(String(x.name).trim()); });
+      // รายชื่อผู้รับแลกเวร: ใช้ชื่อ-นามสกุลจากรายชื่อพยาบาลตรวจการ ตัดชื่อสั้นในตารางเวรที่ซ้ำกับชื่อเต็มออก
+      const normName = t => String(t || '').replace(/\s+/g, ' ').trim();
+      const firstOf = t => normName(t).replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/, '').split(' ')[0];
+      const full = new Set();
       const supKey = getNameKey('Sup');
-      (globalData.tables['Sup'] || []).forEach(r => { if (r[supKey]) names.add(String(r[supKey]).trim()); });
-      names.delete(String(ev.name).trim());
+      (globalData.tables['Sup'] || []).forEach(r => { const n = normName(r[supKey]); if (n) full.add(n); });
+      ROS_DATA.forEach(x => { const n = normName(x.name); if (n.includes(' ')) full.add(n); });
+      const fullFirsts = new Set([...full].map(firstOf));
+      const names = new Set(full);
+      ROS_DATA.forEach(x => { const n = normName(x.name); if (n && !n.includes(' ') && !fullFirsts.has(n)) names.add(n); });
+      const holder = normName(ev.name), holderFirst = firstOf(ev.name);
+      [...names].forEach(n => { if (n === holder || firstOf(n) === holderFirst) names.delete(n); });
       const box = 'w-full border border-slate-300 rounded-lg px-3 py-2 text-sm';
       Swal.fire({
         title: '<i class="fas fa-right-left text-amber-500"></i> แลกเวร',
@@ -1253,19 +1702,31 @@
     }
 
     async function rosSubmitSwap(ev, v){
+      const payload = {
+        shiftDate: ev.date, shift: ev.note, rosterType: ev.type, rosterRow: ev.rowIndex,
+        requester: String(ev.name).trim(), receiver: v.receiver,
+        sigRequester: v.sigA, sigReceiver: v.sigB, recordedBy: window.__liffName || ''
+      };
+      const roster = { rowIndex: ev.rowIndex, date: ev.date, name: v.receiver, note: ev.note, type: ev.type === 'ที่ปรึกษาเวร' ? 'ที่ปรึกษาเวรตรวจการ' : 'พยาบาลตรวจการ' };
+      const op = { id: newUuid(), type: 'swap', payload, roster, at: Date.now(), requestedAt: rosNowText() };
+      const queueIt = async () => {
+        await queueOp(op);
+        await rosApplyPendingSwaps();
+        rosRenderCalendar();
+        Swal.fire({ icon: 'info', title: 'บันทึกการแลกเวรไว้ในเครื่องแล้ว', html: `${esc(ev.date)} • ${esc(ev.note)}<br><b>${esc(ev.name)}</b> → <b>${esc(v.receiver)}</b><br><small>ระบบจะส่งขึ้นระบบอัตโนมัติเมื่อสัญญาณกลับมา</small>`, timer: 3000, showConfirmButton: false });
+      };
+      if (navigator.onLine === false) return queueIt();
       Swal.fire({ title: 'กำลังบันทึกการแลกเวร...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
-        await apiCall('saveSwap', [{
-          shiftDate: ev.date, shift: ev.note, rosterType: ev.type, rosterRow: ev.rowIndex,
-          requester: String(ev.name).trim(), receiver: v.receiver,
-          sigRequester: v.sigA, sigReceiver: v.sigB, recordedBy: window.__liffName || ''
-        }]);
+        await apiCall('saveSwap', [payload]);
       } catch (e) {
+        if (isNetErr(e)) return queueIt();
         return Swal.fire('บันทึกไม่สำเร็จ', esc(e.message || String(e)), 'error');
       }
       try {
-        await rosCall('saveSingleEntry', { rowIndex: ev.rowIndex, date: ev.date, name: v.receiver, note: ev.note, type: ev.type === 'ที่ปรึกษาเวร' ? 'ที่ปรึกษาเวรตรวจการ' : 'พยาบาลตรวจการ' });
+        await rosCall('saveSingleEntry', roster);
       } catch (e) {
+        if (isNetErr(e)) { op.swapSaved = true; return queueIt(); }
         await rosFetch(true);
         return Swal.fire('บันทึกการแลกแล้ว แต่ยังเปลี่ยนชื่อในปฏิทินไม่ได้', 'กรุณากดแก้ไขเวรนี้ แล้วใส่ชื่อ "' + esc(v.receiver) + '" อีกครั้ง<br><small>' + esc(e.message || String(e)) + '</small>', 'warning');
       }
@@ -1479,7 +1940,8 @@
     function wiOpen(id){
       const it = wiFind(id);
       if (!it || !it.link) { Swal.fire({ icon:'info', title:'เอกสารนี้ยังไม่มีไฟล์หรือลิงก์แนบ', timer:1800, showConfirmButton:false }); return; }
-      window.open(it.link, '_blank', 'noopener');
+      if (driveId(it.link)) openFileViewer(it.link, it.title || it.name || 'เอกสาร');
+      else window.open(it.link, '_blank', 'noopener');
     }
 
     function wiOpenForm(id){
@@ -2153,58 +2615,75 @@
       // เผื่ออนาคตเพิ่มทางลัดอื่นๆ จาก Rich Menu ได้ที่นี่ เช่น else if (action === 'xxx') { ... }
     }
 
-    function fetchData() {
+    // โหลดข้อมูล: แสดงข้อมูลที่จำไว้ในเครื่องทันที แล้วค่อยอัปเดตจากเซิร์ฟเวอร์เบื้องหลัง
+    async function fetchData() {
       console.log('[fetchData] เริ่มดึงข้อมูล... hostname=', window.location.hostname);
-      Swal.fire({ title: 'กำลังโหลดข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      let cached = null;
+      try { cached = await loadCachedApp(); } catch (e) { cached = null; }
+      if (cached) {
+        onAppDataLoaded(cached, true);
+        appRefreshing = true; updateNetBadge();
+      } else {
+        Swal.fire({ title: 'กำลังโหลดข้อมูล...', html: '<small class="text-gray-400">ครั้งแรกอาจใช้เวลาสักครู่ ครั้งต่อไปจะเปิดได้ทันที</small>', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      }
 
       let fetchDone = false;
       const safetyTimer = setTimeout(() => {
-        if (fetchDone) return;
+        if (fetchDone || cached) return;
         fetchDone = true;
         Swal.fire({
           icon: 'error',
-          title: 'เซิร์ฟเวอร์ไม่ตอบใน 30 วินาที',
+          title: 'เซิร์ฟเวอร์ไม่ตอบใน 45 วินาที',
           html: '<div class="text-left text-sm space-y-1">' +
+                '<p>• ตรวจสอบสัญญาณอินเทอร์เน็ต แล้วลองเปิดใหม่</p>' +
                 '<p>• ถ้าใช้ Apps Script: กรุณาเช็คว่า <b>Deploy → Manage deployments → New version</b> แล้ว</p>' +
-                '<p>• ถ้าใช้ GitHub Pages: เช็คว่าตั้งค่า <code>GAS_WEB_APP_URL</code> ถูกต้อง</p>' +
                 '<p>• เปิด Console (F12) ดู error</p></div>',
           confirmButtonText: 'รับทราบ',
         });
-      }, 30000);
+      }, 45000);
 
       google.script.run
         .withSuccessHandler(res => {
           fetchDone = true; clearTimeout(safetyTimer);
+          appRefreshing = false; updateNetBadge();
           console.log('[fetchData] success — got tables:', res && res.tables ? Object.keys(res.tables) : 'none');
-          try {
-            if (!res || !res.tables) throw new Error("ไม่พบข้อมูลจากเซิร์ฟเวอร์");
-            globalData = res;
-            const yearSelect = document.getElementById('filterYear');
-            const currentSelectedYear = yearSelect.value;
-            let yearsList = (globalData.dropdowns && globalData.dropdowns.years) ? globalData.dropdowns.years : [];
-            yearSelect.innerHTML = `<option value="all">ปีทั้งหมด</option>` + yearsList.map(year => `<option value="${year}">${year}</option>`).join('');
-            if (isFirstLoad) {
-              const currentYear = new Date().getFullYear() + 543;
-              yearSelect.value = yearsList.includes(currentYear) ? currentYear : (yearsList[0] || currentYear);
-              isFirstLoad = false;
-              switchTab('DailyRecord');
-              checkUrlShortcutAction(); // ✅ ใหม่: เช็ค URL parameter สำหรับทางลัดจาก Rich Menu (เช่น ?action=newshift)
-            } else {
-              if (Array.from(yearSelect.options).some(opt => opt.value == currentSelectedYear)) yearSelect.value = currentSelectedYear;
-              if (currentSheet === 'DailyRecord') showDailyRecord();
-              else if (currentSheet === 'DailyDashboard') { initDailyFilters(); renderDailyDashboard(); }
-              else if (currentSheet === 'MonthlyDashboard') { initMonthlyFilters(); renderMonthlyDashboard(); }
-              else renderTable();
-            }
-            Swal.close();
-          } catch (error) { console.error(error); Swal.fire('เกิดข้อผิดพลาดในการโหลดข้อมูล', error.message, 'error'); }
+          if (cached && res && res.__ts && cached.__ts && res.__ts === cached.__ts) { globalData = res; return; } // ข้อมูลไม่เปลี่ยน ไม่ต้องวาดหน้าใหม่
+          onAppDataLoaded(res, false, !!cached);
         })
         .withFailureHandler(err => {
           fetchDone = true; clearTimeout(safetyTimer);
+          appRefreshing = false; updateNetBadge();
           console.error('[fetchData] failure', err);
+          if (cached) { toastMsg('ยังเชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กำลังแสดงข้อมูลที่จำไว้ในเครื่อง', 4500); return; }
           Swal.fire('เกิดข้อผิดพลาดของเซิร์ฟเวอร์', (err && err.message) || String(err), 'error');
         })
         .getAppData('all', 'all');
+      syncOutbox();
+    }
+
+    function onAppDataLoaded(res, fromCache, hadCache) {
+      try {
+        if (!res || !res.tables) throw new Error("ไม่พบข้อมูลจากเซิร์ฟเวอร์");
+        const modal = document.getElementById('formModal');
+        const formOpen = modal && !modal.classList.contains('hidden') && modal.style.display !== 'none';
+        globalData = res;
+        currentSnapTs = res.__ts || currentSnapTs;
+        const yearSelect = document.getElementById('filterYear');
+        const currentSelectedYear = yearSelect.value;
+        let yearsList = (globalData.dropdowns && globalData.dropdowns.years) ? globalData.dropdowns.years : [];
+        yearSelect.innerHTML = `<option value="all">ปีทั้งหมด</option>` + yearsList.map(year => `<option value="${year}">${year}</option>`).join('');
+        if (isFirstLoad) {
+          const currentYear = new Date().getFullYear() + 543;
+          yearSelect.value = yearsList.includes(currentYear) ? currentYear : (yearsList[0] || currentYear);
+          isFirstLoad = false;
+          switchTab('DailyRecord');
+          checkUrlShortcutAction(); // ✅ ใหม่: เช็ค URL parameter สำหรับทางลัดจาก Rich Menu (เช่น ?action=newshift)
+        } else {
+          if (Array.from(yearSelect.options).some(opt => opt.value == currentSelectedYear)) yearSelect.value = currentSelectedYear;
+          if (!formOpen) rerenderCurrentView();
+        }
+        if (!hadCache && !fromCache && Swal.isVisible() && !formOpen && /กำลังโหลดข้อมูล/.test((document.querySelector('.swal2-title') || {}).textContent || '')) Swal.close();
+      } catch (error) { console.error(error); Swal.fire('เกิดข้อผิดพลาดในการโหลดข้อมูล', error.message, 'error'); }
     }
 
     function getNameKey(sheetName) {
@@ -3315,8 +3794,8 @@
           let shown = `<span class="break-words">${esc(val)}</span>`;
           if ((key === HR_PHOTO_COL || key === HR_LIC_FILE_COL) && !isUrl(val)) continue;
           if (key === HR_LIC_EXP_COL && !parseAnyDate(val)) continue;
-          if (key === HR_PHOTO_COL || key === 'pIC') shown = `<img src="${esc(imgSrc(val, 240))}" class="w-24 h-24 object-cover rounded-full border-2 border-amber-400 mt-1" alt="">`;
-          else if (key === HR_LIC_FILE_COL || key === 'แนบรูป') shown = `<a href="${esc(val)}" target="_blank" class="text-cyan-600 underline"><i class="fa-solid fa-file-lines"></i> เปิดไฟล์</a>`;
+          if (key === HR_PHOTO_COL || key === 'pIC') shown = isUrl(val) ? `<div class="mt-1">${attachThumbHtml(val, key === 'pIC' ? 'รูปประจำตัว' : 'รูปบุคลากร', 'att-round')}</div>` : shown;
+          else if (key === HR_LIC_FILE_COL || key === 'แนบรูป') shown = isUrl(val) ? `<div class="mt-1">${attachThumbHtml(val, key === 'แนบรูป' ? 'รูปแนบ' : 'ใบประกอบวิชาชีพ')}</div>` : shown;
           else if (key === HR_LIC_EXP_COL) shown += licenseBadge(val);
           html += `<div class="bg-gray-50 p-2 rounded border border-gray-200"><strong class="text-teal-700 block text-xs">${esc(key)}:</strong> ${shown}</div>`;
         }
@@ -3553,6 +4032,80 @@
     const TH_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
     function isUrl(u) { return /^https?:\/\//i.test(String(u || '').trim()); }
+
+    // ===== ไฟล์แนบใน Google Drive: ลิงก์ตรง + หน้าต่างดูรูป/ไฟล์ในแอป =====
+    function driveId(u) {
+      const t = String(u || '');
+      if (!/google/.test(t)) return '';
+      const m = t.match(/\/d\/([\w-]{20,})/) || t.match(/[?&]id=([\w-]{20,})/);
+      return m ? m[1] : '';
+    }
+    // แปลงลิงก์ที่ได้จากการอัปโหลด เป็นลิงก์ตรงที่เปิดดูได้ทันที: รูป = ลิงก์รูปโดยตรง, ไฟล์อื่น (PDF) = หน้าแสดงไฟล์ของ Drive
+    function directLink(u, mime) {
+      const id = driveId(u);
+      if (!id) return u;
+      return /^image\//i.test(String(mime || '')) ? `https://lh3.googleusercontent.com/d/${id}` : `https://drive.google.com/file/d/${id}/view`;
+    }
+    function looksLikeImage(u) {
+      const t = String(u || '');
+      return /^data:image\//.test(t) || /lh3\.googleusercontent\.com/.test(t) || /\.(png|jpe?g|gif|webp)(\?|$)/i.test(t) || /[?&]export=view/.test(t) || /\/uc\?/.test(t);
+    }
+
+    function closeFileViewer() {
+      const v = document.getElementById('fileViewer');
+      if (v) { v.remove(); document.removeEventListener('keydown', fileViewerKey); }
+    }
+    function fileViewerKey(e) { if (e.key === 'Escape') closeFileViewer(); }
+
+    // เปิดดูรูป/ไฟล์แนบในหน้าต่างของแอป (ไม่ต้องออกไปหน้า Drive) — รูปแสดงทันที ไฟล์ PDF แสดงด้วยตัวแสดงไฟล์ของ Drive
+    function openFileViewer(url, title) {
+      const u = String(url || '').trim();
+      if (!u) return;
+      if (isPendingFile(u)) { Swal.fire({ icon: 'info', title: 'ไฟล์ยังเก็บอยู่ในเครื่อง', text: 'จะเปิดดูได้หลังส่งขึ้นระบบเมื่อมีสัญญาณ', timer: 2200, showConfirmButton: false }); return; }
+      const id = driveId(u);
+      const openUrl = id ? `https://drive.google.com/file/d/${id}/view` : u;
+      if (!id && !looksLikeImage(u)) { window.open(u, '_blank', 'noopener'); return; }
+      const imgUrl = id ? `https://lh3.googleusercontent.com/d/${id}=w1600` : u;
+      const frameUrl = id ? `https://drive.google.com/file/d/${id}/preview` : '';
+      closeFileViewer();
+      const v = document.createElement('div');
+      v.id = 'fileViewer';
+      v.innerHTML = `<div class="fv-panel">
+          <div class="fv-head"><span class="fv-title">${esc(title || 'ไฟล์แนบ')}</span>
+            <a class="fv-btn" href="${esc(openUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-up-right-from-square"></i> เปิดในแท็บใหม่</a>
+            <button type="button" class="fv-btn fv-x" onclick="closeFileViewer()" aria-label="ปิด"><i class="fa-solid fa-xmark"></i></button></div>
+          <div class="fv-body" id="fvBody"><div class="fv-msg"><i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลด...</div></div>
+        </div>`;
+      v.addEventListener('click', e => { if (e.target === v) closeFileViewer(); });
+      document.body.appendChild(v);
+      document.addEventListener('keydown', fileViewerKey);
+      const body = v.querySelector('#fvBody');
+      const showFrame = () => {
+        if (frameUrl) body.innerHTML = `<iframe src="${esc(frameUrl)}" allow="autoplay" title="ไฟล์แนบ"></iframe>`;
+        else body.innerHTML = '<div class="fv-msg">เปิดไฟล์ในหน้านี้ไม่ได้ กรุณากด "เปิดในแท็บใหม่"</div>';
+      };
+      const im = new Image();
+      im.alt = title || 'รูปแนบ';
+      im.onload = () => {
+        body.innerHTML = ''; body.appendChild(im);
+        im.addEventListener('click', () => im.classList.toggle('fv-zoom'));
+      };
+      im.onerror = showFrame;
+      im.src = imgUrl;
+    }
+
+    // ภาพย่อของไฟล์แนบ กดแล้วเปิดดูเต็มจอ (ถ้าไม่ใช่รูป จะแสดงเป็นปุ่มเปิดไฟล์)
+    function attachThumbHtml(url, title, extraCls) {
+      const u = String(url || '').trim();
+      if (!u) return '';
+      if (isPendingFile(u)) return pendingFilePreview();
+      const thumb = driveId(u) ? `https://lh3.googleusercontent.com/d/${driveId(u)}=w320` : (looksLikeImage(u) ? u : '');
+      const chip = `<button type="button" class="att-chip" data-u="${esc(u)}" data-t="${esc(title || 'ไฟล์แนบ')}" onclick="openFileViewer(this.dataset.u, this.dataset.t)"><i class="fa-solid fa-file-lines"></i> เปิดดู${esc(title ? ' ' + title : 'ไฟล์')}</button>`;
+      if (!thumb) return chip;
+      return `<button type="button" class="att-thumb ${extraCls || ''}" data-u="${esc(u)}" data-t="${esc(title || 'ไฟล์แนบ')}" onclick="openFileViewer(this.dataset.u, this.dataset.t)" title="กดเพื่อดูเต็มจอ">
+          <img src="${esc(thumb)}" alt="" loading="lazy" onerror="this.parentNode.outerHTML = this.parentNode.dataset.chip"><span><i class="fa-solid fa-magnifying-glass-plus"></i></span></button>`
+        .replace('class="att-thumb', `data-chip="${esc(chip)}" class="att-thumb`);
+    }
     function imgSrc(u, w) { return (window.SupFlex && SupFlex.driveImg(u, w)) || String(u || ''); }
 
     // อ่านวันที่ได้หลายรูปแบบ: 14/4/2570, 2027-04-14, ค่าวันที่จากชีต
@@ -3665,10 +4218,8 @@
           let hid = document.getElementById('hidden_img_' + header);
           let prev = document.getElementById('preview_img_' + header);
           if (hid) hid.value = url;
-          if (prev) prev.innerHTML = kind === 'photo'
-            ? `<img src="${esc(imgSrc(url, 240))}" class="w-24 h-24 object-cover rounded-full border-2 border-amber-400 shadow-sm" alt="รูปบุคลากร">`
-            : `<a href="${esc(url)}" target="_blank" class="text-cyan-600 underline"><i class="fa-solid fa-file-lines"></i> ดูไฟล์ใบประกอบ</a>`;
-          Swal.fire({ icon: 'success', title: 'อัปโหลดสำเร็จ', timer: 1200, showConfirmButton: false });
+          if (prev) prev.innerHTML = kind === 'photo' ? attachThumbHtml(url, 'รูปบุคลากร', 'att-round') : attachThumbHtml(url, 'ใบประกอบวิชาชีพ');
+          Swal.fire({ icon: isPendingFile(url) ? 'info' : 'success', title: isPendingFile(url) ? 'เก็บไฟล์ไว้ในเครื่องแล้ว' : 'อัปโหลดสำเร็จ', timer: 1200, showConfirmButton: false });
         })
         .withFailureHandler(err => Swal.fire('ข้อผิดพลาด', err.message, 'error'))
         .uploadImageToDrive(dataUrl.split(',')[1], name, mime);
@@ -3686,8 +4237,8 @@
             let hid = document.getElementById('hidden_img_' + header);
             let prev = document.getElementById('preview_img_' + header);
             if (hid) hid.value = url;
-            if (prev) prev.innerHTML = `<a href="${esc(url)}" target="_blank" class="text-cyan-600 underline break-all"><i class="fa-solid fa-image"></i> ดูรูปที่อัปโหลด</a>`;
-            Swal.fire({icon:'success', title:'อัปโหลดสำเร็จ', timer:1200, showConfirmButton:false});
+            if (prev) prev.innerHTML = attachThumbHtml(url, 'รูปแนบ');
+            Swal.fire({icon: isPendingFile(url) ? 'info' : 'success', title: isPendingFile(url) ? 'เก็บรูปไว้ในเครื่องแล้ว' : 'อัปโหลดสำเร็จ', timer:1200, showConfirmButton:false});
           })
           .withFailureHandler(err => Swal.fire('ข้อผิดพลาด', err.message, 'error'))
           .uploadImageToDrive(base64, file.name, file.type);
@@ -3708,8 +4259,8 @@
             let hid = document.getElementById('hidden_img_' + header);
             let prev = document.getElementById('preview_img_' + header);
             if (hid) hid.value = url;
-            if (prev) prev.innerHTML = `<img src="${esc(url)}" class="w-24 h-24 object-cover rounded-xl border-2 border-pink-200 shadow-sm" alt="รูปประจำตัว">`;
-            Swal.fire({icon:'success', title:'อัปโหลดสำเร็จ', timer:1200, showConfirmButton:false});
+            if (prev) prev.innerHTML = attachThumbHtml(url, 'รูปประจำตัว');
+            Swal.fire({icon: isPendingFile(url) ? 'info' : 'success', title: isPendingFile(url) ? 'เก็บรูปไว้ในเครื่องแล้ว' : 'อัปโหลดสำเร็จ', timer:1200, showConfirmButton:false});
           })
           .withFailureHandler(err => Swal.fire('ข้อผิดพลาด', err.message, 'error'))
           .uploadImageToDrive(base64, file.name, file.type);
@@ -3970,7 +4521,7 @@
         else if (isSupPic) {
           // ✅ ใหม่: รูปภาพประจำตัวพยาบาลตรวจการ (ชีต Sup คอลัมน์ pIC) อัปโหลดได้จริง พร้อมแสดงตัวอย่างรูปสวยงาม
           let picPreviewHtml = (value && String(value).trim() !== '')
-            ? `<img src="${esc(value)}" class="w-24 h-24 object-cover rounded-xl border-2 border-pink-200 shadow-sm" alt="รูปประจำตัว">`
+            ? attachThumbHtml(value, 'รูปประจำตัว')
             : `<div class="w-24 h-24 flex items-center justify-center rounded-xl border-2 border-dashed border-gray-300 text-gray-400"><i class="fa-solid fa-user text-3xl"></i></div>`;
           inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_img_${esc(header)}" value="${esc(value)}"/>
             <div class="flex items-center gap-3">
@@ -3983,7 +4534,7 @@
         }
         else if (isHrPhoto) {
           let pv = String(value || '').trim()
-            ? `<img src="${esc(imgSrc(value, 240))}" class="w-24 h-24 object-cover rounded-full border-2 border-amber-400 shadow-sm" alt="รูปบุคลากร">`
+            ? attachThumbHtml(value, 'รูปบุคลากร', 'att-round')
             : `<div class="w-24 h-24 flex items-center justify-center rounded-full border-2 border-dashed border-gray-300 text-gray-400"><i class="fa-solid fa-user text-3xl"></i></div>`;
           inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_img_${esc(header)}" value="${esc(value)}"/>
             <div class="flex items-center gap-3">
@@ -4003,7 +4554,7 @@
             <p class="text-xs text-gray-400 mt-1">ไม่บังคับ ถ้าใส่วันหมดอายุ ระบบจะนับถอยหลังให้ท้ายชื่อ</p>`;
         }
         else if (isHrLicFile) {
-          let pv = String(value || '').trim() ? `<a href="${esc(value)}" target="_blank" class="text-cyan-600 underline"><i class="fa-solid fa-file-lines"></i> ดูไฟล์ใบประกอบเดิม</a>` : '';
+          let pv = String(value || '').trim() ? attachThumbHtml(value, 'ใบประกอบวิชาชีพ') : '';
           inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_img_${esc(header)}" value="${esc(value)}"/>
             <input type="file" accept="image/*,application/pdf" onchange="handleHrFileUpload(this, '${esc(header)}', 'file')" class="w-full bg-white cursor-pointer rounded-xl border p-2"/>
             <div id="preview_img_${esc(header)}" class="mt-2 text-sm">${pv}</div>
@@ -4015,7 +4566,7 @@
         else if (isImageField) {
           let previewHtml = '';
           if (value && String(value).trim() !== '') {
-            previewHtml = `<a href="${esc(value)}" target="_blank" class="text-cyan-600 underline break-all"><i class="fa-solid fa-image"></i> ดูรูปเดิม</a>`;
+            previewHtml = attachThumbHtml(value, 'รูปแนบ');
           }
           inputHtml = `<input type="hidden" name="${esc(header)}" id="hidden_img_${esc(header)}" value="${esc(value)}"/>
             <input type="file" accept="image/*" onchange="handleImageUpload(this, '${esc(header)}')" class="w-full bg-white cursor-pointer rounded-xl border p-2"/>
@@ -4189,7 +4740,7 @@
                 // ดึงเบอร์โทรอัตโนมัติเฉพาะตอนเพิ่มชื่อใหม่ผ่านช่อง "พยาบาลตรวจการ (Staff)" เท่านั้น
                 if (tableType === 'Sup' && headerName !== 'พยาบาลตรวจการ_train') autoFillPhone(newData[nameKey]);
                 if (headerName === 'พยาบาลตรวจการ_staff' || headerName === 'พยาบาลตรวจการ_train') onSupervisorFieldChange();
-                Swal.fire({ icon: 'success', title: 'เพิ่มสำเร็จ!', timer: 1000, showConfirmButton: false });
+                Swal.fire({ icon: lastOpQueued ? 'info' : 'success', title: lastOpQueued ? 'เพิ่มไว้ในเครื่องแล้ว (รอส่งเมื่อมีสัญญาณ)' : 'เพิ่มสำเร็จ!', timer: lastOpQueued ? 2200 : 1000, showConfirmButton: false });
               } catch(e) { Swal.fire('ข้อผิดพลาด', e.message, 'error'); }
             }).saveRecord(tableType, newData, 'all', 'all');
           }
@@ -4300,7 +4851,8 @@
             if(!res || !res.tables) throw new Error("บันทึกข้อมูลไม่สมบูรณ์");
             globalData = res;
             closeModal();
-            Swal.fire({ icon: 'success', title: 'บันทึกสำเร็จ!', timer: 1500, showConfirmButton: false });
+            if (lastOpQueued) Swal.fire({ icon: 'info', title: 'บันทึกไว้ในเครื่องแล้ว', text: 'ตอนนี้สัญญาณไม่ดี ระบบจะส่งขึ้นระบบให้อัตโนมัติเมื่อสัญญาณกลับมา', timer: 2600, showConfirmButton: false });
+            else Swal.fire({ icon: 'success', title: 'บันทึกสำเร็จ!', timer: 1500, showConfirmButton: false });
             if (targetSheet === 'Data') {
               let savedId = (dataObj['วันที่'] || '') + (dataObj['เวร'] || '');
               if (!savedId && globalData.tables['Data'] && globalData.tables['Data'][0]) savedId = globalData.tables['Data'][0]['ID'];
@@ -4335,7 +4887,8 @@
                 else if (currentSheet === 'DailyDashboard') renderDailyDashboard();
                 else if (currentSheet === 'MonthlyDashboard') renderMonthlyDashboard();
                 else renderTable();
-                Swal.fire({ icon: 'success', title: 'ลบข้อมูลสำเร็จ!', timer: 1500, showConfirmButton: false });
+                if (lastOpQueued) Swal.fire({ icon: 'info', title: 'ลบในเครื่องแล้ว', text: 'จะลบในระบบให้อัตโนมัติเมื่อสัญญาณกลับมา', timer: 2600, showConfirmButton: false });
+                else Swal.fire({ icon: 'success', title: 'ลบข้อมูลสำเร็จ!', timer: 1500, showConfirmButton: false });
               } catch(e) { Swal.fire('ข้อผิดพลาด', e.message, 'error'); }
             })
             .withFailureHandler(err => Swal.fire('Error', err.message, 'error'))
