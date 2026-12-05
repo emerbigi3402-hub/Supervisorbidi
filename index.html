@@ -953,6 +953,16 @@
 
     function myUser() { const u = AUTH.me && AUTH.me.user; return (u && u.status === 'อนุมัติ') ? u : null; }
     function hasRole(r) { const u = myUser(); return !!(u && u.roles.indexOf(r) > -1); }
+    function normPersonName(n) { return String(n || '').replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/, '').replace(/\s+/g, ''); }
+    // ปุ่ม AI: แอดมิน และสุปที่ลงข้อมูลเวรนั้นเท่านั้น (ผู้ที่ยังไม่ลงทะเบียน ใช้ได้ตามเดิมระหว่างยังปิดล็อก)
+    function aiAllowedForShift(row) {
+      const u = myUser();
+      if (!u) return !(AUTH.me && AUTH.me.lock);
+      if (hasRole('แอดมิน')) return true;
+      if (!hasRole('สุป')) return false;
+      const me = normPersonName(u.name);
+      return !!me && String((row || {})['พยาบาลตรวจการ'] || '').split('/').some(n => normPersonName(n) === me);
+    }
     function isWardOnly() { const u = myUser(); return !!(u && u.roles.length && u.roles.every(r => r === 'ตึก')); }
 
     // เมนูที่แต่ละบทบาทเห็น (null = เห็นทั้งหมด) — มีหลายบทบาทเห็นรวมกัน
@@ -1004,6 +1014,7 @@
       renderMenus();
       const allow = allowedSheets();
       if (allow && !isFirstLoad && !allow.has(currentSheet)) switchTab(startSheet());
+      else if (!isFirstLoad && currentSheet === 'DailyRecord') { try { showDailyRecord(currentDailyRecordId); } catch (e) {} }
     }
 
     function startSheet() {
@@ -3296,6 +3307,7 @@
         </div>
         ${_prodHtml ? `<div class="xl:col-span-3 min-w-0">${_prodHtml}</div>` : ''}
         </div>
+        ${aiAllowedForShift(targetData) ? `
         <div class="mt-6 mb-4 bg-white border border-violet-200 rounded-xl shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border-b border-violet-100 bg-violet-50 rounded-t-xl">
             <h3 class="text-lg font-bold text-violet-700"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> วิเคราะห์เวรด้วย AI</h3>
@@ -3307,7 +3319,7 @@
             <p class="text-gray-400">กดปุ่มเพื่อให้ AI ช่วยวิเคราะห์ยอดผู้ป่วย อัตรากำลัง Productivity โรคเฝ้าระวัง ออกซิเจน เตียงว่าง และหมายเหตุของทุกหน่วยงานในเวรนี้ พร้อมข้อเสนอการจัดอัตรากำลัง</p>
           </div>
         </div>
-        ${buildAIChatPanel(date)}`;
+        ${buildAIChatPanel(date)}` : ''}`;
       container.innerHTML = html;
     }
 
@@ -3376,7 +3388,7 @@
       btn.disabled = true; btn.classList.add('opacity-60');
       box.innerHTML = '<div class="flex items-center gap-3 text-violet-700"><i class="fa-solid fa-spinner fa-spin text-xl"></i> AI กำลังวิเคราะห์ข้อมูลเวรนี้ อาจใช้เวลา 10–40 วินาที...</div>';
       try {
-        const res = await fetch(GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'analyzeShift', data: payload }) });
+        const res = await fetch(GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'analyzeShift', data: payload, tk: AUTH.token || '' }) });
         const raw = await res.text();
         let json;
         try { json = JSON.parse(raw); } catch (_) { throw new Error('เซิร์ฟเวอร์ไม่ได้ตอบเป็น JSON: ' + raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 300)); }
@@ -3454,7 +3466,7 @@
       st.busy = true; refreshAIChatLog();
       try {
         const payload = { date: st.date, shifts: collectDayForAI(st.date), history: history, question: question };
-        const res = await fetch(GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chatShift', data: payload }) });
+        const res = await fetch(GAS_WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'chatShift', data: payload, tk: AUTH.token || '' }) });
         const raw = await res.text();
         let json;
         try { json = JSON.parse(raw); } catch (_) { throw new Error('เซิร์ฟเวอร์ไม่ได้ตอบเป็น JSON: ' + raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 300)); }
