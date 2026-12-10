@@ -377,10 +377,11 @@ function isAdmin() { return roles().includes('แอดมิน'); }
 function isSup() { return roles().includes('สุป'); }
 function isWardUser() { return roles().includes('ตึก'); }
 function deptOf(name) { return (S.boot.depts || []).find(d => d.name === name) || { name, type: 'IPD', shifts: 3, mode: 'y' }; }
+function supOnly(name) { const n = String(name || '').trim(); return /^opd/i.test(n) || n.includes('เวรเปล'); }
 function typeOf(name) { return /^opd$/i.test(deptOf(name).type) ? 'OPD' : 'IPD'; }
 function shiftsOf(name) { return deptOf(name).shifts === 2 ? ['เวรเช้า', 'เวรบ่าย'] : ['เวรเช้า', 'เวรบ่าย', 'เวรดึก']; }
 function mine(ward) { return (S.boot.user && S.boot.user.wards || []).some(w => wardKey(w) === wardKey(ward)); }
-function canEdit(ward) { return isAdmin() || (isWardUser() && mine(ward) && deptOf(ward).mode !== 'x'); }
+function canEdit(ward) { return isAdmin() || (isWardUser() && mine(ward) && deptOf(ward).mode !== 'x' && !supOnly(ward)); }
 function canEditStaff(ward) { return isAdmin() || (isWardUser() && mine(ward)); }
 
 function route() {
@@ -390,7 +391,6 @@ function route() {
   const me = $('#btnMe'); me.classList.remove('hidden');
   const pic = (S.prof && S.prof.pictureUrl) || (u && u.picture) || '';
   me.innerHTML = pic ? `<img src="${esc(pic)}" alt="">` : '<i class="fa-solid fa-user"></i>';
-  if (!b.on) return offScreen();
   if (u && u.status === 'ระงับ') return fatal('บัญชีนี้ถูกระงับการใช้งาน', 'กรุณาติดต่อแอดมินของระบบ');
   if (!(isAdmin() || isSup() || isWardUser())) return registerScreen();
   const names = (b.depts || []).map(d => d.name);
@@ -471,12 +471,6 @@ function loginScreen() {
     <p class="muted">ระบบบันทึกข้อมูลตึกใช้บัญชี LINE ยืนยันตัวตน เพื่อให้เห็นและบันทึกได้เฉพาะตึกของตัวเอง</p>
     <button class="btn btn-green" onclick="liff.login({ redirectUri: location.href })"><i class="fa-brands fa-line"></i> เข้าสู่ระบบด้วย LINE</button></div>`;
 }
-function offScreen() {
-  hideChrome();
-  $('#view').innerHTML = `<div class="card hero"><div class="seal"><i class="fa-solid fa-lock"></i></div><h1>ระบบตึกกรอกเองยังไม่เปิดใช้งาน</h1>
-    <p class="muted">แอดมินจะเปิดใช้พร้อมระบบสแกน QR เยี่ยมตึก ระหว่างนี้สุปยังเป็นผู้บันทึกข้อมูลตามเดิม</p>
-    ${(isAdmin() || isSup()) ? `<a class="btn btn-line" href="${MAIN_PAGE}"><i class="fa-solid fa-house"></i> ไปหน้าระบบหลัก</a>` : ''}</div>`;
-}
 
 // ================= ลงทะเบียน =================
 function registerScreen(extra) {
@@ -499,6 +493,7 @@ function registerScreen(extra) {
       <h3><span class="tag gold">1</span> ตึก/หน่วยงานที่ปฏิบัติงาน</h3>
       <p class="tiny muted" style="margin:.1rem 0 .4rem">เลือกได้มากกว่า 1 ตึก (ตึกแรกใช้ค้นหารายชื่อ)</p>
       ${['IPD', 'OPD'].map(t => groups[t].length ? `<div class="grp-t">${t === 'IPD' ? 'ผู้ป่วยใน (IPD)' : 'ผู้ป่วยนอก (OPD)'}</div>
+        ${t === 'OPD' ? '<p class="tiny muted" style="margin:-.15rem 0 .4rem"><i class="fa-solid fa-user-shield"></i> หน่วยที่ขึ้นต้นด้วย OPD และเวรเปล สุปเป็นผู้บันทึก ลงทะเบียนเพื่อดูข้อมูลได้</p>' : ''}
         <div class="wgrid">${groups[t].map(n => `<button class="wopt ${R.wards.includes(n) ? 'on' : ''}" onclick="regToggleWard('${esc(n)}')">${esc(n)}</button>`).join('')}</div>` : '').join('')}
     </div>
     <div class="card">
@@ -657,7 +652,7 @@ async function renderEntry() {
         <div class="ward-badge">${esc(ward.length > 5 ? ward.slice(0, 4) : ward)}</div>
         <div class="grow"><h2 style="margin:0">${esc(ward)}</h2>
           <div class="row wrap" style="gap:.35rem;margin-top:.2rem"><span class="tag green">${type}</span><span class="tag">${shifts.length} เวร</span>
-          ${d.mode === 'x' ? '<span class="tag gold">Gen X • สุปกรอกให้</span>' : '<span class="tag">Gen Y • ตึกกรอกเอง</span>'}</div></div>
+          ${(d.supOnly || supOnly(ward)) ? '<span class="tag gold">สุปบันทึกเสมอ</span>' : d.mode === 'x' ? '<span class="tag gold">Gen X • สุปกรอกให้</span>' : '<span class="tag">Gen Y • ตึกกรอกเอง</span>'}</div></div>
       </div>
       <div class="datebar" style="margin-top:.85rem">
         <button class="dbtn" onclick="shiftDate(-1)" aria-label="วันก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
@@ -672,7 +667,8 @@ async function renderEntry() {
   const body = $('#entryBody');
   if (isFuture) { body.innerHTML = `<div class="card empty"><i class="fa-regular fa-calendar"></i>ยังไม่ถึงวันที่เลือก</div>`; return; }
   if (!edit) {
-    const why = d.mode === 'x' ? 'ตึกนี้ตั้งค่าให้สุปเป็นผู้กรอกข้อมูล (Gen X) — ดูข้อมูลได้อย่างเดียว' : 'ดูข้อมูลได้อย่างเดียว (บันทึกได้เฉพาะเจ้าหน้าที่ของตึก)';
+    const why = (d.supOnly || supOnly(ward)) ? 'หน่วยงานนี้สุปเป็นผู้บันทึกข้อมูล — ดูข้อมูลที่สุปบันทึกได้อย่างเดียว'
+      : d.mode === 'x' ? 'ตึกนี้ตั้งค่าให้สุปเป็นผู้กรอกข้อมูล (Gen X) — ดูข้อมูลได้อย่างเดียว' : 'ดูข้อมูลได้อย่างเดียว (บันทึกได้เฉพาะเจ้าหน้าที่ของตึก)';
     body.innerHTML = `<div class="notice gold"><i class="fa-solid fa-eye"></i><div>${why}</div></div>` +
       (entry ? detailCard('ข้อมูลที่ตึกลง', entry, type) : '') + (sup ? detailCard('ข้อมูลที่สุปบันทึก', sup, type) : '') +
       (!entry && !sup ? '<div class="card empty"><i class="fa-regular fa-folder-open"></i>ยังไม่มีข้อมูลของเวรนี้</div>' : '');
@@ -1083,7 +1079,7 @@ function openAccount() {
       <button class="fchip ${gx ? '' : 'on'}" onclick="setFont('y')">Gen Y up</button><button class="fchip ${gx ? 'on' : ''}" onclick="setFont('x')">Gen X (ตัวใหญ่)</button></div></div>
     <div style="display:grid;gap:.5rem;margin-top:1rem">
       ${q ? `<button class="btn btn-gold" onclick="closeSheet();flushOutbox(true)"><i class="fa-solid fa-cloud-arrow-up"></i> ส่งข้อมูลที่ค้างในเครื่อง (${q})</button>` : ''}
-      ${S.boot.on ? `<button class="btn btn-line" onclick="closeSheet();S.reg={wards:[],names:[],loading:false,newName:false};registerScreen(true)"><i class="fa-solid fa-building-circle-arrow-right"></i> ลงทะเบียนเพิ่มตึก</button>` : ''}
+      ${`<button class="btn btn-line" onclick="closeSheet();S.reg={wards:[],names:[],loading:false,newName:false};registerScreen(true)"><i class="fa-solid fa-building-circle-arrow-right"></i> ลงทะเบียนเพิ่มตึก</button>`}
       ${roles().length ? `<a class="btn btn-line" href="${MAIN_PAGE}"><i class="fa-solid fa-chart-column"></i> ${(isAdmin() || isSup()) ? 'ไปหน้าระบบหลัก' : 'แดชบอร์ดรายวัน/รายเดือน (หน้าหลัก)'}</a>` : ''}
       ${(typeof liff !== 'undefined' && !liff.isInClient()) ? `<button class="btn btn-line" style="color:var(--red)" onclick="liff.logout();location.reload()"><i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ</button>` : ''}
     </div>`);
