@@ -1099,6 +1099,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   .set-seg button{padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:800;color:#6B6150;border:0;background:transparent;cursor:pointer;white-space:nowrap;}
   .set-seg button.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);color:#FFF4D6;box-shadow:0 0 0 1px rgba(241,214,138,.5);}
   .set-seg button.on.x{background:linear-gradient(135deg,#FFF2C6,#E9C874 45%,#C39A3E);color:#0E3A24;}
+  .mode-fixed{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:800;color:#7A5614;background:#FFF2C6;border:1px solid #F1D68A;}
   .mode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px;}
   .mode-item{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid #EADFC3;}
   .mode-item b{color:#165A37;font-size:.85rem;}
@@ -1670,8 +1671,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
     function visibleMenus() {
       const list = menuItems.slice();
-      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" เปิดหน้าบันทึกข้อมูลของตึก (ward.html) — แสดงเมื่อแอดมินเปิดระบบตึกกรอกเอง
-      if (hasRole('ตึก') && !hasRole('แอดมิน') && !hasRole('สุป') && wardSystemOn()) list.unshift({ label: hasRole('ทีมบริหาร') ? 'บันทึกข้อมูลรายวัน (ตึกของฉัน)' : 'บันทึกข้อมูลรายวัน', sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
+      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" เปิดหน้าบันทึกข้อมูลของตึก (ward.html) — ใช้ได้ตลอด
+      if (hasRole('ตึก') && !hasRole('แอดมิน') && !hasRole('สุป')) list.unshift({ label: hasRole('ทีมบริหาร') ? 'บันทึกข้อมูลรายวัน (ตึกของฉัน)' : 'บันทึกข้อมูลรายวัน', sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
       if (hasRole('แอดมิน') || (roundingOn() && hasRole('สุป'))) list.push({ label: 'ตรวจเยี่ยมและประเมินคุณภาพ' + (roundingOn() ? '' : ' (ปิดอยู่)'), sheet: 'Rounding', icon: 'fa-clipboard-check', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ผู้ใช้และสิทธิ์', sheet: 'Users', icon: 'fa-user-shield', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ตั้งค่าระบบ', sheet: 'Settings', icon: 'fa-sliders', color: '' });
@@ -1900,7 +1901,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function showWardEntry() {
       const view = document.getElementById('ward-entry-view');
       if (!view) return;
-      const on = wardSystemOn();
+      const on = true;
       view.innerHTML = `<div class="rd-wrap"><div class="rd-sec text-center" style="padding:28px 18px">
           <div class="rd-hero-ico" style="margin:0 auto 12px;width:56px;height:56px;font-size:24px"><i class="fa-solid ${on ? 'fa-hospital-user' : 'fa-lock'}"></i></div>
           <h2 style="font-family:var(--lx-head);font-size:1.3rem;color:#0E3A24;margin-bottom:6px">${on ? 'บันทึกข้อมูลรายวันของตึก' : 'ระบบตึกกรอกเองยังไม่เปิดใช้งาน'}</h2>
@@ -2004,8 +2005,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function canAssess() { return !!myUser() && (hasRole('แอดมิน') || hasRole('สุป')); }
     function roundingOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.rounding); }
     function qrOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.qr); }
-    // ระบบตึกกรอกเอง (หน้า ward.html) เปิดพร้อมสวิตช์สแกน QR เยี่ยมตึก
-    function wardSystemOn() { const st = AUTH.me && AUTH.me.settings; return !!(st && (st.wardSystem || st.qr)); }
+    // หน้าตึก (ward.html) เปิดใช้ได้ตลอด • ปุ่ม "ดึงข้อมูลที่ตึกลง" ในฟอร์มสุปเปิดพร้อมสวิตช์สแกน QR เยี่ยมตึก
+    function wardPullOn() { const st = AUTH.me && AUTH.me.settings; return !!(st && (st.wardPull || st.qr)); }
     const WARD_PAGE = 'ward.html';
     // โหมดกรอกข้อมูลรายตึก: 'y' = Gen Y ตึกกรอกเอง (ค่าเริ่มต้น) / 'x' = Gen X สุปกรอกให้
     function wardMode(ward) { const m = (AUTH.me && AUTH.me.settings && AUTH.me.settings.wardModes) || {}; return m[String(ward || '').trim()] === 'x' ? 'x' : 'y'; }
@@ -2075,7 +2076,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const box = document.getElementById('wardPull');
       if (!box) return;
       box.classList.add('hidden'); box.innerHTML = ''; WARD_PULL = null;
-      if (!wardSystemOn() || !canAssess() || !(sheet === 'IPD' || sheet === 'OPD')) return;
+      if (!wardPullOn() || !canAssess() || !(sheet === 'IPD' || sheet === 'OPD')) return;
       const ward = String((rec && (rec['หน่วยงาน'] || rec['แผนก'])) || dept || '').trim();
       const { date, shift } = shiftPartsOf(rec, currentDailyRecordId);
       if (!ward || !date || !shift || wardMode(ward) === 'x') return;
@@ -2544,15 +2545,16 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const st = SETTINGS_DATA.settings || {}, cur = st.wardModes || {};
       if (!!st.rounding !== SETTINGS_DRAFT.rounding || !!st.qr !== SETTINGS_DRAFT.qr) return true;
       const curS = st.wardShifts || {};
-      if (Object.keys(SETTINGS_DRAFT.wardShifts || {}).some(w => (curS[w] === 2 ? 2 : 3) !== SETTINGS_DRAFT.wardShifts[w])) return true;
-      return Object.keys(SETTINGS_DRAFT.wardModes).some(w => (cur[w] === 'x' ? 'x' : 'y') !== SETTINGS_DRAFT.wardModes[w]);
+      const fixed = new Set((SETTINGS_DATA.wards || []).filter(w => w.supOnly).map(w => w.ward)); // หน่วยที่สุปบันทึกเสมอ ไม่นับเป็นการแก้
+      if (Object.keys(SETTINGS_DRAFT.wardShifts || {}).some(w => !fixed.has(w) && (curS[w] === 2 ? 2 : 3) !== SETTINGS_DRAFT.wardShifts[w])) return true;
+      return Object.keys(SETTINGS_DRAFT.wardModes).some(w => !fixed.has(w) && (cur[w] === 'x' ? 'x' : 'y') !== SETTINGS_DRAFT.wardModes[w]);
     }
     function resetSettingsDraft() {
       const st = (SETTINGS_DATA && SETTINGS_DATA.settings) || {};
       const modes = {};
       const shifts = {};
       ((SETTINGS_DATA && SETTINGS_DATA.wards) || []).forEach(w => {
-        modes[w.ward] = (st.wardModes || {})[w.ward] === 'x' ? 'x' : 'y';
+        modes[w.ward] = (w.supOnly || (st.wardModes || {})[w.ward] === 'x') ? 'x' : 'y';
         shifts[w.ward] = ((st.wardShifts || {})[w.ward] || w.shifts) === 2 ? 2 : 3;
       });
       SETTINGS_DRAFT = { rounding: !!st.rounding, qr: !!st.qr, wardModes: modes, wardShifts: shifts, pin: '' };
@@ -2583,6 +2585,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
           <section class="rd-sec">
             <div class="rd-sec-h"><i class="fa-solid fa-users-gear text-amber-600"></i> โหมดการกรอกข้อมูลและจำนวนเวรรายตึก</div>
+            <div class="qr-item mb-2" style="justify-content:space-between"><span class="qr-ward">หน้าตึก</span><code>${esc(wardPageUrl())}</code>
+              <button type="button" onclick="copyText(wardPageUrl())" aria-label="คัดลอกลิงก์"><i class="fa-regular fa-copy"></i></button></div>
+            <p class="text-xs text-slate-500 mb-1"><b>หน่วยงานที่ขึ้นต้นด้วย OPD และเวรเปล</b> สุปเป็นผู้บันทึกเสมอ ตึกดูข้อมูลได้อย่างเดียว</p>
             <p class="text-xs text-slate-500 mb-1"><b>จำนวนเวร</b> = เวรที่ตึกลงข้อมูลเองในหน้าตึก (3 เวร = เช้า บ่าย ดึก • 2 เวร = เช้า บ่าย) ค่าเริ่มต้น IPD 3 เวร / OPD 2 เวร</p>
             <p class="text-xs text-slate-500 mb-3"><b>Gen Y</b> = ตึกกรอกยอดเองผ่านโทรศัพท์ • <b>Gen X</b> = สุปเป็นผู้กรอกให้ (ตึกดูได้อย่างเดียว) • ตอนนี้ Gen X ${nX} ตึก / Gen Y ${wards.length - nX} ตึก</p>
             <div class="flex flex-wrap gap-2 mb-3">
@@ -2591,6 +2596,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
             </div>
             <div class="mode-list">${wards.map((w, i) => { const m = d.wardModes[w], n = d.wardShifts[w];
               const changed = ((saved.wardModes || {})[w] === 'x' ? 'x' : 'y') !== m || (((saved.wardShifts || {})[w] === 2) ? 2 : 3) !== n;
+              if ((SETTINGS_DATA.wards[i] || {}).supOnly) return `<div class="mode-item"><b>${esc(w)}</b><span class="mode-fixed"><i class="fa-solid fa-user-shield"></i> สุปบันทึกเสมอ</span></div>`;
               return `<div class="mode-item${changed ? ' changed' : ''}"><b>${esc(w)}</b>
                 <span class="flex flex-wrap gap-1 justify-end">
                 <span class="set-seg" title="จำนวนเวรที่ตึกลงข้อมูล"><button type="button" class="${n === 3 ? 'on' : ''}" onclick="draftShifts(${i}, 3)">3 เวร</button><button type="button" class="${n === 2 ? 'on' : ''}" onclick="draftShifts(${i}, 2)">2 เวร</button></span>
@@ -2606,11 +2612,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
           <section class="rd-sec">
             <div class="set-row">
-              <div class="min-w-0"><b>สแกน QR เยี่ยมตึก + ระบบตึกกรอกเอง</b><small>สุปสแกน QR ที่ติดในตึก ลงชื่อ และบันทึกเวลามาถึงเป็นหลักฐาน • เปิดหน้าบันทึกข้อมูลของตึก (ward.html) ให้ตึกลงยอดทุกเวรเอง • การเปิดต้องใส่รหัส${d.qr && !saved.qr ? ' • <b class="text-emerald-700">ใส่รหัสแล้ว รอบันทึก</b>' : ''}</small></div>
+              <div class="min-w-0"><b>สแกน QR เยี่ยมตึก + ปุ่มดึงข้อมูลที่ตึกลง</b><small>สุปสแกน QR ที่ติดในตึก ลงชื่อ และบันทึกเวลามาถึงเป็นหลักฐาน • ในฟอร์มของสุปมีปุ่ม "ดึงข้อมูลที่ตึกลง" (หน้าตึกเปิดให้ลงข้อมูลได้ตลอด ไม่ขึ้นกับสวิตช์นี้) • การเปิดต้องใส่รหัส${d.qr && !saved.qr ? ' • <b class="text-emerald-700">ใส่รหัสแล้ว รอบันทึก</b>' : ''}</small></div>
               ${sw('qr', d.qr)}
             </div>
-            ${saved.qr && d.qr ? `<div class="mt-4 qr-item" style="justify-content:space-between"><span class="qr-ward">หน้าตึก</span><code>${esc(wardPageUrl())}</code>
-                <button type="button" onclick="copyText(wardPageUrl())" aria-label="คัดลอกลิงก์"><i class="fa-regular fa-copy"></i></button></div>` : ''}
             ${saved.qr && d.qr ? `<div class="mt-4">
               <div class="rd-sec-h"><i class="fa-solid fa-qrcode text-amber-600"></i> รหัส QR ประจำตึก
                 <button type="button" class="rd-allpass" onclick="copyAllQr()"><i class="fa-regular fa-copy"></i> คัดลอกทั้งหมด</button></div>
@@ -2645,7 +2649,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
     function draftWard(i, mode) { const w = (SETTINGS_DATA.wards || [])[i]; if (!w) return; SETTINGS_DRAFT.wardModes[w.ward] = mode; renderSettings(); }
     function draftShifts(i, n) { const w = (SETTINGS_DATA.wards || [])[i]; if (!w) return; SETTINGS_DRAFT.wardShifts[w.ward] = n === 2 ? 2 : 3; renderSettings(); }
-    function draftAllWards(mode) { Object.keys(SETTINGS_DRAFT.wardModes).forEach(w => { SETTINGS_DRAFT.wardModes[w] = mode; }); renderSettings(); }
+    function draftAllWards(mode) { (SETTINGS_DATA.wards || []).forEach(w => { if (!w.supOnly) SETTINGS_DRAFT.wardModes[w.ward] = mode; }); renderSettings(); }
     async function saveSettings() {
       if (!settingsDirty()) return;
       const d = SETTINGS_DRAFT;
