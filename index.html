@@ -1119,6 +1119,52 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   .visit-chip{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#0E3A24;padding:2px 8px;border-radius:999px;
     background:linear-gradient(135deg,#FFF2C6,#E9C874);box-shadow:0 0 0 1px rgba(201,162,74,.55),0 0 10px rgba(201,162,74,.35);}
   html.gen-x .visit-chip{font-size:12.5px;}
+  .ss-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+  @media(min-width:900px){.ss-filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .ss-filters label{display:flex;flex-direction:column;gap:4px;font-size:.75rem;font-weight:700;color:#6B6150}
+  .ss-filters select,.ss-filters input{border:1.5px solid #E6D6AE;border-radius:12px;padding:8px 10px;background:#fff;font-size:.9rem;font-weight:600;color:#1F2A24;outline:none}
+  .ss-filters select:focus,.ss-filters input:focus{border-color:#C9A24A;box-shadow:0 0 0 3px rgba(201,162,74,.2)}
+  .ss-pos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ss-pos button{border:1px solid #E6D6AE;background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.8rem;color:#4A5248;cursor:pointer}
+  .ss-pos button small{opacity:.7;font-weight:700}
+  .ss-pos button.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);color:#FFF8E6;border-color:#C9A24A}
+  .ss-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  @media(min-width:700px){.ss-tiles{grid-template-columns:repeat(4,1fr)}}
+  .ss-tiles>div{border-radius:16px;padding:10px 12px;background:rgba(255,255,255,.78);border:1px solid rgba(201,162,74,.35)}
+  .ss-tiles b{display:block;font-family:var(--lx-head);font-size:1.6rem;color:#165A37;line-height:1.15}
+  .ss-tiles span{font-size:.75rem;font-weight:700;color:#7A6A48}
+  .ss-tiles .warn{background:#FDECEA;border-color:#F1B9B3} .ss-tiles .warn b{color:#B4232A}
+  .ss-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:14px;border:1px solid transparent;background:none;cursor:pointer;border-bottom:1px solid #F0E7D2}
+  .ss-row:hover{background:rgba(201,162,74,.08)}
+  .ss-row.over{background:#FDECEA;border-color:#F1B9B3} .ss-row.near{background:#FFF6DA;border-color:#F1D68A}
+  .ss-rank{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;color:#7A5614;background:#FFF2C6;flex:none}
+  .ss-main{flex:1;min-width:0}
+  .ss-main b{color:#1F2A24;font-size:.95rem}
+  .ss-main small{display:block;font-size:.74rem;color:#7A6A48;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ss-by{display:flex;gap:4px;flex:none}
+  .ss-by i{font-style:normal;font-size:.72rem;font-weight:800;color:#4A5248;background:#F4EEDD;border-radius:8px;padding:2px 6px}
+  @media(max-width:520px){.ss-by{display:none}}
+  .ss-total{min-width:48px;text-align:right;font-family:var(--lx-head);font-size:1.45rem;font-weight:700;color:#165A37;flex:none;line-height:1.05}
+  .ss-total em{display:block;font-style:normal;font-family:inherit;font-size:.65rem;font-weight:800}
+  .ss-row.over .ss-total{color:#B4232A} .ss-row.near .ss-total{color:#9A7023}
+  .ss-flag{display:inline-flex;align-items:center;gap:3px;font-size:.68rem;font-weight:800;color:#B4232A;background:#FDECEA;border:1px solid #F1B9B3;border-radius:999px;padding:0 6px}
+  .ss-modal{text-align:left;font-size:.9rem}
+  .ss-modal .ss-sub{color:#6B6150;margin-bottom:8px}
+  .ss-modal .ss-sum{display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+  .ss-modal .ss-big{font-family:var(--lx-head);font-size:2.2rem;font-weight:700;color:#165A37;line-height:1}
+  .ss-modal .ss-big small{font-size:.9rem;margin-left:4px;color:#7A6A48}
+  .ss-chip{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:2px 10px;margin:2px;font-size:.8rem;background:#F6F1E3;border:1px solid #E6D6AE;color:#4A4636}
+  .ss-chip b{color:#165A37}
+  .ss-modal .ss-wards{margin:6px 0 10px}
+  .ss-modal table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .ss-modal th{text-align:left;font-size:.74rem;color:#7A6A48;border-bottom:1px solid #EADFC3;padding:5px 6px}
+  .ss-modal td{border-bottom:1px solid #F3ECD9;padding:5px 6px}
+  .ss-modal td small{color:#9A8F72;font-size:.72rem}
+  .ss-modal tr.clash td{background:#FDECEA}
+  .ss-modal tr.overrow td:first-child{color:#B4232A;font-weight:800}
+  .ss-st{border-radius:12px;padding:7px 10px;font-weight:700;font-size:.85rem;margin-bottom:6px}
+  .ss-st.over{background:#FDECEA;color:#8E1B21;border:1px solid #F1B9B3} .ss-st.near{background:#FFF6DA;color:#6A4B10;border:1px solid #F1D68A} .ss-st.ok{background:#E9F3EC;color:#165A37;border:1px solid #C9DEC1}
+  .ss-note{font-size:.78rem;color:#8E1B21;margin-top:8px}
   @keyframes wrBlink{0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,0),0 8px 18px -10px rgba(14,58,36,.35)}50%{box-shadow:0 0 0 4px rgba(232,170,40,.75),0 0 22px 4px rgba(232,170,40,.55)}}
   @keyframes wrPulse{0%,100%{opacity:1}50%{opacity:.55}}
   .card-zoom:has(.wr-chip){animation:wrBlink 1.1s ease-in-out infinite;border-color:#E3B341 !important;}
@@ -1485,6 +1531,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     <div id="users-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
     <div id="rounding-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
     <div id="settings-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
+    <div id="staffshift-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
 
     <div id="rosUploadModal" class="ros-modal" onclick="if(event.target===this) rosClose('rosUploadModal')">
       <div class="bg-white rounded-[1.5rem] w-full max-w-sm shadow-2xl relative overflow-hidden flex flex-col p-6">
@@ -1693,6 +1740,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" เปิดหน้าบันทึกข้อมูลของตึก (ward.html) — ใช้ได้ตลอด
       if (hasRole('ตึก') && !hasRole('แอดมิน') && !hasRole('สุป')) list.unshift({ label: hasRole('ทีมบริหาร') ? 'บันทึกข้อมูลรายวัน (ตึกของฉัน)' : 'บันทึกข้อมูลรายวัน', sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
       if (hasRole('แอดมิน') || (roundingOn() && hasRole('สุป'))) list.push({ label: 'ตรวจเยี่ยมและประเมินคุณภาพ' + (roundingOn() ? '' : ' (ปิดอยู่)'), sheet: 'Rounding', icon: 'fa-clipboard-check', color: '' });
+      if (canAssess() || (!myUser() && !(AUTH.me && AUTH.me.lock))) list.push({ label: 'จำนวนเวรของบุคลากร', sheet: 'StaffShifts', icon: 'fa-user-clock', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ผู้ใช้และสิทธิ์', sheet: 'Users', icon: 'fa-user-shield', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ตั้งค่าระบบ', sheet: 'Settings', icon: 'fa-sliders', color: '' });
       const allow = allowedSheets();
@@ -1757,7 +1805,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       WISOP:            { group: 'งานประจำ', en: 'Work Instructions' },
       Users:            { group: 'ผู้ดูแลระบบ', en: 'Users & Roles' },
       Rounding:         { group: 'คุณภาพ', en: 'Supervisor Rounding' },
-      Settings:         { group: 'ผู้ดูแลระบบ', en: 'Settings' }
+      Settings:         { group: 'ผู้ดูแลระบบ', en: 'Settings' },
+      StaffShifts:      { group: 'ทะเบียนรายชื่อ', en: 'Staff Shift Count' }
     };
     const MENU_GROUPS = ['บันทึกข้อมูล', 'คุณภาพ', 'แดชบอร์ด', 'ทะเบียนรายชื่อ', 'งานประจำ', 'ผู้ดูแลระบบ'];
 
@@ -2087,6 +2136,146 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       html += '</div>';
       box.innerHTML = html;
       box.classList.remove('hidden');
+    }
+
+    // ---------- จำนวนเวรของบุคลากร: นับจากรายชื่อในใบเวรที่สุปบันทึก (IPD/OPD) รายเดือน ----------
+    const SS = { y: 0, m: 0, pos: 'ทั้งหมด', ward: '', q: '', cache: {}, rows: [], people: [] };
+    const SS_SHIFTS = ['เวรเช้า', 'เวรบ่าย', 'เวรดึก'];
+    const SS_SHORT = { 'เวรเช้า': 'ช', 'เวรบ่าย': 'บ', 'เวรดึก': 'ด' };
+    const SS_POS = ['RN', 'PN', 'NA', 'พนักงาน', 'พนักงานเวรเปล'];
+    const SS_TH_M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+    const SS_TH_D = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+    function ssToday() {
+      const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).reduce((a, x) => (a[x.type] = x.value, a), {});
+      return { y: +p.year + 543, m: +p.month, d: +p.day };
+    }
+    function ssDateNum(be) { const m = String(be || '').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return 0; let y = +m[3]; if (y < 2400) y += 543; return y * 10000 + (+m[2]) * 100 + (+m[1]); }
+    const SS_TH_MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    function ssThDate(be) { const m = String(be).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if (!m) return be; const d = new Date(Date.UTC(+m[3] - 543, +m[2] - 1, +m[1])); return `${SS_TH_D[d.getUTCDay()]} ${+m[1]} ${SS_TH_MS[+m[2] - 1]}`; }
+    function ssLimit() { try { return parseInt(localStorage.getItem('supv:ssLimit') || '', 10) || 0; } catch (e) { return 0; } }
+    function ssSetLimit(v) { try { localStorage.setItem('supv:ssLimit', String(parseInt(v, 10) || '')); } catch (e) {} renderStaffShifts(); }
+    function ssPosGroup(p) { const u = String(p || '').toUpperCase(); return u.includes('RN') ? 'RN' : u.includes('PN') ? 'PN' : u.includes('NA') ? 'NA' : u.includes('เวรเปล') ? 'พนักงานเวรเปล' : 'พนักงาน'; }
+    function ssHrIndex() {
+      const idx = {};
+      (globalData.tables['HR'] || []).forEach(r => {
+        const n = r['ชื่อ-นามสกุล'] || r['ชื่อ - นามสกุล'] || getNorm(r, 'ชื่อ-นามสกุล') || '';
+        const k = normPersonName(n); if (k) idx[k] = { pos: String(r['ตำแหน่ง'] || '').trim(), ward: String(r['หน่วยงาน'] || '').trim() };
+      });
+      return idx;
+    }
+    async function showStaffShifts(reload) {
+      const view = document.getElementById('staffshift-view');
+      if (!view) return;
+      if (!SS.y) { const t = ssToday(); SS.y = t.y; SS.m = t.m; }
+      const key = SS.y + '-' + SS.m, hit = SS.cache[key];
+      if (hit && !reload && Date.now() - hit.at < 120000) { SS.rows = hit.rows; return renderStaffShifts(); }
+      SS.rows = null; renderStaffShifts();
+      try {
+        const r = await apiCallRaw('staffShifts', [{ from: SS.y * 10000 + SS.m * 100 + 1, to: SS.y * 10000 + SS.m * 100 + 31 }]);
+        SS.cache[key] = { rows: (r && r.rows) || [], at: Date.now() };
+      } catch (e) {
+        if (currentSheet === 'StaffShifts') view.querySelector('#ssList').innerHTML = `<div class="rd-note"><i class="fa-solid fa-circle-exclamation"></i> โหลดข้อมูลไม่สำเร็จ: ${esc(e.message)}</div>`;
+        return;
+      }
+      if (currentSheet !== 'StaffShifts' || key !== SS.y + '-' + SS.m) return;
+      SS.rows = SS.cache[key].rows; renderStaffShifts();
+    }
+    function ssAggregate() {
+      const hr = ssHrIndex(), people = {};
+      (SS.rows || []).forEach(([date, shift, ward, type, list, planned]) => {
+        if (SS.ward && ward !== SS.ward) return;
+        list.forEach(([name, pos]) => {
+          const k = normPersonName(name); if (!k) return;
+          const p = people[k] = people[k] || { key: k, variants: {}, recPos: {}, entries: [], seen: {} };
+          p.variants[name] = (p.variants[name] || 0) + 1;
+          p.recPos[pos] = (p.recPos[pos] || 0) + 1;
+          const dk = date + '|' + shift + '|' + ward; if (p.seen[dk]) return; p.seen[dk] = 1;
+          p.entries.push({ date, shift, ward, pos, planned: !!planned, n: ssDateNum(date) });
+        });
+      });
+      return Object.values(people).map(p => {
+        const top = o => Object.keys(o).sort((a, b) => o[b] - o[a])[0] || '';
+        const h = hr[p.key] || {};
+        p.name = top(p.variants); p.pos = ssPosGroup(h.pos || top(p.recPos)); p.home = h.ward || '';
+        p.entries.sort((a, b) => (a.n - b.n) || (SS_SHIFTS.indexOf(a.shift) - SS_SHIFTS.indexOf(b.shift)) || a.ward.localeCompare(b.ward));
+        p.total = p.entries.length;
+        p.by = {}; SS_SHIFTS.forEach(s => { p.by[s] = p.entries.filter(e => e.shift === s).length; });
+        p.wards = {}; p.entries.forEach(e => { p.wards[e.ward] = (p.wards[e.ward] || 0) + 1; });
+        const slot = {}; p.entries.forEach(e => { const k = e.date + '|' + e.shift; slot[k] = (slot[k] || 0) + 1; });
+        p.entries.forEach(e => { e.clash = slot[e.date + '|' + e.shift] > 1; });
+        p.clash = p.entries.some(e => e.clash);
+        return p;
+      });
+    }
+    function renderStaffShifts() {
+      const view = document.getElementById('staffshift-view'); if (!view) return;
+      const t = ssToday(), limit = ssLimit();
+      const depts = (globalData.tables['แผนก'] || []).map(d => String(d['แผนก']).trim()).filter(Boolean);
+      const loading = SS.rows === null;
+      const all = loading ? [] : ssAggregate();
+      const q = SS.q.trim().replace(/\s+/g, '');
+      const list = all.filter(p => (SS.pos === 'ทั้งหมด' || p.pos === SS.pos) && (!q || p.name.replace(/\s+/g, '').includes(q)))
+        .sort((a, b) => (b.total - a.total) || a.name.localeCompare(b.name, 'th'));
+      const sumShifts = list.reduce((a, p) => a + p.total, 0);
+      const over = limit ? list.filter(p => p.total > limit).length : 0;
+      const posCount = k => all.filter(p => p.pos === k).length;
+      const yearOpts = [t.y, t.y - 1, t.y - 2].map(y => `<option value="${y}" ${y === SS.y ? 'selected' : ''}>${y}</option>`).join('');
+      const monthOpts = SS_TH_M.map((n, i) => `<option value="${i + 1}" ${i + 1 === SS.m ? 'selected' : ''}>${n}</option>`).join('');
+      const wardOpts = `<option value="">ทุกหน่วยงาน</option>` + depts.map(d => `<option value="${esc(d)}" ${d === SS.ward ? 'selected' : ''}>${esc(d)}</option>`).join('');
+      const rows = list.map((p, i) => {
+        const cls = limit && p.total > limit ? 'over' : limit && p.total === limit ? 'near' : '';
+        const wk = Object.keys(p.wards).sort((a, b) => p.wards[b] - p.wards[a]);
+        return `<button type="button" class="ss-row ${cls}" onclick="ssOpen('${esc(p.key)}')">
+          <span class="ss-rank">${i + 1}</span>
+          <span class="ss-main"><b>${esc(p.name)}</b>${p.clash ? ' <span class="ss-flag" title="มีเวรซ้ำเวลาเดียวกันมากกว่า 1 หน่วยงาน"><i class="fa-solid fa-triangle-exclamation"></i> ซ้ำ</span>' : ''}
+            <small>${esc(p.pos)}${p.home ? ' • ' + esc(p.home) : ''} • ขึ้น ${wk.slice(0, 3).map(w => esc(w) + ' ' + p.wards[w]).join(', ')}${wk.length > 3 ? ` +${wk.length - 3} หน่วย` : ''}</small></span>
+          <span class="ss-by">${SS_SHIFTS.map(s => `<i>${SS_SHORT[s]} ${p.by[s]}</i>`).join('')}</span>
+          <span class="ss-total">${p.total}${cls === 'over' ? `<em>เกิน ${p.total - limit}</em>` : cls === 'near' ? '<em>ครบเกณฑ์</em>' : ''}</span></button>`;
+      }).join('');
+      view.innerHTML = `<div class="rd-wrap">
+        <div class="rd-hero"><span class="rd-hero-ico"><i class="fa-solid fa-user-clock"></i></span>
+          <div class="min-w-0"><small>STAFF SHIFT COUNT</small><h2>จำนวนเวรของบุคลากร</h2></div></div>
+        <section class="rd-sec">
+          <div class="ss-filters">
+            <label>เดือน<select onchange="SS.m=+this.value;showStaffShifts()">${monthOpts}</select></label>
+            <label>ปี พ.ศ.<select onchange="SS.y=+this.value;showStaffShifts()">${yearOpts}</select></label>
+            <label>หน่วยงานที่ขึ้นเวร<select onchange="SS.ward=this.value;renderStaffShifts()">${wardOpts}</select></label>
+            <label>ค้นหาชื่อ<input type="search" value="${esc(SS.q)}" placeholder="พิมพ์ชื่อ" oninput="SS.q=this.value;ssRenderSoon()"></label>
+            <label>เกณฑ์ไม่เกิน (เวร/เดือน)<input type="number" min="0" inputmode="numeric" value="${limit || ''}" placeholder="ไม่กำหนด" onchange="ssSetLimit(this.value)"></label>
+          </div>
+          <div class="ss-pos">${['ทั้งหมด'].concat(SS_POS).map(k => `<button type="button" class="${SS.pos === k ? 'on' : ''}" onclick="SS.pos='${k}';renderStaffShifts()">${k}${k === 'ทั้งหมด' ? '' : ` <small>${posCount(k)}</small>`}</button>`).join('')}</div>
+          <p class="text-xs text-slate-500 mt-2">นับจากรายชื่อบุคลากรในใบเวรที่สุปบันทึก • รายชื่อเวรดึกที่จัดไว้ในใบเวรบ่าย นับเป็นเวรดึกของวันนั้น • แตะชื่อเพื่อดูรายละเอียดรายวัน</p>
+        </section>
+        <div class="ss-tiles">
+          <div><b>${loading ? '…' : list.length}</b><span>บุคลากรที่ขึ้นเวร</span></div>
+          <div><b>${loading ? '…' : sumShifts}</b><span>รวมเวรทั้งหมด</span></div>
+          <div><b>${loading || !list.length ? '-' : (Math.round(sumShifts / list.length * 10) / 10)}</b><span>เฉลี่ยต่อคน</span></div>
+          <div class="${over ? 'warn' : ''}"><b>${limit ? over : '-'}</b><span>${limit ? 'เกินเกณฑ์ ' + limit + ' เวร' : 'ยังไม่ได้ตั้งเกณฑ์'}</span></div>
+        </div>
+        <section class="rd-sec" id="ssList" style="padding:8px">
+          ${loading ? '<div class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> กำลังนับจำนวนเวร...</div>'
+            : rows || `<div class="p-8 text-center text-slate-400">ไม่พบข้อมูลการขึ้นเวรใน${esc(SS_TH_M[SS.m - 1])} ${SS.y}</div>`}
+        </section></div>`;
+    }
+    let ssTimer = null;
+    function ssRenderSoon() { clearTimeout(ssTimer); ssTimer = setTimeout(() => { const el = document.activeElement, pos = el && el.selectionStart; renderStaffShifts(); const inp = document.querySelector('#staffshift-view input[type=search]'); if (inp) { inp.focus(); try { inp.setSelectionRange(pos, pos); } catch (e) {} } }, 250); }
+    function ssOpen(key) {
+      const p = ssAggregate().find(x => x.key === key); if (!p) return;
+      const limit = ssLimit();
+      const status = !limit ? '' : p.total > limit ? `<div class="ss-st over"><i class="fa-solid fa-circle-exclamation"></i> เกินเกณฑ์ ${limit} เวร อยู่ ${p.total - limit} เวร</div>`
+        : p.total === limit ? `<div class="ss-st near"><i class="fa-solid fa-circle-info"></i> ครบเกณฑ์ ${limit} เวรแล้ว ไม่ควรเพิ่มเวรอีกในเดือนนี้</div>`
+        : `<div class="ss-st ok"><i class="fa-solid fa-circle-check"></i> ขึ้นได้อีก ${limit - p.total} เวร (เกณฑ์ ${limit} เวร)</div>`;
+      const wk = Object.keys(p.wards).sort((a, b) => p.wards[b] - p.wards[a]);
+      const trs = p.entries.map((e, i) => `<tr class="${e.clash ? 'clash' : ''} ${limit && i + 1 > limit ? 'overrow' : ''}"><td>${i + 1}</td><td>${esc(ssThDate(e.date))}</td><td>${esc(e.shift.replace('เวร', ''))}${e.planned ? ' <small>(จัดในใบเวรบ่าย)</small>' : ''}</td><td><b>${esc(e.ward)}</b></td><td>${esc(e.pos)}${e.clash ? ' <span class="ss-flag">ซ้ำ</span>' : ''}</td></tr>`).join('');
+      Swal.fire({
+        title: esc(p.name), width: 680, confirmButtonText: 'ปิด',
+        html: `<div class="ss-modal"><div class="ss-sub">${esc(p.pos)}${p.home ? ' • หน่วยงานหลัก ' + esc(p.home) : ''} • ${esc(SS_TH_M[SS.m - 1])} ${SS.y}${SS.ward ? ' • เฉพาะ ' + esc(SS.ward) : ''}</div>
+          <div class="ss-sum"><div class="ss-big">${p.total}<small>เวร</small></div><div>${SS_SHIFTS.map(s => `<span class="ss-chip">${esc(s)} <b>${p.by[s]}</b></span>`).join('')}</div></div>
+          ${status}
+          <div class="ss-wards">${wk.map(w => `<span class="ss-chip">${esc(w)} <b>${p.wards[w]}</b></span>`).join('')}</div>
+          <table><thead><tr><th>#</th><th>วันที่</th><th>เวร</th><th>หน่วยงาน</th><th>ตำแหน่ง</th></tr></thead><tbody>${trs}</tbody></table>
+          ${p.clash ? '<p class="ss-note"><i class="fa-solid fa-triangle-exclamation"></i> แถวสีแดง = มีชื่อในเวรเดียวกันมากกว่า 1 หน่วยงาน ควรตรวจสอบใบเวร</p>' : ''}</div>`
+      });
     }
 
     // ---------- คำขอแก้ไขข้อมูลของตึก: ตึกแก้เวรที่สุปลงชื่อแล้วต้องให้สุปหรือแอดมินยืนยัน ----------
@@ -2789,7 +2978,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       wardEntryGet:       { method: 'POST', args: ['data'] },
       // คำขอแก้ไขข้อมูลของตึก (เวรที่สุปลงชื่อแล้ว)
       wardEditRequests:   { method: 'POST', args: ['data'] },
-      wardEditDecide:     { method: 'POST', args: ['data'] }
+      wardEditDecide:     { method: 'POST', args: ['data'] },
+      // จำนวนเวรของบุคลากร (สุป/แอดมิน)
+      staffShifts:        { method: 'POST', args: ['data'] }
     };
 
     // เส้นทางหลัก: โหลด/บันทึก/ลบ/อัปโหลด ผ่านระบบจำข้อมูลในเครื่อง (ใช้งานได้แม้สัญญาณไม่ดี)
@@ -3208,7 +3399,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         else if (currentSheet === 'MonthlyDashboard') renderMonthlyDashboard();
         else if (currentSheet === 'WardEntry') showWardEntry();
         else if (currentSheet === 'Rounding') { const el = document.getElementById('rd-recent'); if (el) el.innerHTML = rdRecentHtml(); }
-        else if (!['WISOP', 'Roster', 'Users', 'Rounding', 'Settings'].includes(currentSheet)) renderTable();
+        else if (!['WISOP', 'Roster', 'Users', 'Rounding', 'Settings', 'StaffShifts'].includes(currentSheet)) renderTable();
       } catch (e) { console.error(e); }
     }
 
@@ -4416,7 +4607,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
     function switchTab(sheetName) {
       currentSheet = sheetName;
-      ['table-view','daily-record-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view','rounding-view','settings-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      ['table-view','daily-record-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view','rounding-view','settings-view','staffshift-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
 
       let addBtnContainer = document.getElementById('headerAddBtnContainer');
       let addBtn = document.getElementById('headerAddBtn');
@@ -4430,7 +4621,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           addBtn.innerHTML = `<i class="fa-solid fa-plus"></i> เพิ่มข้อมูลเวรใหม่`;
         }
         if(filterSection) filterSection.classList.add('hidden');
-      } else if (['DailyRecord', 'WISOP', 'Roster', 'WardEntry', 'Users', 'Rounding', 'Settings'].includes(sheetName)) {
+      } else if (['DailyRecord', 'WISOP', 'Roster', 'WardEntry', 'Users', 'Rounding', 'Settings', 'StaffShifts'].includes(sheetName)) {
         if(addBtnContainer) addBtnContainer.classList.add('hidden');
         if(addBtn) addBtn.classList.add('hidden');
         if(filterSection) filterSection.classList.add('hidden');
@@ -4475,6 +4666,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       } else if (sheetName === 'Settings') {
         document.getElementById('settings-view').classList.remove('hidden');
         showSettings();
+      } else if (sheetName === 'StaffShifts') {
+        document.getElementById('staffshift-view').classList.remove('hidden');
+        showStaffShifts();
       } else if (sheetName === 'MonthlyDashboard') {
         document.getElementById('monthly-dashboard-view').classList.remove('hidden');
         initMonthlyFilters();
@@ -4500,6 +4694,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       else if (currentSheet === 'Users') { showUsersAdmin(); }
       else if (currentSheet === 'Rounding') { showRounding(); }
       else if (currentSheet === 'Settings') { showSettings(); }
+      else if (currentSheet === 'StaffShifts') { showStaffShifts(true); }
       else renderTable();
     }
 
@@ -4629,7 +4824,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
     function showDailyRecord(dataId = null) {
       currentSheet = 'DailyRecord';
-      ['table-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view','rounding-view','settings-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      ['table-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view','rounding-view','settings-view','staffshift-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
       document.getElementById('daily-record-view').classList.remove('hidden');
       renderMenus();
 
