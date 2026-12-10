@@ -1126,6 +1126,15 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
   /* ===================== ฟอร์มตรวจเยี่ยม (Supervisor Rounding) ===================== */
   .rd-wrap{max-width:860px;margin:0 auto;}
+  .rdf .rdf-head{color:#FFF4D6 !important;background:linear-gradient(120deg,#0E3A24,#165A37 60%,#1F6B43) !important;border-bottom:2px solid #C9A24A;}
+  .rdf .rdf-head i{color:#F1D68A;}
+  .rdf-body{padding:12px;}
+  .rdf-note{font-size:.8rem;color:#6E531B;background:#FCF4DD;border:1px solid #EEDCA9;border-radius:10px;padding:7px 10px;margin-bottom:10px;}
+  .rdf-sub{font-size:.92rem;margin-bottom:6px;}
+  .rdf-scale{font-size:.75rem;color:#5B4A1E;background:linear-gradient(90deg,#FDE2DC 0 36%,#FBF0D2 36% 58%,#E4EFDF 58% 100%);border:1px solid #EADFC3;border-radius:10px;padding:6px 10px;margin:4px 0 6px;}
+  .rdf-scale i{color:#A98230;margin-right:4px;}
+  .rdf-hint{display:block;font-size:.72rem;font-weight:500;color:#8A7A5A;margin-top:1px;}
+  .rdf-clear{margin-top:12px;font-size:.78rem;color:#8A6A24;background:transparent;border:1px dashed #DCC791;border-radius:10px;padding:6px 10px;cursor:pointer;}
   .rd-hero{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;margin-bottom:14px;color:#FFF4D6;position:relative;overflow:hidden;
     background:radial-gradient(500px 160px at 90% -30%,rgba(241,214,138,.25),transparent 60%),linear-gradient(120deg,#0E3A24,#165A37 60%,#1F6B43);border:1px solid rgba(201,162,74,.6);}
   .rd-hero small{font-family:var(--lx-deco);font-size:10px;letter-spacing:.3em;color:#E9CD86;display:block;}
@@ -1647,9 +1656,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
     function visibleMenus() {
       const list = menuItems.slice();
-      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" คือหน้ากรอกยอดตึกของตัวเอง
-      const wardLabel = (hasRole('แอดมิน') || hasRole('สุป') || hasRole('ทีมบริหาร')) ? 'กรอกยอดตึก' : 'บันทึกข้อมูลรายวัน';
-      if (hasRole('ตึก') || hasRole('แอดมิน')) list.unshift({ label: wardLabel, sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
+      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" คือหน้ากรอกยอดของตึกตัวเอง (แอดมินและสุปใช้หน้าบันทึกข้อมูลรายวันปกติ)
+      if (hasRole('ตึก') && !hasRole('แอดมิน') && !hasRole('สุป')) list.unshift({ label: hasRole('ทีมบริหาร') ? 'บันทึกข้อมูลรายวัน (ตึกของฉัน)' : 'บันทึกข้อมูลรายวัน', sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
       if (hasRole('แอดมิน') || (roundingOn() && hasRole('สุป'))) list.push({ label: 'ตรวจเยี่ยมและประเมินคุณภาพ' + (roundingOn() ? '' : ' (ปิดอยู่)'), sheet: 'Rounding', icon: 'fa-clipboard-check', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ผู้ใช้และสิทธิ์', sheet: 'Users', icon: 'fa-user-shield', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ตั้งค่าระบบ', sheet: 'Settings', icon: 'fa-sliders', color: '' });
@@ -2217,8 +2225,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
         <section class="rd-sec">
           <div class="rd-sec-h"><span class="rd-no">3</span> ให้คะแนน (1-10)</div>
+          <div class="rdf-scale"><i class="fa-solid fa-ruler-horizontal"></i> เกณฑ์: ${RD_SCALE}</div>
           ${RD_SCORES.map((s, i) => `<div class="rd-score">
-              <div class="rd-score-h"><span><i class="fa-solid ${s.icon}"></i> ${esc(s.label)}</span><b id="rd-v${i}" class="rd-badge ${rdScoreClass(RD.scores[i])}">${RD.scores[i]}</b></div>
+              <div class="rd-score-h"><span><i class="fa-solid ${s.icon}"></i> ${esc(s.label)}<small class="rdf-hint">${esc(RD_SCORE_HINTS[i])}</small></span><b id="rd-v${i}" class="rd-badge ${rdScoreClass(RD.scores[i])}">${RD.scores[i]}</b></div>
               <input type="range" min="1" max="10" step="1" value="${RD.scores[i]}" id="rd-s${i}" class="rd-range" oninput="rdScore(${i}, this.value)">
               <div class="rd-scale"><span>1</span><span>5</span><span>7</span><span>10</span></div></div>`).join('')}
           <label class="rd-field mt-2">ข้อเท็จจริงและคำแนะนำหน้างาน <em id="rd-facts-req" class="rd-req ${rdNeedsFacts() ? '' : 'hidden'}">* จำเป็น เพราะมีคะแนนต่ำกว่า 7 หรือมีข้อต้องปรับปรุง</em>
@@ -2313,6 +2322,121 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           </div>`,
         confirmButtonText: 'ปิด'
       });
+    }
+
+
+    // ---------- ประเมินคุณภาพในฟอร์มตึก (ต่อจากหมายเหตุและรูปภาพ) ----------
+    const RD_SCALE = '1-4 ต้องปรับปรุงเร่งด่วน • 5-6 พอใช้ • 7-8 ดี • 9-10 ดีเยี่ยม';
+    const RD_SCORE_HINTS = ['ความสะอาด จัดเก็บเป็นระเบียบ ตามหลัก 7 ส.', 'เครื่องแบบเรียบร้อย ป้ายชื่อ บุคลิกภาพเหมาะสม', 'สื่อสารสุภาพ ให้ข้อมูลชัดเจน บริการด้วยใจ'];
+    let RDF = null;
+    const RDF_DRAFTS = {};
+    function rdfBlank() { return { touched: false, checks: {}, scores: RD_SCORES.map(() => 8), facts: '', tags: [], praise: '', photos: [], existing: null }; }
+    function rdfKey(id, ward) { return String(id || '').trim() + '|' + String(ward || '').trim(); }
+    function appendRoundingToForm(form, sheet, rec, dept) {
+      RDF = null;
+      if (!(sheet === 'IPD' || sheet === 'OPD') || !roundingOn() || !canAssess()) return;
+      const ward = String((rec && (rec['หน่วยงาน'] || rec['แผนก'])) || dept || '').trim();
+      if (!ward) return;
+      const date = String((rec && rec['วันที่']) || '').trim(), shift = String((rec && rec['เวร']) || '').trim();
+      const id = String((rec && rec['ID']) || currentDailyRecordId || (date + shift)).trim();
+      const me = normPersonName((myUser() || {}).name);
+      const prev = rdRows().find(r => String(r['ID เวร'] || (String(r['วันที่']) + String(r['เวร']))).trim() === id && String(r['หน่วยงาน']).trim() === ward && normPersonName(r['ผู้ประเมิน']) === me);
+      RDF = RDF_DRAFTS[rdfKey(id, ward)] || rdfBlank();
+      RDF.ward = ward; RDF.id = id;
+      if (prev && !RDF.touched) {
+        RDF.existing = prev;
+        RD_CHECKS.forEach(c => { if (prev[c.key]) RDF.checks[c.key] = prev[c.key]; });
+        RD_SCORES.forEach((sc, i) => { const n = Number(prev[sc.key]); if (n >= 1 && n <= 10) RDF.scores[i] = n; });
+        RDF.facts = prev['ข้อเท็จจริงและคำแนะนำหน้างาน'] || '';
+        RDF.tags = String(prev['คำชมเชย (Tag)'] || '').split(',').map(x => x.trim()).filter(Boolean);
+        RDF.praise = prev['คำชมเชยเพิ่มเติม'] || '';
+        RDF.keepPhotos = String(prev['รูปภาพ'] || '').split(/\s+/).filter(u => /^https?:/.test(u));
+      }
+      const box = document.createElement('section');
+      box.className = 'ipd-section rdf';
+      box.id = 'rdfSection';
+      box.style.gridColumn = '1 / -1';
+      form.appendChild(box);
+      rdfRender();
+    }
+    function rdfRender() {
+      const box = document.getElementById('rdfSection');
+      if (!box || !RDF) return;
+      const ex = RDF.existing;
+      box.innerHTML = `<div class="ipd-head rdf-head"><i class="fa-solid fa-clipboard-check"></i><span>ประเมินคุณภาพหน่วยงาน (Supervisor Rounding)</span></div>
+        <div class="rdf-body">
+          <div class="rdf-note">${ex ? `<i class="fa-solid fa-pen"></i> มีผลประเมินของคุณในเวรนี้แล้ว (เฉลี่ย ${esc(ex['คะแนนเฉลี่ย'])}) แก้ไขแล้วกดบันทึกได้เลย` : '<i class="fa-solid fa-circle-info"></i> ไม่บังคับ — ถ้าเริ่มประเมิน ต้องตอบเช็กลิสต์ให้ครบทั้ง 4 ด้าน ระบบจะบันทึกพร้อมข้อมูลตึก'}</div>
+          <div class="rd-sec-h rdf-sub"><span class="rd-no">1</span> เช็กลิสต์ความปลอดภัย 4 ด้าน
+            <button type="button" class="rd-allpass" onclick="rdfAllPass()"><i class="fa-solid fa-check-double"></i> ผ่านทั้งหมด</button></div>
+          ${RD_CHECKS.map((c, i) => `<div class="rd-check">
+              <div class="rd-check-t"><i class="fa-solid ${c.icon}"></i><div><b>${esc(c.key)}</b><small>${esc(c.hint)}</small></div></div>
+              <div class="rd-seg">
+                <label><input type="radio" name="_rdf_c${i}" value="ผ่านเกณฑ์" ${RDF.checks[c.key] === 'ผ่านเกณฑ์' ? 'checked' : ''} onchange="rdfCheck(${i}, this.value)"><span class="ok"><i class="fa-solid fa-check"></i> ผ่านเกณฑ์</span></label>
+                <label><input type="radio" name="_rdf_c${i}" value="ต้องปรับปรุง" ${RDF.checks[c.key] === 'ต้องปรับปรุง' ? 'checked' : ''} onchange="rdfCheck(${i}, this.value)"><span class="fix"><i class="fa-solid fa-triangle-exclamation"></i> ต้องปรับปรุง</span></label>
+              </div></div>`).join('')}
+          <div class="rd-sec-h rdf-sub mt-2"><span class="rd-no">2</span> ให้คะแนน 1-10</div>
+          <div class="rdf-scale"><i class="fa-solid fa-ruler-horizontal"></i> เกณฑ์: ${RD_SCALE}</div>
+          ${RD_SCORES.map((sc, i) => `<div class="rd-score">
+              <div class="rd-score-h"><span><i class="fa-solid ${sc.icon}"></i> ${esc(sc.label)}<small class="rdf-hint">${esc(RD_SCORE_HINTS[i])}</small></span><b id="rdf-v${i}" class="rd-badge ${rdScoreClass(RDF.scores[i])}">${RDF.scores[i]}</b></div>
+              <input type="range" min="1" max="10" step="1" value="${RDF.scores[i]}" class="rd-range" oninput="rdfScore(${i}, this.value)">
+              <div class="rd-scale"><span>1</span><span>5</span><span>7</span><span>10</span></div></div>`).join('')}
+          <label class="rd-field mt-2">ข้อเท็จจริงและคำแนะนำหน้างาน <em id="rdf-facts-req" class="rd-req ${rdfNeedsFacts() ? '' : 'hidden'}">* จำเป็น เพราะมีคะแนนต่ำกว่า 7 หรือมีข้อต้องปรับปรุง</em>
+            <textarea id="rdf-facts" rows="3" placeholder="สิ่งที่พบจริงหน้างาน และคำแนะนำที่ให้ไว้" oninput="RDF.facts = this.value; rdfTouch()">${esc(RDF.facts)}</textarea></label>
+          <div class="rd-sec-h rdf-sub mt-3"><span class="rd-no">3</span> คำชมเชยและจุดเด่น</div>
+          <div class="rd-tags">${RD_TAGS.map(t => `<label class="rd-tag"><input type="checkbox" value="${esc(t)}" ${RDF.tags.includes(t) ? 'checked' : ''} onchange="rdfTag(this)"><span><i class="fa-solid fa-star"></i> ${esc(t)}</span></label>`).join('')}</div>
+          <label class="rd-field mt-3">คำชมเพิ่มเติม<textarea id="rdf-praise" rows="2" placeholder="เล่าสิ่งที่ประทับใจ" oninput="RDF.praise = this.value; rdfTouch()">${esc(RDF.praise)}</textarea></label>
+          <div class="rd-field mt-3">รูปภาพประกอบคำชม (ไม่เกิน 4 รูป)
+            <div class="rd-photos">${(RDF.keepPhotos || []).map((u, i) => `<div class="rd-ph"><img src="${esc(u)}" alt=""><button type="button" onclick="RDF.keepPhotos.splice(${i}, 1); rdfTouch(); rdfRender()" aria-label="ลบรูป"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}
+              ${RDF.photos.map((p, i) => `<div class="rd-ph"><img src="${p}" alt=""><button type="button" onclick="RDF.photos.splice(${i}, 1); rdfRender()" aria-label="ลบรูป"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}
+              ${((RDF.keepPhotos || []).length + RDF.photos.length) < 4 ? `<label class="rd-ph-add"><i class="fa-solid fa-camera"></i><span>เพิ่มรูป</span><input type="file" accept="image/*" multiple class="hidden" onchange="rdfAddPhotos(this)"></label>` : ''}</div></div>
+          ${ex ? '' : `<button type="button" id="rdf-clear" class="rdf-clear ${RDF.touched ? '' : 'hidden'}" onclick="rdfReset()"><i class="fa-solid fa-rotate-left"></i> ไม่ประเมินตึกนี้ (ล้างค่าที่เลือก)</button>`}
+        </div>`;
+    }
+    function rdfTouch() { if (!RDF) return; RDF.touched = true; RDF_DRAFTS[rdfKey(RDF.id, RDF.ward)] = RDF; const b = document.getElementById('rdf-clear'); if (b) b.classList.remove('hidden'); }
+    function rdfNeedsFacts() { return !!RDF && (RDF.scores.some(n => n < 7) || RD_CHECKS.some(c => RDF.checks[c.key] === 'ต้องปรับปรุง')); }
+    function rdfFactsHint() { const el = document.getElementById('rdf-facts-req'); if (el) el.classList.toggle('hidden', !rdfNeedsFacts()); }
+    function rdfCheck(i, v) { RDF.checks[RD_CHECKS[i].key] = v; rdfTouch(); rdfFactsHint(); }
+    function rdfAllPass() { RD_CHECKS.forEach((c, i) => { RDF.checks[c.key] = 'ผ่านเกณฑ์'; const el = document.querySelector(`input[name="_rdf_c${i}"][value="ผ่านเกณฑ์"]`); if (el) el.checked = true; }); rdfTouch(); rdfFactsHint(); }
+    function rdfScore(i, v) { RDF.scores[i] = Number(v); const b = document.getElementById('rdf-v' + i); if (b) { b.textContent = v; b.className = 'rd-badge ' + rdScoreClass(Number(v)); } rdfTouch(); rdfFactsHint(); }
+    function rdfTag(el) { RDF.tags = RDF.tags.filter(t => t !== el.value); if (el.checked) RDF.tags.push(el.value); rdfTouch(); }
+    async function rdfAddPhotos(input) {
+      const room = 4 - (RDF.keepPhotos || []).length - RDF.photos.length;
+      for (const f of [...(input.files || [])].slice(0, room)) { const d = await shrinkImageFile(f, 1280); if (d && /^data:image\//.test(d)) RDF.photos.push(d); }
+      rdfTouch(); rdfRender();
+    }
+    function rdfReset() { if (!RDF) return; const k = rdfKey(RDF.id, RDF.ward); delete RDF_DRAFTS[k]; const w = RDF.ward, id = RDF.id; RDF = rdfBlank(); RDF.ward = w; RDF.id = id; rdfRender(); }
+    // ตรวจและเตรียมผลประเมินก่อนบันทึกฟอร์มตึก: null = ไม่ได้ประเมิน, {error} = ยังไม่ครบ
+    function rdfCollect(sheet, dataObj) {
+      if (!RDF || !(sheet === 'IPD' || sheet === 'OPD') || !(RDF.touched || RDF.existing)) return null;
+      if (RDF.existing && !RDF.touched) return null; // เปิดดูผลเดิมเฉย ๆ ไม่ได้แก้
+      const missing = RD_CHECKS.filter(c => !RDF.checks[c.key]).map(c => c.key);
+      if (missing.length) return { error: 'ยังไม่ได้ประเมิน: ' + missing.join(', ') + ' (หรือกด "ไม่ประเมินตึกนี้")' };
+      RDF.facts = String(RDF.facts || '').trim();
+      if (rdfNeedsFacts() && !RDF.facts) return { error: 'กรุณากรอก "ข้อเท็จจริงและคำแนะนำหน้างาน" เพราะมีคะแนนต่ำกว่า 7 หรือมีข้อต้องปรับปรุง' };
+      const date = String(dataObj['วันที่'] || '').trim(), shift = String(dataObj['เวร'] || '').trim();
+      const ward = String(dataObj['หน่วยงาน'] || dataObj['แผนก'] || RDF.ward || '').trim();
+      if (!date || !shift || !ward) return { error: 'ไม่พบวันที่ เวร หรือตึกในฟอร์ม' };
+      const scores = {}; RD_SCORES.forEach((sc, i) => { scores[sc.key] = RDF.scores[i]; });
+      return { key: rdfKey(RDF.id, RDF.ward), date, shift, ward, checks: Object.assign({}, RDF.checks), scores, facts: RDF.facts, tags: RDF.tags.slice(), praise: String(RDF.praise || '').trim(), photos: RDF.photos.slice(), keepPhotos: (RDF.keepPhotos || []).slice() };
+    }
+    async function rdfSend(p) {
+      try {
+        const links = p.keepPhotos.slice();
+        for (let i = 0; i < p.photos.length; i++) {
+          const url = await apiCallRaw('uploadImageToDrive', [p.photos[i].split(',')[1], `ตรวจเยี่ยม_${p.ward}_${p.date}_${i + 1}.jpg`.replace(/[\/\s]/g, '-'), 'image/jpeg']);
+          links.push(directLink(url, 'image/jpeg'));
+        }
+        const saved = await apiCallRaw('roundSave', [{ date: p.date, shift: p.shift, ward: p.ward, checks: p.checks, scores: p.scores, facts: p.facts, tags: p.tags, praise: p.praise, photos: links }]);
+        const t = globalData.tables[ROUND_SHEET] = globalData.tables[ROUND_SHEET] || [];
+        const at = t.findIndex(r => r['รหัส'] && r['รหัส'] === saved['รหัส']);
+        if (at > -1) t[at] = saved; else t.unshift(saved);
+        if (!globalData.headers[ROUND_SHEET]) globalData.headers[ROUND_SHEET] = Object.keys(saved).filter(k => k !== '_updated');
+        delete RDF_DRAFTS[p.key];
+        toastMsg(`${saved._updated ? 'แก้ไข' : 'บันทึก'}ผลประเมินตึก ${saved['หน่วยงาน']} แล้ว • เฉลี่ย ${saved['คะแนนเฉลี่ย']}`);
+        try { refreshAppInBackground(2000); } catch (e) {}
+      } catch (e) {
+        Swal.fire({ icon: 'error', title: 'บันทึกข้อมูลตึกแล้ว แต่ส่งผลประเมินไม่สำเร็จ', text: (e.message || String(e)) + ' — ผลประเมินยังจำไว้ในเครื่อง เปิดการ์ดตึกนี้แล้วกดบันทึกอีกครั้งเมื่อมีสัญญาณ' });
+      }
     }
 
     // ---------- แดชบอร์ด: คะแนนเฉลี่ยรายตึก + คำชมเชยประจำเดือน ----------
@@ -6248,6 +6372,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       if (targetSheet === 'แผนก' && idx !== null) form.innerHTML += `<input type="hidden" name="_origPk" value="${esc(rowData['แผนก'] || '')}">`;
       if (targetSheet === 'IPD') layoutIpdForm(form);
       if (targetSheet === 'HR') toggleHrLicenseFields();
+      try { appendRoundingToForm(form, targetSheet, idx !== null ? globalData.tables[targetSheet][idx] : null, currentDept); } catch (e) { console.warn('[rounding-form]', e); }
 
       const modal = document.getElementById('formModal');
       const modalContent = document.getElementById('modalContent');
@@ -6424,6 +6549,14 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const dataObj = Object.fromEntries(formData.entries());
       const targetSheet = dataObj['_targetSheet'];
       delete dataObj['_targetSheet'];
+      Object.keys(dataObj).forEach(k => { if (k.startsWith('_rdf')) delete dataObj[k]; });
+      // ผลประเมินคุณภาพในฟอร์มตึก: ตรวจให้ครบก่อนบันทึก แล้วส่งต่อหลังบันทึกข้อมูลตึกสำเร็จ
+      const rdfPending = rdfCollect(targetSheet, dataObj);
+      if (rdfPending && rdfPending.error) {
+        Swal.fire({ icon: 'warning', title: 'การประเมินคุณภาพยังไม่ครบ', text: rdfPending.error });
+        const sec = document.getElementById('rdfSection'); if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
 
       // 🔥 ตรวจสอบว่าชื่อแผนกใหม่ไม่ซ้ำกับชื่อที่มีอยู่แล้วในระบบ (เฉพาะตอนเพิ่มแผนกใหม่ ไม่ใช่ตอนแก้ไขแผนกเดิม)
       if (targetSheet === 'แผนก' && String(dataObj['แผนก'] || '').trim() !== String(dataObj['_origPk'] || '').trim()) {
@@ -6477,6 +6610,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
             if(!res || !res.tables) throw new Error("บันทึกข้อมูลไม่สมบูรณ์");
             globalData = res;
             closeModal();
+            if (rdfPending) setTimeout(() => rdfSend(rdfPending), lastOpQueued ? 2600 : 1700);
             if (lastOpQueued) Swal.fire({ icon: 'info', title: 'บันทึกไว้ในเครื่องแล้ว', text: 'ตอนนี้สัญญาณไม่ดี ระบบจะส่งขึ้นระบบให้อัตโนมัติเมื่อสัญญาณกลับมา', timer: 2600, showConfirmButton: false });
             else Swal.fire({ icon: 'success', title: 'บันทึกสำเร็จ!', timer: 1500, showConfirmButton: false });
             if (targetSheet === 'Data') {
