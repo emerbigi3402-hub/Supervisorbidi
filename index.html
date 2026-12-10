@@ -1099,9 +1099,16 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   .set-seg button{padding:5px 10px;border-radius:999px;font-size:.75rem;font-weight:800;color:#6B6150;border:0;background:transparent;cursor:pointer;white-space:nowrap;}
   .set-seg button.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);color:#FFF4D6;box-shadow:0 0 0 1px rgba(241,214,138,.5);}
   .set-seg button.on.x{background:linear-gradient(135deg,#FFF2C6,#E9C874 45%,#C39A3E);color:#0E3A24;}
-  .mode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;}
-  .mode-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid #EADFC3;}
+  .mode-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:6px;}
+  .mode-item{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid #EADFC3;}
   .mode-item b{color:#165A37;font-size:.85rem;}
+  .mode-item.changed{border-color:#C9A24A;box-shadow:0 0 0 2px rgba(201,162,74,.25);}
+  .set-savebar{position:sticky;bottom:8px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding:10px 12px;border-radius:16px;
+    background:rgba(255,253,248,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #E6D6AE;box-shadow:0 10px 26px -14px rgba(14,58,36,.5);font-size:.85rem;color:#6B6150;}
+  .set-savebar.dirty{border-color:#C9A24A;color:#8A6A24;box-shadow:0 0 0 2px rgba(201,162,74,.25),0 12px 28px -14px rgba(14,58,36,.55);}
+  .set-save{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:12px;font-weight:800;color:#FFF4D6;border:0;cursor:pointer;background:linear-gradient(135deg,#1F6B43,#0E3A24);box-shadow:inset 0 0 0 1px rgba(241,214,138,.55);}
+  .set-save[disabled]{opacity:.45;cursor:default;}
+  .set-cancel{padding:10px 14px;border-radius:12px;font-weight:700;color:#5B5444;background:#F4EEDF;border:0;cursor:pointer;}
   body.lux .card-zoom::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,248,220,.75),transparent);transform:skewX(-18deg);transition:left .7s var(--lx-ease);pointer-events:none;}
   body.lux .card-zoom:hover::after{left:130%;}
   body.lux .card-zoom:hover{box-shadow:0 0 0 1px rgba(201,162,74,.65),0 0 22px -6px rgba(201,162,74,.6),0 14px 26px -16px rgba(14,58,36,.5);}
@@ -1111,6 +1118,12 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   .visit-chip{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#0E3A24;padding:2px 8px;border-radius:999px;
     background:linear-gradient(135deg,#FFF2C6,#E9C874);box-shadow:0 0 0 1px rgba(201,162,74,.55),0 0 10px rgba(201,162,74,.35);}
   html.gen-x .visit-chip{font-size:12.5px;}
+  .ward-pull{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:14px;padding:10px 12px;font-size:.85rem;color:#6B6150;background:rgba(255,255,255,.7);border:1px dashed #E6D6AE;}
+  .ward-pull.has{background:linear-gradient(135deg,rgba(31,107,67,.07),rgba(201,162,74,.12));border:1px solid rgba(31,107,67,.35);color:#1F2A24;}
+  .ward-pull b{display:block;color:#165A37;font-size:.95rem;} .ward-pull small{display:block;color:#7A6A48;font-size:.75rem;}
+  .ward-pull .wp-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#FFF4D6;background:linear-gradient(135deg,#1F6B43,#0E3A24);}
+  .ward-pull .wp-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:12px;font-weight:800;border:1px solid #E3C673;cursor:pointer;color:#0E3A24;background:linear-gradient(145deg,#F6E2A2,#C9A24A);}
+  .ward-pull .wp-done{font-size:.78rem;font-weight:700;color:#1F6B43;}
   .visit-panel{border-radius:16px;padding:12px;background:linear-gradient(135deg,rgba(14,58,36,.04),rgba(201,162,74,.10));border:1px solid rgba(201,162,74,.45);}
   .vp-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
   .vp-head b{display:block;color:#165A37;font-size:15px;} .vp-head small{display:block;color:#7A6A48;font-size:12px;}
@@ -1528,6 +1541,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       </div>
       <div class="p-4 md:p-6 overflow-y-auto flex-1 custom-scroll bg-gray-50/50">
         <div id="visitPanel" class="hidden mb-4"></div>
+        <div id="wardPull" class="hidden mb-4"></div>
         <form id="dataForm" onsubmit="saveData(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></form>
       </div>
       <div class="p-3 sm:p-4 border-t flex justify-end gap-3 bg-white sm:rounded-b-2xl shadow-inner">
@@ -1656,8 +1670,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
     function visibleMenus() {
       const list = menuItems.slice();
-      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" คือหน้ากรอกยอดของตึกตัวเอง (แอดมินและสุปใช้หน้าบันทึกข้อมูลรายวันปกติ)
-      if (hasRole('ตึก') && !hasRole('แอดมิน') && !hasRole('สุป')) list.unshift({ label: hasRole('ทีมบริหาร') ? 'บันทึกข้อมูลรายวัน (ตึกของฉัน)' : 'บันทึกข้อมูลรายวัน', sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
+      // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" เปิดหน้าบันทึกข้อมูลของตึก (ward.html) — แสดงเมื่อแอดมินเปิดระบบตึกกรอกเอง
+      if (hasRole('ตึก') && !hasRole('แอดมิน') && !hasRole('สุป') && wardSystemOn()) list.unshift({ label: hasRole('ทีมบริหาร') ? 'บันทึกข้อมูลรายวัน (ตึกของฉัน)' : 'บันทึกข้อมูลรายวัน', sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
       if (hasRole('แอดมิน') || (roundingOn() && hasRole('สุป'))) list.push({ label: 'ตรวจเยี่ยมและประเมินคุณภาพ' + (roundingOn() ? '' : ' (ปิดอยู่)'), sheet: 'Rounding', icon: 'fa-clipboard-check', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ผู้ใช้และสิทธิ์', sheet: 'Users', icon: 'fa-user-shield', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ตั้งค่าระบบ', sheet: 'Settings', icon: 'fa-sliders', color: '' });
@@ -1701,7 +1715,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function startSheet() {
       const allow = allowedSheets();
       if (!allow || allow.has('DailyRecord')) return 'DailyRecord';
-      return allow.has('WardEntry') ? 'WardEntry' : ([...allow][0] || 'DailyRecord');
+      // ผู้ใช้ตึกเริ่มที่แดชบอร์ด (การบันทึกยอดเวรอยู่ที่หน้า ward.html)
+      if (allow.has('DailyDashboard')) return 'DailyDashboard';
+      return [...allow].filter(x => x !== 'WardEntry')[0] || 'DailyDashboard';
     }
 
     // ---------- เมนูด้านข้าง (สไตล์แผนปฏิบัติงาน โทนครีม) ----------
@@ -1880,57 +1896,18 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const wards = u ? (u.wards || []) : [];
       return wards.length ? depts.filter(d => wards.indexOf(String(d['แผนก']).trim()) > -1) : (hasRole('แอดมิน') ? depts : []);
     }
+    // บันทึกยอดเวรของตึกย้ายไปหน้า ward.html (บันทึกลงชีตแยก IPD_ตึก / OPD_ตึก)
     function showWardEntry() {
       const view = document.getElementById('ward-entry-view');
       if (!view) return;
-      if (!WARD_SEL) WARD_SEL = currentShiftNow();
-      const { date, shift } = WARD_SEL;
-      const id = date + shift;
-      const hasShift = (globalData.tables['Data'] || []).some(r => String(r['ID'] || '').trim() === id);
-      const depts = myWardDepts();
-      const prevId = currentDailyRecordId;
-      currentDailyRecordId = id;
-      let cards = '';
-      try { cards = depts.map(d => generateCard(d, d['ประเภท'] === 'OPD' ? 'OPD' : 'IPD', date, shift)).join(''); } finally { if (!hasShift) currentDailyRecordId = prevId; }
-      const u = myUser();
-      const xWards = depts.filter(d => wardCantEdit(d['แผนก'])).map(d => String(d['แผนก']).trim());
-      const allX = depts.length > 0 && xWards.length === depts.length;
-      const modeNote = xWards.length ? `<div class="p-3 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-800"><i class="fa-solid fa-user-nurse"></i> ตึก ${esc(xWards.join(', '))} ใช้โหมด <b>Gen X</b> — สุปเป็นผู้กรอกข้อมูลให้ ตึกดูข้อมูลได้อย่างเดียว</div>` : '';
-      view.innerHTML = `<div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-4 md:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h2 class="text-xl md:text-2xl font-bold text-emerald-800"><i class="fa-solid fa-hospital-user mr-2"></i>กรอกยอดตึก</h2>
-            <div class="text-sm text-slate-500">${u ? esc(u.name) : ''}</div>
-          </div>
-          <div class="flex flex-wrap gap-2 items-end mb-4">
-            <label class="text-sm font-bold text-slate-600">วันที่<br><input type="date" id="we-date" value="${esc(toInputDate(date))}" onchange="onWardSelChange()" class="border rounded-lg px-3 py-2 mt-1"></label>
-            <label class="text-sm font-bold text-slate-600">เวร<br><select id="we-shift" onchange="onWardSelChange()" class="border rounded-lg px-3 py-2 mt-1">${['เวรเช้า', 'เวรบ่าย', 'เวรดึก'].map(s => `<option ${s === shift ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
-            <button type="button" onclick="WARD_SEL = currentShiftNow(); showWardEntry();" class="px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-sm font-bold"><i class="fa-solid fa-clock"></i> เวรปัจจุบัน</button>
-          </div>
-          ${modeNote}
-          ${!depts.length ? `<div class="p-6 text-center text-slate-500">บัญชีนี้ยังไม่ได้ผูกกับตึกใด กรุณาแจ้งแอดมิน</div>`
-            : (!hasShift && allX) ? `<div class="p-6 text-center rounded-xl bg-slate-50 border border-slate-200 text-slate-500">ยังไม่มีข้อมูลเวรนี้ (${esc(date)} ${esc(shift)}) — รอสุปกรอกข้อมูล</div>`
-            : !hasShift ? `<div class="p-6 text-center rounded-xl bg-amber-50 border border-amber-200">
-                <div class="font-bold text-amber-800 mb-2">ยังไม่มีเวรนี้ในระบบ (${esc(date)} ${esc(shift)})</div>
-                <button type="button" onclick="wardStartShift()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold"><i class="fa-solid fa-play"></i> เริ่มกรอกเวรนี้</button>
-                <div class="text-xs text-slate-500 mt-2">ระบบจะสร้างแบบฟอร์มของทุกตึกสำหรับเวรนี้ให้ (ต้องมีสัญญาณอินเทอร์เน็ต)</div></div>`
-            : `<div class="grid grid-cols-2 md:grid-cols-4 gap-3">${cards}</div>
-               <p class="text-xs text-slate-400 mt-3">แตะการ์ดตึกเพื่อกรอกหรือแก้ไข • สีเขียว = กรอกแล้ว • สีแดง = ยังไม่กรอก</p>`}
-        </div>`;
-    }
-    function onWardSelChange() {
-      const iso = document.getElementById('we-date').value;
-      WARD_SEL = { date: fromInputDate(iso) || WARD_SEL.date, shift: document.getElementById('we-shift').value };
-      showWardEntry();
-    }
-    async function wardStartShift() {
-      if (navigator.onLine === false) return Swal.fire({ icon: 'info', title: 'ต้องมีสัญญาณอินเทอร์เน็ต', text: 'การเริ่มเวรใหม่ครั้งแรกต้องเชื่อมต่อระบบ หลังจากนั้นกรอกตอนสัญญาณไม่ดีได้' });
-      Swal.fire({ title: 'กำลังเตรียมแบบฟอร์มเวรนี้...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      try {
-        await apiCallRaw('ensureShift', [{ date: WARD_SEL.date, shift: WARD_SEL.shift }]);
-        applyFreshAppData(await offlineGetAppData());
-        Swal.close();
-        showWardEntry();
-      } catch (e) { Swal.fire('เริ่มเวรไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
+      const on = wardSystemOn();
+      view.innerHTML = `<div class="rd-wrap"><div class="rd-sec text-center" style="padding:28px 18px">
+          <div class="rd-hero-ico" style="margin:0 auto 12px;width:56px;height:56px;font-size:24px"><i class="fa-solid ${on ? 'fa-hospital-user' : 'fa-lock'}"></i></div>
+          <h2 style="font-family:var(--lx-head);font-size:1.3rem;color:#0E3A24;margin-bottom:6px">${on ? 'บันทึกข้อมูลรายวันของตึก' : 'ระบบตึกกรอกเองยังไม่เปิดใช้งาน'}</h2>
+          <p class="text-sm text-slate-500 mb-4">${on ? 'กำลังเปิดหน้าบันทึกข้อมูลของตึก...' : 'แอดมินจะเปิดใช้พร้อมระบบสแกน QR เยี่ยมตึก ระหว่างนี้สุปเป็นผู้บันทึกข้อมูลตามเดิม'}</p>
+          ${on ? `<a href="${WARD_PAGE}" class="vp-btn" style="display:inline-flex;width:auto;padding:11px 22px;text-decoration:none"><i class="fa-solid fa-arrow-right"></i> เปิดหน้าบันทึกข้อมูลตึก</a>` : ''}
+        </div></div>`;
+      if (on) setTimeout(() => { location.href = WARD_PAGE; }, 250);
     }
 
     // ---------- หน้า "ผู้ใช้และสิทธิ์" สำหรับแอดมิน ----------
@@ -2027,6 +2004,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function canAssess() { return !!myUser() && (hasRole('แอดมิน') || hasRole('สุป')); }
     function roundingOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.rounding); }
     function qrOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.qr); }
+    // ระบบตึกกรอกเอง (หน้า ward.html) เปิดพร้อมสวิตช์สแกน QR เยี่ยมตึก
+    function wardSystemOn() { const st = AUTH.me && AUTH.me.settings; return !!(st && (st.wardSystem || st.qr)); }
+    const WARD_PAGE = 'ward.html';
     // โหมดกรอกข้อมูลรายตึก: 'y' = Gen Y ตึกกรอกเอง (ค่าเริ่มต้น) / 'x' = Gen X สุปกรอกให้
     function wardMode(ward) { const m = (AUTH.me && AUTH.me.settings && AUTH.me.settings.wardModes) || {}; return m[String(ward || '').trim()] === 'x' ? 'x' : 'y'; }
     function wardCantEdit(ward) { return !!myUser() && !hasRole('แอดมิน') && !hasRole('สุป') && hasRole('ตึก') && wardMode(ward) === 'x'; }
@@ -2040,6 +2020,20 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         html: `<div class="text-sm text-left"><div class="p-2 mb-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-user-nurse"></i> ตึกนี้ใช้โหมด <b>Gen X</b> — สุปเป็นผู้กรอกข้อมูลให้ ตึกดูข้อมูลได้อย่างเดียว</div>${rows || '<div class="text-center text-slate-400 py-4">สุปยังไม่ได้กรอกข้อมูลเวรนี้</div>'}</div>`,
         confirmButtonText: 'ปิด'
       });
+    }
+    // แยกวันที่ (พ.ศ.) และเวรจากรหัสเวร เช่น "10/12/2569เวรบ่าย" (ชีต IPD/OPD ไม่มีคอลัมน์วันที่)
+    function shiftPartsOf(rec, fallbackId) {
+      rec = rec || {};
+      const id = String(rec['ID'] || rec['ID เวร'] || fallbackId || '').trim();
+      let date = String(rec['วันที่'] || '').trim(), shift = String(rec['เวร'] || '').trim();
+      const m = id.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s*(.*)$/);
+      if (m) {
+        let y = Number(m[3]); if (y < 2400) y += 543;
+        if (!/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) date = `${Number(m[1])}/${Number(m[2])}/${y}`;
+        if (!shift) shift = m[4].trim();
+      }
+      if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(date)) { const p = date.split('/'); if (Number(p[2]) < 2400) date = `${p[0]}/${p[1]}/${Number(p[2]) + 543}`; }
+      return { id: id || (date + shift), date, shift };
     }
     function timeOf(t) { const m = String(t || '').match(/(\d{1,2}:\d{2})/); return m ? m[1] : String(t || ''); }
     function dateOf(t) { return String(t || '').split(' ')[0]; }
@@ -2058,8 +2052,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       if (!box) return;
       if (!qrOn() || !(sheet === 'IPD' || sheet === 'OPD') || !rec) { box.classList.add('hidden'); box.innerHTML = ''; VISIT_CTX = null; return; }
       const ward = String(rec['หน่วยงาน'] || rec['แผนก'] || dept || '').trim();
-      const date = String(rec['วันที่'] || '').trim(), shift = String(rec['เวร'] || '').trim();
-      const id = String(rec['ID'] || (date + shift)).trim();
+      const { id, date, shift } = shiftPartsOf(rec, currentDailyRecordId);
       VISIT_CTX = { sheet, rec, dept, ward, date, shift, id };
       const signed = visitsFor(id, ward).filter(v => v['ลายเซ็นสุป']);
       let html = `<div class="visit-panel">
@@ -2074,6 +2067,71 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       html += '</div>';
       box.innerHTML = html;
       box.classList.remove('hidden');
+    }
+
+    // ---------- ดึงข้อมูลที่ตึกลงไว้ (ชีต IPD_ตึก / OPD_ตึก) มาเติมในฟอร์มของสุป ----------
+    let WARD_PULL = null;
+    async function renderWardPull(sheet, rec, dept) {
+      const box = document.getElementById('wardPull');
+      if (!box) return;
+      box.classList.add('hidden'); box.innerHTML = ''; WARD_PULL = null;
+      if (!wardSystemOn() || !canAssess() || !(sheet === 'IPD' || sheet === 'OPD')) return;
+      const ward = String((rec && (rec['หน่วยงาน'] || rec['แผนก'])) || dept || '').trim();
+      const { date, shift } = shiftPartsOf(rec, currentDailyRecordId);
+      if (!ward || !date || !shift || wardMode(ward) === 'x') return;
+      const token = {};
+      WARD_PULL = { token, sheet, ward, date, shift, row: null };
+      box.innerHTML = `<div class="ward-pull"><i class="fa-solid fa-spinner fa-spin"></i> กำลังตรวจข้อมูลที่ตึก ${esc(ward)} ลงไว้...</div>`;
+      box.classList.remove('hidden');
+      let row = null;
+      try { row = await apiCallRaw('wardEntryGet', [{ ward, date, shift, type: sheet }]); }
+      catch (e) { if (WARD_PULL && WARD_PULL.token === token) { box.classList.add('hidden'); box.innerHTML = ''; } return; }
+      if (!WARD_PULL || WARD_PULL.token !== token) return;
+      WARD_PULL.row = row;
+      box.innerHTML = row
+        ? `<div class="ward-pull has"><span class="wp-ico"><i class="fa-solid fa-hospital-user"></i></span>
+            <div class="min-w-0 flex-1"><b>ตึก ${esc(ward)} ลงข้อมูลเวรนี้แล้ว</b>
+              <small>โดย ${esc(row['แก้ไขล่าสุดโดย'] || row['ผู้กรอก'] || '-')} • ${esc(row['แก้ไขล่าสุดเมื่อ'] || row['บันทึกครั้งแรก'] || '')}</small></div>
+            <button type="button" class="wp-btn" onclick="pullWardEntry()"><i class="fa-solid fa-download"></i> ดึงข้อมูลที่ตึกลง</button></div>`
+        : `<div class="ward-pull"><i class="fa-regular fa-clock"></i> ตึก ${esc(ward)} ยังไม่ได้ลงข้อมูล ${esc(shift)} นี้</div>`;
+    }
+    async function pullWardEntry() {
+      const P = WARD_PULL, form = document.getElementById('dataForm');
+      if (!P || !P.row || !form) return;
+      const c = await Swal.fire({ icon: 'question', title: 'ดึงข้อมูลที่ตึกลง', html: `เติมข้อมูลของตึก <b>${esc(P.ward)}</b> ลงในฟอร์มนี้<br><span class="text-sm text-slate-500">ตรวจแก้ได้ก่อน — ข้อมูลยังไม่บันทึกจนกว่าจะกดบันทึก</span>`,
+        showCancelButton: true, confirmButtonText: 'เติมข้อมูล', cancelButtonText: 'ยกเลิก' });
+      if (!c.isConfirmed) return;
+      const row = P.row, skip = ['Code', 'ID', 'วันที่', 'เวร', 'หน่วยงาน', '_type', 'คีย์ตึกเวร', 'ผู้กรอก', 'บันทึกครั้งแรก', 'แก้ไขล่าสุดโดย', 'แก้ไขล่าสุดเมื่อ'];
+      const val = k => String(row[k] == null ? '' : row[k]).trim();
+      let n = 0;
+      // รายชื่อบุคลากร: รวมทุกคอลัมน์ของกลุ่มเดียวกัน (RN 1..6 ฯลฯ) ใส่ช่องหลักของกลุ่ม
+      const done = new Set();
+      form.querySelectorAll('input[type=hidden][id^="hidden_"]').forEach(h => {
+        const name = h.name; if (!name || /^hidden_img_/.test(h.id) || /_merged$/.test(h.id)) return;
+        const g = STAFF_GROUPS.find(x => x.regex.test(name)); if (!g) return;
+        const names = [];
+        Object.keys(row).filter(k => g.regex.test(k)).forEach(k => { done.add(k); val(k).split(',').map(x => x.trim()).filter(Boolean).forEach(x => { if (!names.includes(x)) names.push(x); }); });
+        if (!names.length) return;
+        h.value = names.join(', '); n++;
+        try { renderBadges(name); syncChecklist(name); } catch (e) {}
+      });
+      Object.keys(row).forEach(k => {
+        if (skip.includes(k) || done.has(k)) return;
+        const v = val(k); if (v === '') return;
+        const els = Array.from(form.elements).filter(el => el.name === k && el.type !== 'file');
+        if (!els.length) return;
+        els.forEach(el => {
+          if (k === 'หมายเหตุ' && el.value && el.value.trim() && !el.value.includes(v)) { el.value = el.value.trim() + ' • ตึกแจ้ง: ' + v; return; }
+          if (el.tagName === 'SELECT' && !Array.from(el.options).some(o => o.value === v)) { const o = document.createElement('option'); o.value = v; o.textContent = v; el.insertBefore(o, el.lastElementChild); }
+          el.value = v;
+          if (k === 'แนบรูป') { const pv = document.getElementById('preview_img_' + k); if (pv) try { pv.innerHTML = attachThumbHtml(v, 'รูปแนบ'); } catch (e) {} }
+        });
+        n++;
+      });
+      try { calcTotalPatient(); } catch (e) {}
+      const box = document.getElementById('wardPull');
+      if (box) box.querySelector('.wp-btn')?.insertAdjacentHTML('afterend', '<span class="wp-done"><i class="fa-solid fa-check"></i> เติมแล้ว ตรวจแก้แล้วกดบันทึก</span>');
+      Swal.fire({ icon: 'success', title: `เติมข้อมูลแล้ว ${n} รายการ`, text: 'ตรวจแก้ได้ แล้วกดบันทึกตามปกติ', timer: 2000, showConfirmButton: false });
     }
 
     function loadScriptOnce(src) {
@@ -2337,8 +2395,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       if (!(sheet === 'IPD' || sheet === 'OPD') || !roundingOn() || !canAssess()) return;
       const ward = String((rec && (rec['หน่วยงาน'] || rec['แผนก'])) || dept || '').trim();
       if (!ward) return;
-      const date = String((rec && rec['วันที่']) || '').trim(), shift = String((rec && rec['เวร']) || '').trim();
-      const id = String((rec && rec['ID']) || currentDailyRecordId || (date + shift)).trim();
+      const { id } = shiftPartsOf(rec, currentDailyRecordId);
       const me = normPersonName((myUser() || {}).name);
       const prev = rdRows().find(r => String(r['ID เวร'] || (String(r['วันที่']) + String(r['เวร']))).trim() === id && String(r['หน่วยงาน']).trim() === ward && normPersonName(r['ผู้ประเมิน']) === me);
       RDF = RDF_DRAFTS[rdfKey(id, ward)] || rdfBlank();
@@ -2413,7 +2470,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       if (missing.length) return { error: 'ยังไม่ได้ประเมิน: ' + missing.join(', ') + ' (หรือกด "ไม่ประเมินตึกนี้")' };
       RDF.facts = String(RDF.facts || '').trim();
       if (rdfNeedsFacts() && !RDF.facts) return { error: 'กรุณากรอก "ข้อเท็จจริงและคำแนะนำหน้างาน" เพราะมีคะแนนต่ำกว่า 7 หรือมีข้อต้องปรับปรุง' };
-      const date = String(dataObj['วันที่'] || '').trim(), shift = String(dataObj['เวร'] || '').trim();
+      const sp = shiftPartsOf(Object.assign({}, dataObj, { ID: dataObj['ID'] || RDF.id }), RDF.id);
+      const date = sp.date, shift = sp.shift;
       const ward = String(dataObj['หน่วยงาน'] || dataObj['แผนก'] || RDF.ward || '').trim();
       if (!date || !shift || !ward) return { error: 'ไม่พบวันที่ เวร หรือตึกในฟอร์ม' };
       const scores = {}; RD_SCORES.forEach((sc, i) => { scores[sc.key] = RDF.scores[i]; });
@@ -2480,6 +2538,25 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
     // ---------- หน้า "ตั้งค่าระบบ" สำหรับแอดมิน ----------
     let SETTINGS_DATA = null;
+    let SETTINGS_DRAFT = null;
+    function settingsDirty() {
+      if (!SETTINGS_DATA || !SETTINGS_DRAFT) return false;
+      const st = SETTINGS_DATA.settings || {}, cur = st.wardModes || {};
+      if (!!st.rounding !== SETTINGS_DRAFT.rounding || !!st.qr !== SETTINGS_DRAFT.qr) return true;
+      const curS = st.wardShifts || {};
+      if (Object.keys(SETTINGS_DRAFT.wardShifts || {}).some(w => (curS[w] === 2 ? 2 : 3) !== SETTINGS_DRAFT.wardShifts[w])) return true;
+      return Object.keys(SETTINGS_DRAFT.wardModes).some(w => (cur[w] === 'x' ? 'x' : 'y') !== SETTINGS_DRAFT.wardModes[w]);
+    }
+    function resetSettingsDraft() {
+      const st = (SETTINGS_DATA && SETTINGS_DATA.settings) || {};
+      const modes = {};
+      const shifts = {};
+      ((SETTINGS_DATA && SETTINGS_DATA.wards) || []).forEach(w => {
+        modes[w.ward] = (st.wardModes || {})[w.ward] === 'x' ? 'x' : 'y';
+        shifts[w.ward] = ((st.wardShifts || {})[w.ward] || w.shifts) === 2 ? 2 : 3;
+      });
+      SETTINGS_DRAFT = { rounding: !!st.rounding, qr: !!st.qr, wardModes: modes, wardShifts: shifts, pin: '' };
+    }
     async function showSettings(reload) {
       const view = document.getElementById('settings-view');
       if (!view) return;
@@ -2487,88 +2564,105 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         view.innerHTML = '<div class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลดการตั้งค่า...</div>';
         try { SETTINGS_DATA = await apiCallRaw('adminSettings', []); }
         catch (e) { view.innerHTML = `<div class="p-8 text-center text-rose-500">${esc(e.message || String(e))}</div>`; return; }
+        resetSettingsDraft();
       }
-      const st = SETTINGS_DATA.settings || {};
+      renderSettings();
+    }
+    // วาดหน้าตั้งค่าจากค่าที่กำลังแก้ (ไม่เรียกเซิร์ฟเวอร์) — กดปรับได้ทันที แล้วกดบันทึกครั้งเดียวตอนท้าย
+    function renderSettings() {
+      const view = document.getElementById('settings-view');
+      if (!view || !SETTINGS_DATA || !SETTINGS_DRAFT) return;
+      const d = SETTINGS_DRAFT, saved = SETTINGS_DATA.settings || {};
+      const wards = (SETTINGS_DATA.wards || []).map(w => w.ward);
+      const nX = wards.filter(w => d.wardModes[w] === 'x').length;
+      const dirty = settingsDirty();
+      const sw = (key, on) => `<button type="button" class="set-switch ${on ? 'on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" onclick="draftToggle('${key}')"><span></span></button>`;
       const qr = SETTINGS_DATA.qr || [];
-      const wards = (SETTINGS_DATA.wards || []).map(w => Object.assign({}, w, { mode: (st.wardModes || {})[w.ward] === 'x' ? 'x' : 'y' }));
-      const nX = wards.filter(w => w.mode === 'x').length;
-      const sw = (key, on) => `<button type="button" class="set-switch ${on ? 'on' : ''}" role="switch" aria-checked="${on ? 'true' : 'false'}" onclick="toggleSetting('${key}', ${on ? 'false' : 'true'})"><span></span></button>`;
       view.innerHTML = `<div class="rd-wrap">
           <div class="rd-hero"><span class="rd-hero-ico"><i class="fa-solid fa-sliders"></i></span><div class="min-w-0"><small>SYSTEM SETTINGS</small><h2>ตั้งค่าระบบ</h2></div></div>
 
           <section class="rd-sec">
-            <div class="rd-sec-h"><i class="fa-solid fa-users-gear text-amber-600"></i> โหมดการกรอกข้อมูลรายตึก</div>
+            <div class="rd-sec-h"><i class="fa-solid fa-users-gear text-amber-600"></i> โหมดการกรอกข้อมูลและจำนวนเวรรายตึก</div>
+            <p class="text-xs text-slate-500 mb-1"><b>จำนวนเวร</b> = เวรที่ตึกลงข้อมูลเองในหน้าตึก (3 เวร = เช้า บ่าย ดึก • 2 เวร = เช้า บ่าย) ค่าเริ่มต้น IPD 3 เวร / OPD 2 เวร</p>
             <p class="text-xs text-slate-500 mb-3"><b>Gen Y</b> = ตึกกรอกยอดเองผ่านโทรศัพท์ • <b>Gen X</b> = สุปเป็นผู้กรอกให้ (ตึกดูได้อย่างเดียว) • ตอนนี้ Gen X ${nX} ตึก / Gen Y ${wards.length - nX} ตึก</p>
             <div class="flex flex-wrap gap-2 mb-3">
-              <button type="button" class="rd-allpass" style="margin-left:0" onclick="setWardMode(null, 'y')"><i class="fa-solid fa-mobile-screen"></i> ทุกตึก Gen Y</button>
-              <button type="button" class="rd-allpass" style="margin-left:0" onclick="setWardMode(null, 'x')"><i class="fa-solid fa-user-nurse"></i> ทุกตึก Gen X</button>
+              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('y')"><i class="fa-solid fa-mobile-screen"></i> ทุกตึก Gen Y</button>
+              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('x')"><i class="fa-solid fa-user-nurse"></i> ทุกตึก Gen X</button>
             </div>
-            <div class="mode-list">${wards.map((w, i) => `<div class="mode-item"><b>${esc(w.ward)}</b>
-                <span class="set-seg"><button type="button" class="${w.mode === 'x' ? 'on x' : ''}" onclick="setWardMode(${i}, 'x')">Gen X สุปกรอก</button><button type="button" class="${w.mode === 'y' ? 'on' : ''}" onclick="setWardMode(${i}, 'y')">Gen Y ตึกกรอก</button></span></div>`).join('')}</div>
+            <div class="mode-list">${wards.map((w, i) => { const m = d.wardModes[w], n = d.wardShifts[w];
+              const changed = ((saved.wardModes || {})[w] === 'x' ? 'x' : 'y') !== m || (((saved.wardShifts || {})[w] === 2) ? 2 : 3) !== n;
+              return `<div class="mode-item${changed ? ' changed' : ''}"><b>${esc(w)}</b>
+                <span class="flex flex-wrap gap-1 justify-end">
+                <span class="set-seg" title="จำนวนเวรที่ตึกลงข้อมูล"><button type="button" class="${n === 3 ? 'on' : ''}" onclick="draftShifts(${i}, 3)">3 เวร</button><button type="button" class="${n === 2 ? 'on' : ''}" onclick="draftShifts(${i}, 2)">2 เวร</button></span>
+                <span class="set-seg"><button type="button" class="${m === 'x' ? 'on x' : ''}" onclick="draftWard(${i}, 'x')">Gen X สุปกรอก</button><button type="button" class="${m === 'y' ? 'on' : ''}" onclick="draftWard(${i}, 'y')">Gen Y ตึกกรอก</button></span></span></div>`; }).join('')}</div>
           </section>
 
           <section class="rd-sec">
             <div class="set-row">
-              <div class="min-w-0"><b>เมนูบันทึกการตรวจเยี่ยมและประเมินคุณภาพ</b><small>เปิด = สุปเห็นเมนูและแดชบอร์ดแสดงผลการประเมิน • ปิด = เห็นเฉพาะแอดมิน (ใช้ทดลองก่อนเปิดจริง)</small></div>
-              ${sw('rounding', !!st.rounding)}
+              <div class="min-w-0"><b>เมนูบันทึกการตรวจเยี่ยมและประเมินคุณภาพ</b><small>เปิด = สุปเห็นเมนู ส่วนประเมินในฟอร์มตึก และผลบนแดชบอร์ด • ปิด = เห็นเฉพาะแอดมิน</small></div>
+              ${sw('rounding', d.rounding)}
             </div>
           </section>
 
           <section class="rd-sec">
             <div class="set-row">
-              <div class="min-w-0"><b>ฟังก์ชันสแกน QR เยี่ยมตึก</b><small>สุปสแกน QR ที่ติดในตึก ลงชื่อ และบันทึกเวลามาถึงเป็นหลักฐาน • การเปิดต้องใส่รหัส</small></div>
-              ${sw('qr', !!st.qr)}
+              <div class="min-w-0"><b>สแกน QR เยี่ยมตึก + ระบบตึกกรอกเอง</b><small>สุปสแกน QR ที่ติดในตึก ลงชื่อ และบันทึกเวลามาถึงเป็นหลักฐาน • เปิดหน้าบันทึกข้อมูลของตึก (ward.html) ให้ตึกลงยอดทุกเวรเอง • การเปิดต้องใส่รหัส${d.qr && !saved.qr ? ' • <b class="text-emerald-700">ใส่รหัสแล้ว รอบันทึก</b>' : ''}</small></div>
+              ${sw('qr', d.qr)}
             </div>
-            ${st.qr ? `<div class="mt-4">
+            ${saved.qr && d.qr ? `<div class="mt-4 qr-item" style="justify-content:space-between"><span class="qr-ward">หน้าตึก</span><code>${esc(wardPageUrl())}</code>
+                <button type="button" onclick="copyText(wardPageUrl())" aria-label="คัดลอกลิงก์"><i class="fa-regular fa-copy"></i></button></div>` : ''}
+            ${saved.qr && d.qr ? `<div class="mt-4">
               <div class="rd-sec-h"><i class="fa-solid fa-qrcode text-amber-600"></i> รหัส QR ประจำตึก
                 <button type="button" class="rd-allpass" onclick="copyAllQr()"><i class="fa-regular fa-copy"></i> คัดลอกทั้งหมด</button></div>
               <p class="text-xs text-slate-500 mb-3">นำรหัสของแต่ละตึกไปสร้าง QR Code แล้วติดไว้ที่ตึกนั้น สุปต้องสแกน QR ของตึกให้ตรงจึงจะลงชื่อได้ • ถ้าต้องการใช้รหัสของตัวเอง แก้ได้ในชีต "QR ตึก"</p>
               <div class="qr-list">${qr.map((q, i) => `<div class="qr-item"><span class="qr-ward">${esc(q.ward)}</span><code>${esc(q.code)}</code>
                   <button type="button" onclick="copyText(SETTINGS_DATA.qr[${i}].code)" aria-label="คัดลอกรหัส"><i class="fa-regular fa-copy"></i></button></div>`).join('')}</div></div>` : ''}
           </section>
+
+          <div class="set-savebar ${dirty ? 'dirty' : ''}">
+            <span>${dirty ? '<i class="fa-solid fa-circle-exclamation"></i> มีการเปลี่ยนแปลงที่ยังไม่บันทึก' : '<i class="fa-solid fa-circle-check"></i> การตั้งค่าเป็นปัจจุบัน'}</span>
+            <div class="flex gap-2">
+              ${dirty ? '<button type="button" class="set-cancel" onclick="resetSettingsDraft(); renderSettings()">ยกเลิก</button>' : ''}
+              <button type="button" class="set-save" ${dirty ? '' : 'disabled'} onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่า</button>
+            </div>
+          </div>
         </div>`;
     }
-    function applySettings(st) {
-      SETTINGS_DATA.settings = st;
-      if (AUTH.me) AUTH.me.settings = st;
-      renderMenus();
-    }
-    async function toggleSetting(key, on) {
-      const payload = { key, on };
-      if (key === 'qr' && on) {
+    async function draftToggle(key) {
+      if (key === 'qr' && !SETTINGS_DRAFT.qr && !(SETTINGS_DATA.settings || {}).qr) {
         const r = await Swal.fire({
           title: 'เปิดฟังก์ชันสแกน QR เยี่ยมตึก', text: 'กรุณาใส่รหัสเพื่อเปิดโหมดนี้', input: 'password',
           inputAttributes: { inputmode: 'numeric', autocomplete: 'off', maxlength: '10' },
-          showCancelButton: true, confirmButtonText: 'เปิดใช้งาน', cancelButtonText: 'ยกเลิก',
+          showCancelButton: true, confirmButtonText: 'ตกลง', cancelButtonText: 'ยกเลิก',
           preConfirm: v => { if (!String(v || '').trim()) { Swal.showValidationMessage('กรุณาใส่รหัส'); return false; } return String(v).trim(); }
         });
         if (!r.isConfirmed) return;
-        payload.pin = r.value;
-      } else if (key === 'qr' && !on) {
-        const r = await Swal.fire({ icon: 'question', title: 'ปิดฟังก์ชันสแกน QR?', text: 'สุปจะไม่เห็นปุ่มสแกน และการ์ดตึกจะไม่แสดงหลักฐานการเยี่ยม (ข้อมูลที่บันทึกไว้ยังอยู่ครบ)', showCancelButton: true, confirmButtonText: 'ปิดฟังก์ชัน', cancelButtonText: 'ยกเลิก' });
-        if (!r.isConfirmed) return;
+        SETTINGS_DRAFT.pin = r.value;
       }
-      try {
-        const r = await apiCallRaw('adminSetSetting', [payload]);
-        if (r.qr) SETTINGS_DATA.qr = r.qr;
-        applySettings(r.settings);
-        showSettings(false);
-        toastMsg(key === 'qr' ? (on ? 'เปิดฟังก์ชันสแกน QR แล้ว' : 'ปิดฟังก์ชันสแกน QR แล้ว') : (on ? 'เปิดเมนูการตรวจเยี่ยมแล้ว' : 'ปิดเมนูการตรวจเยี่ยมแล้ว'));
-      } catch (e) { Swal.fire({ icon: 'error', title: 'ไม่สำเร็จ', text: e.message || String(e) }); }
+      SETTINGS_DRAFT[key] = !SETTINGS_DRAFT[key];
+      if (key === 'qr' && !SETTINGS_DRAFT.qr) SETTINGS_DRAFT.pin = '';
+      renderSettings();
     }
-    async function setWardMode(i, mode) {
-      const list = SETTINGS_DATA.wards || [];
-      const wards = i === null ? list.map(w => w.ward) : [list[i].ward];
-      if (i === null) {
-        const r = await Swal.fire({ icon: 'question', title: mode === 'x' ? 'ตั้งทุกตึกเป็น Gen X?' : 'ตั้งทุกตึกเป็น Gen Y?', text: mode === 'x' ? 'สุปจะเป็นผู้กรอกข้อมูลให้ทุกตึก ตึกดูได้อย่างเดียว' : 'ทุกตึกกรอกยอดเองได้', showCancelButton: true, confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก' });
-        if (!r.isConfirmed) return;
-      }
+    function draftWard(i, mode) { const w = (SETTINGS_DATA.wards || [])[i]; if (!w) return; SETTINGS_DRAFT.wardModes[w.ward] = mode; renderSettings(); }
+    function draftShifts(i, n) { const w = (SETTINGS_DATA.wards || [])[i]; if (!w) return; SETTINGS_DRAFT.wardShifts[w.ward] = n === 2 ? 2 : 3; renderSettings(); }
+    function draftAllWards(mode) { Object.keys(SETTINGS_DRAFT.wardModes).forEach(w => { SETTINGS_DRAFT.wardModes[w] = mode; }); renderSettings(); }
+    async function saveSettings() {
+      if (!settingsDirty()) return;
+      const d = SETTINGS_DRAFT;
+      Swal.fire({ title: 'กำลังบันทึกการตั้งค่า...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
       try {
-        const r = await apiCallRaw('adminSetWardMode', [{ wards, mode }]);
-        applySettings(r.settings);
-        showSettings(false);
-        toastMsg(`ตั้ง ${i === null ? 'ทุกตึก' : 'ตึก ' + wards[0]} เป็น ${mode === 'x' ? 'Gen X (สุปกรอก)' : 'Gen Y (ตึกกรอกเอง)'} แล้ว`);
-      } catch (e) { Swal.fire({ icon: 'error', title: 'ไม่สำเร็จ', text: e.message || String(e) }); }
+        const r = await apiCallRaw('adminSaveSettings', [{ rounding: d.rounding, qr: d.qr, pin: d.pin, wardModes: d.wardModes, wardShifts: d.wardShifts }]);
+        SETTINGS_DATA.settings = r.settings;
+        SETTINGS_DATA.qr = r.qr || [];
+        if (AUTH.me) AUTH.me.settings = r.settings;
+        resetSettingsDraft();
+        renderMenus();
+        renderSettings();
+        Swal.fire({ icon: 'success', title: 'บันทึกการตั้งค่าสำเร็จ', timer: 1800, showConfirmButton: false });
+      } catch (e) {
+        if (e && e.code === 'AUTH' && /รหัส/.test(e.message || '')) { d.qr = false; d.pin = ''; renderSettings(); }
+        Swal.fire({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message || String(e) });
+      }
     }
     function copyText(t) {
       const done = () => toastMsg('คัดลอกแล้ว');
@@ -2576,6 +2670,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       else fallback();
       function fallback() { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) {} a.remove(); }
     }
+    function wardPageUrl() { try { return new URL(WARD_PAGE, location.href).href; } catch (e) { return WARD_PAGE; } }
     function copyAllQr() { copyText((SETTINGS_DATA.qr || []).map(q => q.ward + '\t' + q.code).join('\n')); }
 
     const API_ACTIONS = {
@@ -2602,7 +2697,10 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       roundSave:          { method: 'POST', args: ['data'] },
       adminSettings:      { method: 'GET',  args: [] },
       adminSetSetting:    { method: 'POST', args: ['data'] },
-      adminSetWardMode:   { method: 'POST', args: ['data'] }
+      adminSetWardMode:   { method: 'POST', args: ['data'] },
+      adminSaveSettings:  { method: 'POST', args: ['data'] },
+      // ระบบตึกกรอกเอง: สุปดึงข้อมูลที่ตึกลงไว้
+      wardEntryGet:       { method: 'POST', args: ['data'] }
     };
 
     // เส้นทางหลัก: โหลด/บันทึก/ลบ/อัปโหลด ผ่านระบบจำข้อมูลในเครื่อง (ใช้งานได้แม้สัญญาณไม่ดี)
@@ -6380,6 +6478,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       modal.style.display = 'flex';
       setTimeout(() => { modal.classList.remove('opacity-0'); modalContent.classList.remove('scale-95'); }, 10);
       try { renderVisitPanel(targetSheet, idx !== null ? globalData.tables[targetSheet][idx] : null, currentDept); } catch (e) { console.warn('[visit]', e); }
+      try { renderWardPull(targetSheet, idx !== null ? globalData.tables[targetSheet][idx] : null, currentDept); } catch (e) { console.warn('[ward-pull]', e); }
       setTimeout(() => { Object.keys(primaryHeaders).forEach(h => renderBadges(h)); }, 50);
     }
 
