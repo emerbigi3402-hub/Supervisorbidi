@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <script>try{if(localStorage.getItem('supv:font')==='x')document.documentElement.classList.add('gen-x')}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
   <title>ระบบบันทึกข้อมูลเวรพยาบาลตรวจการ</title>
@@ -1046,6 +1047,165 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   body.lux .lx-kicker{font-size:9px;letter-spacing:.26em;}
   body.lux .lx-brand{gap:9px;}
 }
+  /* ===================== ขนาดตัวอักษร: Gen Y up (พอดีจอ) / Gen X (ตัวใหญ่) ===================== */
+  @media (max-width:640px){:root{font-size:15px;}}
+  :root.gen-x{font-size:18.5px;}
+  @media (max-width:640px){:root.gen-x{font-size:18px;}}
+  @media (min-width:1024px){:root.gen-x{font-size:17px;}}
+  @media (min-width:1600px){:root.gen-x{font-size:18px;}}
+  html.gen-x .sv-lbl b{font-size:17px;} html.gen-x .sv-lbl small{font-size:11px;} html.gen-x .sv-group{font-size:12.5px;}
+  html.gen-x .text-\[9px\]{font-size:12px;} html.gen-x .text-\[10px\]{font-size:12.5px;} html.gen-x .text-\[11px\]{font-size:13.5px;}
+  html.gen-x .ward-pill span{font-size:15.5px;}
+  html.gen-x .swal2-popup{font-size:1.08rem;}
+  .gen-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(255,253,248,.10);border:1px solid rgba(241,214,138,.5);box-shadow:inset 0 0 12px rgba(241,214,138,.12);}
+  .gen-toggle button{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:800;color:#F1D68A;letter-spacing:.02em;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s;background:transparent;border:0;cursor:pointer;}
+  .gen-toggle button i{font-size:11px;}
+  .gen-toggle button.on{background:linear-gradient(135deg,#FFF2C6 0%,#E9C874 45%,#C39A3E 100%);color:#0E3A24;box-shadow:0 0 14px rgba(241,214,138,.45);}
+  html.gen-x .gen-toggle button{font-size:13.5px;padding:7px 13px;}
+
+  /* ===================== การ์ดโปร่งใสแบบไซไฟ (เข้ากับธีมครีม เขียว ทอง) ===================== */
+  body.lux::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      linear-gradient(rgba(165,127,44,.07) 1px,transparent 1px) 0 0/32px 32px,
+      linear-gradient(90deg,rgba(165,127,44,.07) 1px,transparent 1px) 0 0/32px 32px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);mask-image:radial-gradient(ellipse at 50% 30%,#000 35%,transparent 85%);}
+  body.lux .glass-card:not(header){
+    background-color:rgba(255,253,248,.62);
+    background-image:
+      linear-gradient(#C9A24A,#C9A24A),linear-gradient(#C9A24A,#C9A24A),
+      linear-gradient(#C9A24A,#C9A24A),linear-gradient(#C9A24A,#C9A24A),
+      linear-gradient(#C9A24A,#C9A24A),linear-gradient(#C9A24A,#C9A24A),
+      linear-gradient(#C9A24A,#C9A24A),linear-gradient(#C9A24A,#C9A24A),
+      linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%);
+    background-repeat:no-repeat;
+    background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,100% 100%;
+    background-position:7px 7px,7px 7px,calc(100% - 7px) 7px,calc(100% - 7px) 7px,7px calc(100% - 7px),7px calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),calc(100% - 7px) calc(100% - 7px),0 0;
+    -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+    border:1px solid rgba(201,162,74,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.2),0 24px 50px -32px rgba(14,58,36,.45),0 0 30px -14px rgba(201,162,74,.35);}
+  body.lux .glass-card div.bg-white:is(.rounded-xl,.rounded-2xl,.rounded-lg),body.lux .glass-card section.bg-white{background-color:rgba(255,255,255,.58);border-color:rgba(201,162,74,.32);}
+  body.lux .card-zoom{box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),0 10px 22px -16px rgba(14,58,36,.45);overflow:hidden;}
+  body.lux .card-zoom::after{content:'';position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,248,220,.75),transparent);transform:skewX(-18deg);transition:left .7s var(--lx-ease);pointer-events:none;}
+  body.lux .card-zoom:hover::after{left:130%;}
+  body.lux .card-zoom:hover{box-shadow:0 0 0 1px rgba(201,162,74,.65),0 0 22px -6px rgba(201,162,74,.6),0 14px 26px -16px rgba(14,58,36,.5);}
+  @media (prefers-reduced-motion: reduce){body.lux .card-zoom::after{display:none;}}
+
+  /* ===================== หลักฐานสุปเยี่ยมตึก ===================== */
+  .visit-chip{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#0E3A24;padding:2px 8px;border-radius:999px;
+    background:linear-gradient(135deg,#FFF2C6,#E9C874);box-shadow:0 0 0 1px rgba(201,162,74,.55),0 0 10px rgba(201,162,74,.35);}
+  html.gen-x .visit-chip{font-size:12.5px;}
+  .visit-panel{border-radius:16px;padding:12px;background:linear-gradient(135deg,rgba(14,58,36,.04),rgba(201,162,74,.10));border:1px solid rgba(201,162,74,.45);}
+  .vp-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .vp-head b{display:block;color:#165A37;font-size:15px;} .vp-head small{display:block;color:#7A6A48;font-size:12px;}
+  .vp-ico{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:#0E3A24;background:radial-gradient(circle at 32% 28%,#FFF2C6,#E2C06A 45%,#B98A2E 85%);}
+  .vp-row{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid #EADFC3;margin-top:6px;}
+  .vp-sig{width:96px;height:48px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #E6D6AE;cursor:zoom-in;flex:none;}
+  .vp-time{font-size:13px;color:#165A37;font-weight:700;} .vp-time span{color:#8A7A5A;font-weight:400;}
+  .vp-empty{font-size:13px;color:#8A7A5A;padding:6px 2px;}
+  .vp-btn{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;font-weight:800;color:#FFF4D6;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#1F6B43,#0E3A24);box-shadow:inset 0 0 0 1px rgba(241,214,138,.5),0 8px 18px -10px rgba(14,58,36,.7);}
+  .sig-pad{border:2px dashed #DCC791;border-radius:14px;background:#fff;}
+  .qr-reader{width:100%;min-height:260px;border-radius:14px;overflow:hidden;background:#0E3A24;}
+
+  /* ===================== ฟอร์มตรวจเยี่ยม (Supervisor Rounding) ===================== */
+  .rd-wrap{max-width:860px;margin:0 auto;}
+  .rd-hero{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;margin-bottom:14px;color:#FFF4D6;position:relative;overflow:hidden;
+    background:radial-gradient(500px 160px at 90% -30%,rgba(241,214,138,.25),transparent 60%),linear-gradient(120deg,#0E3A24,#165A37 60%,#1F6B43);border:1px solid rgba(201,162,74,.6);}
+  .rd-hero small{font-family:var(--lx-deco);font-size:10px;letter-spacing:.3em;color:#E9CD86;display:block;}
+  .rd-hero h2{font-size:1.2rem;font-weight:700;color:#FFF4D6;line-height:1.35;}
+  .rd-hero-ico{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#0E3A24;background:radial-gradient(circle at 32% 28%,#FFF2C6,#E2C06A 45%,#B98A2E 85%);box-shadow:0 0 16px rgba(241,214,138,.4);}
+  .rd-note{font-size:13px;color:#8A6A24;background:#FCF4DD;border:1px solid #EEDCA9;border-radius:12px;padding:8px 12px;margin-bottom:12px;}
+  .rd-sec{border-radius:18px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.62);border:1px solid rgba(201,162,74,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 24px -20px rgba(14,58,36,.5);}
+  .rd-sec-h{display:flex;align-items:center;gap:8px;font-weight:800;color:#165A37;margin-bottom:10px;font-size:1rem;flex-wrap:wrap;}
+  .rd-no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#0E3A24;background:linear-gradient(135deg,#FFF2C6,#E2C06A);box-shadow:0 0 0 1px rgba(201,162,74,.6);}
+  .rd-field{display:block;font-size:.85rem;font-weight:700;color:#5B5444;}
+  .rd-field input:not([type=radio]):not([type=checkbox]):not([type=file]),.rd-field select,.rd-field textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:12px;border:1px solid #E3D5B0;background:#FFFDF8;font-weight:500;color:#1F2A24;font-size:.95rem;}
+  .rd-field input[readonly]{background:#F6F0E2;color:#6B6150;}
+  .rd-seg{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;}
+  .rd-seg label{flex:1;min-width:0;cursor:pointer;}
+  .rd-seg input{position:absolute;opacity:0;pointer-events:none;}
+  .rd-seg span{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 8px;border-radius:12px;border:1px solid #E3D5B0;background:#FFFDF8;font-weight:700;font-size:.85rem;color:#5B5444;transition:all .2s;text-align:center;}
+  .rd-seg input:checked + span{color:#FFF4D6;border-color:#165A37;background:linear-gradient(135deg,#1F6B43,#0E3A24);box-shadow:0 0 0 1px rgba(241,214,138,.5);}
+  .rd-seg input:checked + span.fix{background:linear-gradient(135deg,#E46A4A,#B4232A);border-color:#B4232A;color:#fff;}
+  .rd-seg input:focus-visible + span{outline:2px solid #C9A24A;outline-offset:2px;}
+  .rd-check{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px dashed #EADFC3;}
+  .rd-check:first-of-type{border-top:0;}
+  .rd-check-t{display:flex;align-items:center;gap:10px;}
+  .rd-check-t>i{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;color:#A98230;background:#fff;border:1px solid #E6D6AE;}
+  .rd-check-t b{display:block;font-size:.95rem;color:#1F2A24;} .rd-check-t small{display:block;font-size:.75rem;color:#8A7A5A;}
+  @media (min-width:640px){.rd-check{flex-direction:row;align-items:center;justify-content:space-between;}.rd-check .rd-seg{width:300px;flex:none;}}
+  .rd-allpass{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:800;color:#0E3A24;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#FFF2C6,#E9C874 45%,#C39A3E);box-shadow:0 4px 12px -6px rgba(150,110,30,.6);}
+  .rd-score{padding:8px 0;}
+  .rd-score-h{display:flex;align-items:center;justify-content:space-between;font-weight:700;color:#1F2A24;font-size:.92rem;}
+  .rd-score-h i{color:#A98230;margin-right:4px;}
+  .rd-range{width:100%;margin-top:8px;accent-color:#1F6B43;height:28px;}
+  .rd-scale{display:flex;justify-content:space-between;font-size:.7rem;color:#9C8F74;padding:0 4px;}
+  .rd-badge{display:inline-grid;place-items:center;min-width:36px;height:28px;padding:0 8px;border-radius:999px;font-weight:800;font-size:.85rem;}
+  .rd-badge.hi{color:#0E3A24;background:#DCEFE3;box-shadow:0 0 0 1px #9CC9AB;}
+  .rd-badge.mid{color:#6E531B;background:#FBF0D2;box-shadow:0 0 0 1px #E2C67E;}
+  .rd-badge.low{color:#fff;background:#C2412D;box-shadow:0 0 12px rgba(194,65,45,.4);}
+  .rd-req{font-style:normal;font-size:.75rem;color:#B4232A;font-weight:700;}
+  .rd-shake{animation:rdShake .5s;border-color:#B4232A !important;}
+  @keyframes rdShake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+  .rd-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .rd-tag{cursor:pointer;position:relative;}
+  .rd-tag input{position:absolute;opacity:0;pointer-events:none;}
+  .rd-tag span{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid #E3D5B0;background:#FFFDF8;font-size:.82rem;font-weight:700;color:#5B5444;transition:all .2s;}
+  .rd-tag span i{color:#D4AF5A;font-size:.75rem;}
+  .rd-tag input:checked + span{color:#0E3A24;border-color:#C9A24A;background:linear-gradient(135deg,#FFF2C6,#E9C874);box-shadow:0 0 12px rgba(201,162,74,.45);}
+  .rd-tag input:checked + span i{color:#0E3A24;}
+  .rd-photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+  .rd-ph,.rd-ph-add{width:84px;height:84px;border-radius:14px;position:relative;overflow:hidden;}
+  .rd-ph img{width:100%;height:100%;object-fit:cover;}
+  .rd-ph button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(14,58,36,.8);color:#fff;font-size:12px;border:0;cursor:pointer;}
+  .rd-ph-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:2px dashed #DCC791;color:#A98230;font-size:.75rem;font-weight:700;background:#FFFDF8;}
+  .rd-ph-add i{font-size:20px;}
+  .rd-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:16px;font-size:1.02rem;font-weight:800;color:#FFF4D6;border:0;cursor:pointer;
+    background:linear-gradient(135deg,#1F6B43,#0E3A24);box-shadow:inset 0 0 0 1px rgba(241,214,138,.55),0 14px 26px -14px rgba(14,58,36,.75);}
+  .rd-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:14px;background:rgba(255,255,255,.75);border:1px solid #EADFC3;margin-top:6px;cursor:pointer;text-align:left;}
+  .rd-item b{color:#165A37;} .rd-item small{color:#8A7A5A;font-size:.75rem;}
+  .rd-item-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;}
+  .rd-item-tags em{font-style:normal;font-size:.7rem;padding:1px 7px;border-radius:999px;background:#FBF0D2;color:#6E531B;}
+  .rd-item-tags em.ok{background:#DCEFE3;color:#165A37;} .rd-item-tags em.fix{background:#FDE2DC;color:#B4232A;}
+
+  /* ===================== แดชบอร์ดผลการตรวจเยี่ยม ===================== */
+  .rs-wrap{margin-top:22px;}
+  .rs-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .rs-head small{font-family:var(--lx-deco);font-size:10px;letter-spacing:.3em;color:#A57F2C;display:block;}
+  .rs-head h3{font-size:1.15rem;font-weight:700;color:#165A37;}
+  .rs-ico{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#0E3A24;background:radial-gradient(circle at 32% 28%,#FFF2C6,#E2C06A 45%,#B98A2E 85%);}
+  .rs-period{margin-left:auto;font-size:.8rem;color:#6E531B;background:#FBF0D2;border:1px solid #EEDCA9;padding:3px 10px;border-radius:999px;}
+  .rs-card{border-radius:18px;padding:14px;background:rgba(255,255,255,.62);border:1px solid rgba(201,162,74,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 30px -24px rgba(14,58,36,.5);height:100%;}
+  .rs-card-h{font-weight:800;color:#165A37;margin-bottom:8px;display:flex;align-items:center;gap:8px;} .rs-card-h i{color:#C39A3E;}
+  .rs-table{width:100%;font-size:.85rem;border-collapse:separate;border-spacing:0 4px;}
+  .rs-table th{font-size:.75rem;color:#6E531B;font-weight:800;text-align:center;padding:4px 6px;white-space:nowrap;}
+  .rs-table th:first-child,.rs-table td:first-child{text-align:left;}
+  .rs-table td{text-align:center;padding:6px;background:rgba(255,255,255,.7);border-top:1px solid #F0E7D2;border-bottom:1px solid #F0E7D2;}
+  .rs-table td:first-child{border-left:1px solid #F0E7D2;border-radius:10px 0 0 10px;} .rs-table td:last-child{border-right:1px solid #F0E7D2;border-radius:0 10px 10px 0;}
+  .rs-fix{display:inline-block;min-width:24px;padding:1px 7px;border-radius:999px;background:#FDE2DC;color:#B4232A;font-weight:800;}
+  .rs-praise{background:linear-gradient(160deg,rgba(255,250,232,.85),rgba(255,255,255,.6));}
+  .rs-star{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;margin-bottom:10px;background:linear-gradient(135deg,#0E3A24,#1F6B43);color:#FFF4D6;box-shadow:inset 0 0 0 1px rgba(241,214,138,.5);}
+  .rs-star>i{font-size:22px;color:#F1D68A;filter:drop-shadow(0 0 6px rgba(241,214,138,.7));}
+  .rs-star small{display:block;font-size:.7rem;color:#E9CD86;} .rs-star b{display:block;font-size:1.05rem;} .rs-star span{font-size:.75rem;opacity:.85;}
+  .rs-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+  .rs-tags span{font-size:.75rem;padding:4px 9px;border-radius:999px;background:#FBF0D2;color:#6E531B;font-weight:700;} .rs-tags span i{color:#C39A3E;} .rs-tags b{color:#165A37;}
+  .rs-quote{display:flex;gap:8px;padding:8px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid #F0E7D2;margin-top:6px;}
+  .rs-quote img{width:52px;height:52px;object-fit:cover;border-radius:10px;cursor:zoom-in;flex:none;}
+  .rs-quote b{color:#165A37;font-size:.85rem;} .rs-quote small{color:#8A7A5A;font-size:.7rem;} .rs-quote p{font-size:.8rem;color:#3B4255;margin-top:2px;}
+
+  /* ===================== หน้าตั้งค่าระบบ ===================== */
+  .set-row{display:flex;align-items:center;gap:12px;}
+  .set-row b{display:block;color:#1F2A24;} .set-row small{display:block;font-size:.78rem;color:#8A7A5A;margin-top:2px;}
+  .set-switch{margin-left:auto;flex:none;width:58px;height:32px;border-radius:999px;background:#D8CFBA;position:relative;border:0;cursor:pointer;transition:background .25s;box-shadow:inset 0 2px 4px rgba(0,0,0,.12);}
+  .set-switch span{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s var(--lx-ease);}
+  .set-switch.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);box-shadow:0 0 0 1px rgba(201,162,74,.6),0 0 14px rgba(201,162,74,.35);}
+  .set-switch.on span{transform:translateX(26px);background:linear-gradient(135deg,#FFF2C6,#E9C874);}
+  .qr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px;}
+  .qr-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid #EADFC3;}
+  .qr-ward{font-weight:800;color:#165A37;min-width:70px;font-size:.85rem;}
+  .qr-item code{flex:1;font-size:.8rem;color:#6E531B;background:#FBF4E1;padding:2px 6px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .qr-item button{color:#A98230;border:0;background:transparent;cursor:pointer;padding:4px;}
   </style>
 </head>
 <body class="min-h-screen lux">
@@ -1079,10 +1239,16 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       <!-- Row 2: ปุ่มเพิ่มข้อมูล + filter -->
       <div class="flex flex-wrap items-center justify-between gap-2 w-full">
         <!-- ปุ่มเพิ่มข้อมูลจะโชว์เฉพาะหน้ารายวันและหน้าข้อมูลหลัก (HR/Sup/Doc/แผนก) — onclick/ข้อความถูกตั้งแบบ dynamic ใน switchTab() -->
-        <div id="headerAddBtnContainer" class="w-full md:w-auto">
+        <div class="flex items-center gap-2 w-full md:w-auto">
+        <div id="headerAddBtnContainer" class="flex-1 min-w-0 md:flex-none">
           <button id="headerAddBtn" onclick="openModal(null, 'Data')" class="hidden bg-teal-500 text-white px-4 py-2 rounded-lg text-sm md:text-base hover:bg-teal-600 transition font-bold shadow-sm flex items-center justify-center gap-2 border border-teal-600 w-full md:w-auto">
             <i class="fa-solid fa-plus"></i> เพิ่มข้อมูลเวรใหม่
           </button>
+        </div>
+        <div class="gen-toggle ml-auto flex-shrink-0" role="group" aria-label="ขนาดตัวอักษร">
+          <button type="button" data-mode="y" onclick="setFontMode('y')" title="ตัวอักษรพอดีจอมือถือ"><i class="fa-solid fa-mobile-screen"></i> Gen Y up</button>
+          <button type="button" data-mode="x" onclick="setFontMode('x')" title="ตัวอักษรใหญ่ อ่านง่าย"><i class="fa-solid fa-glasses"></i> Gen X</button>
+        </div>
         </div>
         
         <!-- ตัวกรองจะถูกซ่อนในหน้ารายวัน (ควบคุมด้วย JS) -->
@@ -1258,6 +1424,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
     <div id="ward-entry-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
     <div id="users-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
+    <div id="rounding-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
+    <div id="settings-view" class="glass-card flex-1 overflow-auto p-2 md:p-4 hidden relative"></div>
 
     <div id="rosUploadModal" class="ros-modal" onclick="if(event.target===this) rosClose('rosUploadModal')">
       <div class="bg-white rounded-[1.5rem] w-full max-w-sm shadow-2xl relative overflow-hidden flex flex-col p-6">
@@ -1320,6 +1488,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         </div>
         <div id="m-period-label" class="text-sm font-semibold text-gray-600 mb-3"></div>
         <div id="monthly-dashboard-content"></div>
+        <div id="monthly-rounding-content"></div>
       </div>
     </div>
   </main>
@@ -1332,6 +1501,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         <button onclick="closeModal()" class="text-white hover:text-red-200 text-2xl transition"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-4 md:p-6 overflow-y-auto flex-1 custom-scroll bg-gray-50/50">
+        <div id="visitPanel" class="hidden mb-4"></div>
         <form id="dataForm" onsubmit="saveData(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></form>
       </div>
       <div class="p-3 sm:p-4 border-t flex justify-end gap-3 bg-white sm:rounded-b-2xl shadow-inner">
@@ -1463,7 +1633,9 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       // พยาบาลประจำตึก: เมนู "บันทึกข้อมูลรายวัน" คือหน้ากรอกยอดตึกของตัวเอง
       const wardLabel = (hasRole('แอดมิน') || hasRole('สุป') || hasRole('ทีมบริหาร')) ? 'กรอกยอดตึก' : 'บันทึกข้อมูลรายวัน';
       if (hasRole('ตึก') || hasRole('แอดมิน')) list.unshift({ label: wardLabel, sheet: 'WardEntry', icon: 'fa-hospital-user', color: '' });
+      if (hasRole('แอดมิน') || (roundingOn() && hasRole('สุป'))) list.push({ label: 'ตรวจเยี่ยมและประเมินคุณภาพ' + (roundingOn() ? '' : ' (ปิดอยู่)'), sheet: 'Rounding', icon: 'fa-clipboard-check', color: '' });
       if (hasRole('แอดมิน')) list.push({ label: 'ผู้ใช้และสิทธิ์', sheet: 'Users', icon: 'fa-user-shield', color: '' });
+      if (hasRole('แอดมิน')) list.push({ label: 'ตั้งค่าระบบ', sheet: 'Settings', icon: 'fa-sliders', color: '' });
       const allow = allowedSheets();
       const shown = allow ? list.filter(m => allow.has(m.sheet)) : list;
       const gi = m => { const g = (MENU_META[m.sheet] || {}).group; const i = MENU_GROUPS.indexOf(g); return i < 0 ? 99 : i; };
@@ -1498,6 +1670,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const allow = allowedSheets();
       if (allow && !isFirstLoad && !allow.has(currentSheet)) switchTab(startSheet());
       else if (!isFirstLoad && currentSheet === 'DailyRecord') { try { showDailyRecord(currentDailyRecordId); } catch (e) {} }
+      else if (!isFirstLoad && currentSheet === 'MonthlyDashboard') { try { renderMonthlyDashboard(); } catch (e) {} }
     }
 
     function startSheet() {
@@ -1521,9 +1694,11 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       'แผนก':           { group: 'ทะเบียนรายชื่อ', en: 'Departments' },
       Roster:           { group: 'งานประจำ', en: 'Roster' },
       WISOP:            { group: 'งานประจำ', en: 'Work Instructions' },
-      Users:            { group: 'ผู้ดูแลระบบ', en: 'Users & Roles' }
+      Users:            { group: 'ผู้ดูแลระบบ', en: 'Users & Roles' },
+      Rounding:         { group: 'คุณภาพ', en: 'Supervisor Rounding' },
+      Settings:         { group: 'ผู้ดูแลระบบ', en: 'Settings' }
     };
-    const MENU_GROUPS = ['บันทึกข้อมูล', 'แดชบอร์ด', 'ทะเบียนรายชื่อ', 'งานประจำ', 'ผู้ดูแลระบบ'];
+    const MENU_GROUPS = ['บันทึกข้อมูล', 'คุณภาพ', 'แดชบอร์ด', 'ทะเบียนรายชื่อ', 'งานประจำ', 'ผู้ดูแลระบบ'];
 
     function renderMenus() {
       const items = visibleMenus();
@@ -1799,6 +1974,395 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       catch (e) { Swal.fire('ไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
     }
 
+    // =====================================================================
+    // 🔠 ขนาดตัวอักษร: Gen Y up = พอดีจอมือถือ / Gen X = ตัวใหญ่ อ่านง่าย (จำค่าไว้ในเครื่อง)
+    // =====================================================================
+    function fontMode() { try { return localStorage.getItem('supv:font') === 'x' ? 'x' : 'y'; } catch (e) { return 'y'; } }
+    function setFontMode(m) {
+      try { localStorage.setItem('supv:font', m); } catch (e) {}
+      document.documentElement.classList.toggle('gen-x', m === 'x');
+      document.querySelectorAll('.gen-toggle button').forEach(b => {
+        const on = b.dataset.mode === m;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    // =====================================================================
+    // 🛡️ สุปสแกน QR เยี่ยมตึก + ลงชื่อ (หลักฐานการตรวจเยี่ยม)
+    // =====================================================================
+    const VISIT_SHEET = 'สุปเยี่ยมตึก';
+    const ROUND_SHEET = 'Supervisor_Rounds';
+    let VISIT_CTX = null;
+    function canAssess() { return !!myUser() && (hasRole('แอดมิน') || hasRole('สุป')); }
+    function roundingOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.rounding); }
+    function timeOf(t) { const m = String(t || '').match(/(\d{1,2}:\d{2})/); return m ? m[1] : String(t || ''); }
+    function dateOf(t) { return String(t || '').split(' ')[0]; }
+    function visitsFor(id, ward) {
+      return ((globalData.tables || {})[VISIT_SHEET] || []).filter(v =>
+        String(v['ID เวร'] || '').trim() === String(id || '').trim() && String(v['หน่วยงาน'] || '').trim() === String(ward || '').trim());
+    }
+    function visitChipHtml(id, ward) {
+      const v = visitsFor(id, ward).filter(x => x['ลายเซ็นสุป'])[0];
+      return v ? `<div class="visit-chip" title="${esc(v['สุปผู้เยี่ยม'])}"><i class="fa-solid fa-shield-halved"></i> สุปเยี่ยม ${esc(timeOf(v['เวลาสแกน']))} น.</div>` : '';
+    }
+
+    function renderVisitPanel(sheet, rec, dept) {
+      const box = document.getElementById('visitPanel');
+      if (!box) return;
+      if (!(sheet === 'IPD' || sheet === 'OPD') || !rec) { box.classList.add('hidden'); box.innerHTML = ''; VISIT_CTX = null; return; }
+      const ward = String(rec['หน่วยงาน'] || rec['แผนก'] || dept || '').trim();
+      const date = String(rec['วันที่'] || '').trim(), shift = String(rec['เวร'] || '').trim();
+      const id = String(rec['ID'] || (date + shift)).trim();
+      VISIT_CTX = { sheet, rec, dept, ward, date, shift, id };
+      const signed = visitsFor(id, ward).filter(v => v['ลายเซ็นสุป']);
+      let html = `<div class="visit-panel">
+          <div class="vp-head"><span class="vp-ico"><i class="fa-solid fa-shield-halved"></i></span>
+            <div><b>สุปตรวจเยี่ยมตึก ${esc(ward)}</b><small>สแกน QR ที่ติดในตึก แล้วลงชื่อเป็นหลักฐาน • ${esc(date)} ${esc(shift)}</small></div></div>`;
+      html += signed.length ? signed.map(v => `<div class="vp-row">
+            <img src="${esc(v['ลายเซ็นสุป'])}" data-url="${esc(v['ลายเซ็นสุป'])}" class="vp-sig" alt="ลายเซ็นสุป" onclick="openFileViewer(this.dataset.url, 'ลายเซ็นสุป')">
+            <div class="min-w-0"><b>${esc(v['สุปผู้เยี่ยม'])}</b>
+              <div class="vp-time"><i class="fa-regular fa-clock"></i> มาถึงตึก ${esc(timeOf(v['เวลาสแกน']))} น. <span>(${esc(dateOf(v['เวลาสแกน']))})</span></div></div>
+          </div>`).join('') : `<div class="vp-empty">ยังไม่มีสุปสแกนเยี่ยมตึกในเวรนี้</div>`;
+      if (canAssess()) html += `<button type="button" class="vp-btn" onclick="startVisitScan()"><i class="fa-solid fa-qrcode"></i> สแกน QR ตึก ${esc(ward)}</button>`;
+      html += '</div>';
+      box.innerHTML = html;
+      box.classList.remove('hidden');
+    }
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = resolve; s.onerror = () => reject(new Error('โหลดตัวสแกน QR ไม่สำเร็จ'));
+        document.head.appendChild(s);
+      });
+    }
+    // สแกนด้วยกล้องของ LINE ก่อน (ต้องเปิด Scan QR ในการตั้งค่า LIFF) ถ้าใช้ไม่ได้จะเปิดกล้องในหน้าเว็บแทน
+    async function scanQrValue() {
+      try {
+        if (typeof liff !== 'undefined' && liffReady && typeof liff.scanCodeV2 === 'function' && liff.isInClient && liff.isInClient()) {
+          const r = await liff.scanCodeV2();
+          return String((r && r.value) || '');
+        }
+      } catch (e) { console.warn('[QR] สแกนผ่าน LINE ไม่ได้ ใช้กล้องในหน้าเว็บแทน', e); }
+      return cameraScanQr();
+    }
+    async function cameraScanQr() {
+      if (typeof Html5Qrcode === 'undefined') await loadScriptOnce('https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js');
+      return new Promise(resolve => {
+        let scanner = null, done = false;
+        const stop = () => { const s = scanner; scanner = null; return s ? s.stop().then(() => { try { s.clear(); } catch (e) {} }).catch(() => {}) : Promise.resolve(); };
+        const finish = v => { if (done) return; done = true; stop().then(() => { Swal.close(); resolve(v); }); };
+        Swal.fire({
+          title: 'สแกน QR ที่ติดในตึก',
+          html: '<div id="qrReader" class="qr-reader"></div><div class="text-xs text-slate-500 mt-2">หันกล้องไปที่ QR Code ของตึก</div>',
+          showConfirmButton: false, showCancelButton: true, cancelButtonText: 'ยกเลิก',
+          didOpen: () => {
+            try {
+              scanner = new Html5Qrcode('qrReader');
+              scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 220, height: 220 } }, text => finish(text), () => {})
+                .catch(() => { if (done) return; done = true; scanner = null; Swal.fire({ icon: 'error', title: 'เปิดกล้องไม่ได้', text: 'กรุณาอนุญาตให้ใช้กล้อง หรือเปิดระบบผ่านแอป LINE แล้วลองใหม่' }); resolve(''); });
+            } catch (e) { done = true; resolve(''); }
+          },
+          willClose: () => { if (!done) { done = true; stop(); resolve(''); } }
+        });
+      });
+    }
+
+    async function startVisitScan() {
+      const ctx = VISIT_CTX;
+      if (!ctx) return;
+      if (navigator.onLine === false) return Swal.fire({ icon: 'info', title: 'ต้องมีสัญญาณอินเทอร์เน็ต', text: 'การสแกนเยี่ยมตึกต้องตรวจรหัสกับระบบ' });
+      let value = '';
+      try { value = await scanQrValue(); } catch (e) { return Swal.fire('สแกนไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
+      if (!value) return;
+      Swal.fire({ title: 'กำลังตรวจสอบ QR...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      let scan;
+      try { scan = await apiCallRaw('visitScan', [{ date: ctx.date, shift: ctx.shift, ward: ctx.ward, code: value }]); }
+      catch (e) { return Swal.fire({ icon: 'error', title: 'QR ไม่ถูกต้อง', text: e.message || String(e) }); }
+      const r = await Swal.fire({
+        icon: 'success', title: `สแกนถูกต้อง • ตึก ${esc(ctx.ward)}`,
+        html: `<div class="text-sm mb-3">มาถึงตึกเวลา <b>${esc(timeOf(scan.time))} น.</b><br>${esc(scan.name)}</div>
+          <div class="text-left text-xs font-bold text-slate-600 mb-1">ลงชื่อสุป</div>
+          <canvas id="visitSig" class="sig-pad" style="width:100%;height:150px;touch-action:none"></canvas>
+          <button type="button" onclick="sigClear('visitSig')" class="text-xs text-rose-600 mt-1"><i class="fa-solid fa-eraser"></i> ล้างลายเซ็น</button>`,
+        showCancelButton: true, confirmButtonText: 'บันทึกลายเซ็น', cancelButtonText: 'ยกเลิก', allowOutsideClick: false,
+        didOpen: () => setTimeout(() => sigInit('visitSig'), 60),
+        preConfirm: async () => {
+          const b64 = sigBase64('visitSig');
+          if (!b64) { Swal.showValidationMessage('กรุณาลงชื่อก่อนบันทึก'); return false; }
+          try { return await apiCallRaw('visitSign', [{ visitId: scan.visitId, sig: b64 }]); }
+          catch (e) { Swal.showValidationMessage(e.message || String(e)); return false; }
+        }
+      });
+      if (!r.isConfirmed || !r.value) return;
+      const t = globalData.tables[VISIT_SHEET] = globalData.tables[VISIT_SHEET] || [];
+      t.unshift(r.value);
+      if (!globalData.headers[VISIT_SHEET]) globalData.headers[VISIT_SHEET] = Object.keys(r.value);
+      renderVisitPanel(ctx.sheet, ctx.rec, ctx.dept);
+      if (currentSheet === 'DailyRecord') { try { showDailyRecord(currentDailyRecordId); } catch (e) {} }
+      else if (currentSheet === 'WardEntry') { try { showWardEntry(); } catch (e) {} }
+      try { refreshAppInBackground(1500); } catch (e) {}
+      const next = await Swal.fire({
+        icon: 'success', title: 'บันทึกการเยี่ยมตึกแล้ว', html: `ตึก ${esc(ctx.ward)} • มาถึง ${esc(timeOf(scan.time))} น.`,
+        showCancelButton: roundingOn(), confirmButtonText: roundingOn() ? 'ประเมินคุณภาพตึกนี้' : 'ตกลง', cancelButtonText: 'ปิด'
+      });
+      if (roundingOn() && next.isConfirmed) { closeModal(); openRounding({ ward: ctx.ward, date: ctx.date, shift: ctx.shift }); }
+    }
+
+    // =====================================================================
+    // 📋 บันทึกการตรวจเยี่ยมและประเมินคุณภาพ (Supervisor Rounding)
+    // =====================================================================
+    const RD_CHECKS = [
+      { key: 'ผู้ป่วยเสี่ยงสูง', icon: 'fa-person-falling-burst', hint: 'คัดกรองและติดป้ายเตือนผู้ป่วยกลุ่มเสี่ยง' },
+      { key: 'ความปลอดภัยทางคลินิก', icon: 'fa-user-shield', hint: 'ระบุตัวผู้ป่วย การให้ยา การส่งต่อข้อมูล' },
+      { key: 'รถฉุกเฉิน/เครื่องมือแพทย์', icon: 'fa-truck-medical', hint: 'รถฉุกเฉิน ยา และเครื่องมือพร้อมใช้' },
+      { key: 'IC/สิ่งแวดล้อม', icon: 'fa-hands-bubbles', hint: 'ล้างมือ แยกขยะ แยกผู้ป่วยติดเชื้อ ความสะอาด' }
+    ];
+    const RD_SCORES = [
+      { key: 'คะแนนความเป็นระเบียบ/7ส.', label: 'ความเป็นระเบียบ / 7 ส.', icon: 'fa-broom' },
+      { key: 'คะแนนการแต่งกาย/ภาพลักษณ์', label: 'การแต่งกาย / ภาพลักษณ์', icon: 'fa-user-tie' },
+      { key: 'คะแนนการสื่อสาร/พฤติกรรมบริการ', label: 'การสื่อสาร / พฤติกรรมบริการ', icon: 'fa-comments' }
+    ];
+    const RD_TAGS = ['ทีมพร้อมเพรียง', 'ประสานงานดีเยี่ยม', 'ดูแลเคสวิกฤตไว', 'บริการด้วยใจ', 'หน่วยงานสะอาดเป็นระเบียบ', 'ป้องกันการติดเชื้อเคร่งครัด', 'บันทึกทางการพยาบาลครบถ้วน', 'ช่วยเหลือหน่วยงานอื่น'];
+    let RD = null;
+    function rdBlank(pre) {
+      const now = currentShiftNow();
+      return { date: (pre && pre.date) || now.date, shift: (pre && pre.shift) || now.shift, ward: (pre && pre.ward) || '', checks: {}, scores: RD_SCORES.map(() => 8), facts: '', tags: [], praise: '', photos: [] };
+    }
+    function openRounding(pre) { RD = rdBlank(pre); switchTab('Rounding'); }
+
+    function rdNeedsFacts() { return RD.scores.some(n => n < 7) || RD_CHECKS.some(c => RD.checks[c.key] === 'ต้องปรับปรุง'); }
+    function rdScoreClass(n) { return n >= 9 ? 'hi' : n >= 7 ? 'mid' : 'low'; }
+
+    function showRounding() {
+      const view = document.getElementById('rounding-view');
+      if (!view) return;
+      if (!RD) RD = rdBlank();
+      const u = myUser();
+      const depts = globalData.tables['แผนก'] || [];
+      const groups = {};
+      depts.forEach(d => { const t = d['ประเภท'] || 'อื่น ๆ'; (groups[t] = groups[t] || []).push(String(d['แผนก']).trim()); });
+      const wardOptions = Object.keys(groups).map(t => `<optgroup label="${esc(t)}">${groups[t].map(n => `<option value="${esc(n)}" ${n === RD.ward ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('');
+      if (!canAssess()) {
+        view.innerHTML = `<div class="rd-wrap"><div class="rd-sec text-center text-slate-500 py-10">หน้านี้ใช้ได้เฉพาะพยาบาลตรวจการ (สุป) หรือแอดมินที่ลงทะเบียนและได้รับอนุมัติแล้ว</div></div>`;
+        return;
+      }
+      view.innerHTML = `<div class="rd-wrap">
+        <div class="rd-hero">
+          <span class="rd-hero-ico"><i class="fa-solid fa-clipboard-check"></i></span>
+          <div class="min-w-0"><small>SUPERVISOR ROUNDING</small><h2>บันทึกการตรวจเยี่ยมและประเมินคุณภาพ</h2></div>
+        </div>
+        ${roundingOn() ? '' : '<div class="rd-note"><i class="fa-solid fa-eye-slash"></i> เมนูนี้ยังปิดอยู่สำหรับผู้ใช้อื่น เปิดได้ที่เมนู ตั้งค่าระบบ</div>'}
+
+        <section class="rd-sec">
+          <div class="rd-sec-h"><span class="rd-no">1</span> ข้อมูลพื้นฐาน</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="rd-field">วันที่<input type="date" id="rd-date" value="${esc(toInputDate(RD.date))}" onchange="RD.date = fromInputDate(this.value) || RD.date"></label>
+            <div class="rd-field">เวร
+              <div class="rd-seg rd-seg-3">${['เวรเช้า', 'เวรบ่าย', 'เวรดึก'].map(s => `<label><input type="radio" name="rd-shift" value="${s}" ${RD.shift === s ? 'checked' : ''} onchange="RD.shift = this.value"><span>${s.replace('เวร', '')}</span></label>`).join('')}</div></div>
+            <label class="rd-field">ตึกที่ตรวจ<select id="rd-ward" onchange="RD.ward = this.value"><option value="">-- เลือกตึก --</option>${wardOptions}</select></label>
+            <label class="rd-field">ผู้ประเมิน<input type="text" value="${esc(u ? u.name : '')}" readonly></label>
+          </div>
+        </section>
+
+        <section class="rd-sec">
+          <div class="rd-sec-h"><span class="rd-no">2</span> เช็กลิสต์ความปลอดภัย 4 ด้าน
+            <button type="button" class="rd-allpass" onclick="rdAllPass()"><i class="fa-solid fa-check-double"></i> ผ่านทั้งหมด</button></div>
+          ${RD_CHECKS.map((c, i) => `<div class="rd-check">
+              <div class="rd-check-t"><i class="fa-solid ${c.icon}"></i><div><b>${esc(c.key)}</b><small>${esc(c.hint)}</small></div></div>
+              <div class="rd-seg">
+                <label><input type="radio" name="rd-c${i}" value="ผ่านเกณฑ์" ${RD.checks[c.key] === 'ผ่านเกณฑ์' ? 'checked' : ''} onchange="rdCheck(${i}, this.value)"><span class="ok"><i class="fa-solid fa-check"></i> ผ่านเกณฑ์</span></label>
+                <label><input type="radio" name="rd-c${i}" value="ต้องปรับปรุง" ${RD.checks[c.key] === 'ต้องปรับปรุง' ? 'checked' : ''} onchange="rdCheck(${i}, this.value)"><span class="fix"><i class="fa-solid fa-triangle-exclamation"></i> ต้องปรับปรุง</span></label>
+              </div></div>`).join('')}
+        </section>
+
+        <section class="rd-sec">
+          <div class="rd-sec-h"><span class="rd-no">3</span> ให้คะแนน (1-10)</div>
+          ${RD_SCORES.map((s, i) => `<div class="rd-score">
+              <div class="rd-score-h"><span><i class="fa-solid ${s.icon}"></i> ${esc(s.label)}</span><b id="rd-v${i}" class="rd-badge ${rdScoreClass(RD.scores[i])}">${RD.scores[i]}</b></div>
+              <input type="range" min="1" max="10" step="1" value="${RD.scores[i]}" id="rd-s${i}" class="rd-range" oninput="rdScore(${i}, this.value)">
+              <div class="rd-scale"><span>1</span><span>5</span><span>7</span><span>10</span></div></div>`).join('')}
+          <label class="rd-field mt-2">ข้อเท็จจริงและคำแนะนำหน้างาน <em id="rd-facts-req" class="rd-req ${rdNeedsFacts() ? '' : 'hidden'}">* จำเป็น เพราะมีคะแนนต่ำกว่า 7 หรือมีข้อต้องปรับปรุง</em>
+            <textarea id="rd-facts" rows="3" placeholder="สิ่งที่พบจริงหน้างาน และคำแนะนำที่ให้ไว้" oninput="RD.facts = this.value">${esc(RD.facts)}</textarea></label>
+        </section>
+
+        <section class="rd-sec">
+          <div class="rd-sec-h"><span class="rd-no">4</span> คำชมเชยและจุดเด่น</div>
+          <div class="rd-tags">${RD_TAGS.map((t, i) => `<label class="rd-tag"><input type="checkbox" value="${esc(t)}" ${RD.tags.includes(t) ? 'checked' : ''} onchange="rdTag(this)"><span><i class="fa-solid fa-star"></i> ${esc(t)}</span></label>`).join('')}</div>
+          <label class="rd-field mt-3">คำชมเพิ่มเติม<textarea id="rd-praise" rows="2" placeholder="เล่าสิ่งที่ประทับใจ" oninput="RD.praise = this.value">${esc(RD.praise)}</textarea></label>
+          <div class="rd-field mt-3">รูปภาพประกอบ (ไม่เกิน 4 รูป ระบบย่อขนาดให้อัตโนมัติ)
+            <div class="rd-photos" id="rd-photos">${RD.photos.map((p, i) => `<div class="rd-ph"><img src="${p}" alt=""><button type="button" onclick="rdRemovePhoto(${i})" aria-label="ลบรูป"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}
+              ${RD.photos.length < 4 ? `<label class="rd-ph-add"><i class="fa-solid fa-camera"></i><span>เพิ่มรูป</span><input type="file" accept="image/*" multiple class="hidden" onchange="rdAddPhotos(this)"></label>` : ''}</div></div>
+        </section>
+
+        <button type="button" class="rd-submit" onclick="rdSubmit()"><i class="fa-solid fa-paper-plane"></i> บันทึกการตรวจเยี่ยม</button>
+        <div class="rd-sec mt-4"><div class="rd-sec-h"><i class="fa-solid fa-clock-rotate-left text-amber-600"></i> การตรวจเยี่ยมล่าสุด</div><div id="rd-recent">${rdRecentHtml()}</div></div>
+      </div>`;
+      const ws = document.getElementById('rd-ward'); if (ws) ws.value = RD.ward;
+    }
+    function rdCheck(i, v) { RD.checks[RD_CHECKS[i].key] = v; rdFactsHint(); }
+    function rdAllPass() { RD_CHECKS.forEach((c, i) => { RD.checks[c.key] = 'ผ่านเกณฑ์'; const el = document.querySelector(`input[name="rd-c${i}"][value="ผ่านเกณฑ์"]`); if (el) el.checked = true; }); rdFactsHint(); }
+    function rdScore(i, v) { RD.scores[i] = Number(v); const b = document.getElementById('rd-v' + i); if (b) { b.textContent = v; b.className = 'rd-badge ' + rdScoreClass(Number(v)); } rdFactsHint(); }
+    function rdFactsHint() { const el = document.getElementById('rd-facts-req'); if (el) el.classList.toggle('hidden', !rdNeedsFacts()); }
+    function rdTag(el) { RD.tags = RD.tags.filter(t => t !== el.value); if (el.checked) RD.tags.push(el.value); }
+    function rdRemovePhoto(i) { RD.photos.splice(i, 1); showRounding(); }
+    async function rdAddPhotos(input) {
+      const files = [...(input.files || [])].slice(0, 4 - RD.photos.length);
+      for (const f of files) { const d = await shrinkImageFile(f, 1280); if (d && /^data:image\//.test(d)) RD.photos.push(d); }
+      showRounding();
+    }
+    async function rdSubmit() {
+      RD.ward = (document.getElementById('rd-ward') || {}).value || RD.ward;
+      RD.facts = ((document.getElementById('rd-facts') || {}).value || '').trim();
+      RD.praise = ((document.getElementById('rd-praise') || {}).value || '').trim();
+      const missing = RD_CHECKS.filter(c => !RD.checks[c.key]).map(c => c.key);
+      if (!RD.ward) return Swal.fire({ icon: 'warning', title: 'กรุณาเลือกตึกที่ตรวจ' });
+      if (missing.length) return Swal.fire({ icon: 'warning', title: 'เช็กลิสต์ยังไม่ครบ', text: 'ยังไม่ได้ประเมิน: ' + missing.join(', ') });
+      if (rdNeedsFacts() && !RD.facts) {
+        const el = document.getElementById('rd-facts'); if (el) { el.focus(); el.classList.add('rd-shake'); setTimeout(() => el.classList.remove('rd-shake'), 600); }
+        return Swal.fire({ icon: 'warning', title: 'กรุณากรอกข้อเท็จจริงและคำแนะนำหน้างาน', text: 'เพราะมีคะแนนต่ำกว่า 7 หรือมีข้อต้องปรับปรุง' });
+      }
+      if (navigator.onLine === false) return Swal.fire({ icon: 'info', title: 'ต้องมีสัญญาณอินเทอร์เน็ต', text: 'กรุณาบันทึกอีกครั้งเมื่อสัญญาณกลับมา ข้อมูลในฟอร์มยังอยู่' });
+      Swal.fire({ title: 'กำลังบันทึก...', html: RD.photos.length ? 'กำลังอัปโหลดรูปภาพ' : '', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const links = [];
+        for (let i = 0; i < RD.photos.length; i++) {
+          const b64 = RD.photos[i].split(',')[1];
+          const url = await apiCallRaw('uploadImageToDrive', [b64, `ตรวจเยี่ยม_${RD.ward}_${RD.date}_${i + 1}.jpg`.replace(/[\/\s]/g, '-'), 'image/jpeg']);
+          links.push(directLink(url, 'image/jpeg'));
+        }
+        const scores = {}; RD_SCORES.forEach((s, i) => { scores[s.key] = RD.scores[i]; });
+        const saved = await apiCallRaw('roundSave', [{ date: RD.date, shift: RD.shift, ward: RD.ward, checks: RD.checks, scores, facts: RD.facts, tags: RD.tags, praise: RD.praise, photos: links }]);
+        const t = globalData.tables[ROUND_SHEET] = globalData.tables[ROUND_SHEET] || [];
+        t.unshift(saved);
+        if (!globalData.headers[ROUND_SHEET]) globalData.headers[ROUND_SHEET] = Object.keys(saved);
+        try { refreshAppInBackground(1500); } catch (e) {}
+        RD = rdBlank({ date: RD.date, shift: RD.shift });
+        showRounding();
+        Swal.fire({ icon: 'success', title: 'บันทึกการตรวจเยี่ยมแล้ว', html: `ตึก ${esc(saved['หน่วยงาน'])} • คะแนนเฉลี่ย <b>${esc(saved['คะแนนเฉลี่ย'])}</b>`, timer: 2600, showConfirmButton: false });
+      } catch (e) {
+        Swal.fire({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message || String(e) });
+      }
+    }
+    function rdRows() { return (globalData.tables || {})[ROUND_SHEET] || []; }
+    function rdRecentHtml() {
+      const rows = rdRows().slice(0, 8);
+      if (!rows.length) return '<div class="text-center text-slate-400 text-sm py-6">ยังไม่มีการบันทึก</div>';
+      return rows.map((r, i) => {
+        const avg = Number(r['คะแนนเฉลี่ย']) || 0, fix = Number(r['จำนวนข้อต้องปรับปรุง']) || 0;
+        const tags = String(r['คำชมเชย (Tag)'] || '').split(',').map(s => s.trim()).filter(Boolean);
+        return `<button type="button" class="rd-item" onclick="rdShow(${i})">
+            <span class="rd-badge ${rdScoreClass(avg)}">${avg.toFixed(1)}</span>
+            <span class="min-w-0 flex-1 text-left"><b>${esc(r['หน่วยงาน'])}</b> <small>${esc(r['วันที่'])} ${esc(r['เวร'])} • ${esc(r['ผู้ประเมิน'])}</small>
+              <span class="rd-item-tags">${fix ? `<em class="fix">ต้องปรับปรุง ${fix} ข้อ</em>` : '<em class="ok">ผ่านทุกข้อ</em>'}${tags.slice(0, 2).map(t => `<em>${esc(t)}</em>`).join('')}</span></span>
+            <i class="fa-solid fa-chevron-right text-amber-500"></i></button>`;
+      }).join('');
+    }
+    function rdShow(i) {
+      const r = rdRows()[i]; if (!r) return;
+      const photos = String(r['รูปภาพ'] || '').split(/\s+/).filter(u => /^https?:/.test(u));
+      Swal.fire({
+        title: `${esc(r['หน่วยงาน'])} • ${esc(r['วันที่'])} ${esc(r['เวร'])}`, width: 640,
+        html: `<div class="text-left text-sm space-y-2">
+            <div class="text-slate-500">ผู้ประเมิน: ${esc(r['ผู้ประเมิน'])} • บันทึกเมื่อ ${esc(r['บันทึกเมื่อ'])}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1">${RD_CHECKS.map(c => `<div>${r[c.key] === 'ผ่านเกณฑ์' ? '✅' : '⚠️'} ${esc(c.key)}: <b>${esc(r[c.key] || '-')}</b></div>`).join('')}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1">${RD_SCORES.map(s => `<div>${esc(s.label)}: <b>${esc(r[s.key] || '-')}</b></div>`).join('')}</div>
+            <div>คะแนนเฉลี่ย: <b>${esc(r['คะแนนเฉลี่ย'])}</b></div>
+            ${r['ข้อเท็จจริงและคำแนะนำหน้างาน'] ? `<div class="p-2 rounded-lg bg-amber-50 border border-amber-200"><b>ข้อเท็จจริงและคำแนะนำ:</b> ${esc(r['ข้อเท็จจริงและคำแนะนำหน้างาน'])}</div>` : ''}
+            ${r['คำชมเชย (Tag)'] || r['คำชมเชยเพิ่มเติม'] ? `<div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><b>คำชมเชย:</b> ${esc(r['คำชมเชย (Tag)'])}${r['คำชมเชยเพิ่มเติม'] ? '<br>' + esc(r['คำชมเชยเพิ่มเติม']) : ''}</div>` : ''}
+            ${photos.length ? `<div class="flex flex-wrap gap-2">${photos.map(u => `<img src="${esc(u)}" data-url="${esc(u)}" class="w-20 h-20 object-cover rounded-lg cursor-pointer" onclick="openFileViewer(this.dataset.url, 'รูปการตรวจเยี่ยม')" alt="">`).join('')}</div>` : ''}
+          </div>`,
+        confirmButtonText: 'ปิด'
+      });
+    }
+
+    // ---------- แดชบอร์ด: คะแนนเฉลี่ยรายตึก + คำชมเชยประจำเดือน ----------
+    function renderRoundingSummary(p) {
+      const box = document.getElementById('monthly-rounding-content');
+      if (!box) return;
+      if (!(roundingOn() || hasRole('แอดมิน'))) { box.innerHTML = ''; return; }
+      const rows = rdRows().filter(r => { const d = parseRecordDate(r['วันที่']); return d && d.y === p.year && p.months.includes(d.m); });
+      const head = `<div class="rs-head"><span class="rs-ico"><i class="fa-solid fa-clipboard-check"></i></span><div><small>SUPERVISOR ROUNDING</small><h3>ผลการตรวจเยี่ยมและประเมินคุณภาพ</h3></div><span class="rs-period">${esc(p.label)}</span></div>`;
+      if (!rows.length) { box.innerHTML = `<div class="rs-wrap">${head}<div class="text-center text-slate-400 py-8">ยังไม่มีการตรวจเยี่ยมในช่วงนี้</div></div>`; return; }
+      const byWard = {};
+      const tagCount = {};
+      rows.forEach(r => {
+        const w = String(r['หน่วยงาน'] || '-').trim();
+        const a = byWard[w] = byWard[w] || { ward: w, n: 0, s: [0, 0, 0], fix: 0, praise: 0 };
+        a.n++;
+        RD_SCORES.forEach((s, i) => { a.s[i] += Number(r[s.key]) || 0; });
+        a.fix += Number(r['จำนวนข้อต้องปรับปรุง']) || 0;
+        String(r['คำชมเชย (Tag)'] || '').split(',').map(x => x.trim()).filter(Boolean).forEach(t => { tagCount[t] = (tagCount[t] || 0) + 1; a.praise++; });
+        if (String(r['คำชมเชยเพิ่มเติม'] || '').trim()) a.praise++;
+      });
+      const list = Object.values(byWard).map(a => { const avg = a.s.map(x => x / a.n); return Object.assign(a, { avg, all: avg.reduce((x, y) => x + y, 0) / avg.length }); })
+        .sort((x, y) => y.all - x.all || y.n - x.n);
+      const cell = v => `<td><span class="rd-badge ${rdScoreClass(v)}">${v.toFixed(1)}</span></td>`;
+      const table = `<div class="rs-card rs-table-card"><div class="rs-card-h"><i class="fa-solid fa-ranking-star"></i> คะแนนเฉลี่ยรายตึก</div>
+          <div class="overflow-x-auto"><table class="rs-table"><thead><tr><th>ตึก</th><th>ครั้ง</th><th>7 ส.</th><th>การแต่งกาย</th><th>การสื่อสาร</th><th>เฉลี่ยรวม</th><th>ต้องปรับปรุง</th></tr></thead>
+          <tbody>${list.map(a => `<tr><td class="font-bold">${esc(a.ward)}</td><td>${a.n}</td>${a.avg.map(cell).join('')}${cell(a.all)}<td>${a.fix ? `<span class="rs-fix">${a.fix}</span>` : '-'}</td></tr>`).join('')}</tbody></table></div></div>`;
+      const star = list.slice().sort((x, y) => y.praise - x.praise || y.all - x.all)[0];
+      const topTags = Object.entries(tagCount).sort((x, y) => y[1] - x[1]).slice(0, 6);
+      const quotes = rows.filter(r => String(r['คำชมเชยเพิ่มเติม'] || '').trim() || String(r['รูปภาพ'] || '').trim()).slice(0, 3);
+      const praise = `<div class="rs-card rs-praise"><div class="rs-card-h"><i class="fa-solid fa-award"></i> คำชมเชยประจำเดือน</div>
+          ${star ? `<div class="rs-star"><i class="fa-solid fa-crown"></i><div><small>ตึกดาวเด่น</small><b>${esc(star.ward)}</b><span>คำชม ${star.praise} ครั้ง • เฉลี่ย ${star.all.toFixed(1)}</span></div></div>` : ''}
+          <div class="rs-tags">${topTags.length ? topTags.map(([t, n]) => `<span><i class="fa-solid fa-star"></i> ${esc(t)} <b>${n}</b></span>`).join('') : '<em>ยังไม่มีคำชม</em>'}</div>
+          ${quotes.map(r => {
+            const ph = String(r['รูปภาพ'] || '').split(/\s+/).filter(u => /^https?:/.test(u))[0];
+            return `<div class="rs-quote">${ph ? `<img src="${esc(ph)}" data-url="${esc(ph)}" onclick="openFileViewer(this.dataset.url, 'รูปคำชมเชย')" alt="">` : ''}<div><b>${esc(r['หน่วยงาน'])}</b> <small>${esc(r['วันที่'])}</small><p>${esc(r['คำชมเชยเพิ่มเติม'] || r['คำชมเชย (Tag)'] || '')}</p></div></div>`;
+          }).join('')}
+        </div>`;
+      box.innerHTML = `<div class="rs-wrap">${head}<div class="grid grid-cols-1 lg:grid-cols-3 gap-4"><div class="lg:col-span-2">${table}</div>${praise}</div></div>`;
+    }
+
+    // ---------- หน้า "ตั้งค่าระบบ" สำหรับแอดมิน ----------
+    let SETTINGS_DATA = null;
+    async function showSettings(reload) {
+      const view = document.getElementById('settings-view');
+      if (!view) return;
+      if (reload !== false || !SETTINGS_DATA) {
+        view.innerHTML = '<div class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin"></i> กำลังโหลดการตั้งค่า...</div>';
+        try { SETTINGS_DATA = await apiCallRaw('adminSettings', []); }
+        catch (e) { view.innerHTML = `<div class="p-8 text-center text-rose-500">${esc(e.message || String(e))}</div>`; return; }
+      }
+      const st = SETTINGS_DATA.settings || {};
+      const qr = SETTINGS_DATA.qr || [];
+      view.innerHTML = `<div class="rd-wrap">
+          <div class="rd-hero"><span class="rd-hero-ico"><i class="fa-solid fa-sliders"></i></span><div class="min-w-0"><small>SYSTEM SETTINGS</small><h2>ตั้งค่าระบบ</h2></div></div>
+          <section class="rd-sec">
+            <div class="set-row">
+              <div class="min-w-0"><b>เมนูบันทึกการตรวจเยี่ยมและประเมินคุณภาพ</b><small>เปิด = สุปเห็นเมนูและแดชบอร์ดแสดงผลการประเมิน • ปิด = เห็นเฉพาะแอดมิน (ใช้ทดลองก่อนเปิดจริง)</small></div>
+              <button type="button" class="set-switch ${st.rounding ? 'on' : ''}" role="switch" aria-checked="${st.rounding ? 'true' : 'false'}" onclick="toggleSetting('rounding', ${st.rounding ? 'false' : 'true'})"><span></span></button>
+            </div>
+          </section>
+          <section class="rd-sec">
+            <div class="rd-sec-h"><i class="fa-solid fa-qrcode text-amber-600"></i> รหัส QR ประจำตึก
+              <button type="button" class="rd-allpass" onclick="copyAllQr()"><i class="fa-regular fa-copy"></i> คัดลอกทั้งหมด</button></div>
+            <p class="text-xs text-slate-500 mb-3">นำรหัสของแต่ละตึกไปสร้าง QR Code แล้วติดไว้ที่ตึกนั้น สุปต้องสแกน QR ของตึกให้ตรงจึงจะลงชื่อได้ • ถ้าต้องการใช้รหัสของตัวเอง แก้ได้ในชีต "QR ตึก"</p>
+            <div class="qr-list">${qr.map((q, i) => `<div class="qr-item"><span class="qr-ward">${esc(q.ward)}</span><code>${esc(q.code)}</code>
+                <button type="button" onclick="copyText(SETTINGS_DATA.qr[${i}].code)" aria-label="คัดลอกรหัส"><i class="fa-regular fa-copy"></i></button></div>`).join('')}</div>
+          </section>
+        </div>`;
+    }
+    async function toggleSetting(key, on) {
+      try {
+        const r = await apiCallRaw('adminSetSetting', [{ key, on }]);
+        SETTINGS_DATA.settings = r.settings;
+        if (AUTH.me) AUTH.me.settings = r.settings;
+        renderMenus();
+        showSettings(false);
+        toastMsg(on ? 'เปิดเมนูการตรวจเยี่ยมแล้ว' : 'ปิดเมนูการตรวจเยี่ยมแล้ว');
+      } catch (e) { Swal.fire('ไม่สำเร็จ', esc(e.message || String(e)), 'error'); }
+    }
+    function copyText(t) {
+      const done = () => toastMsg('คัดลอกแล้ว');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(() => fallback());
+      else fallback();
+      function fallback() { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) {} a.remove(); }
+    }
+    function copyAllQr() { copyText((SETTINGS_DATA.qr || []).map(q => q.ward + '\t' + q.code).join('\n')); }
+
     const API_ACTIONS = {
       getAppData:         { method: 'GET',  args: ['filterMonth', 'filterYear'] },
       saveRecord:         { method: 'POST', args: ['sheetName', 'data', 'filterMonth', 'filterYear'] },
@@ -1816,7 +2380,13 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       adminUsers:         { method: 'GET',  args: [] },
       adminUpdateUser:    { method: 'POST', args: ['data'] },
       adminSetLock:       { method: 'POST', args: ['data'] },
-      ensureShift:        { method: 'POST', args: ['data'] }
+      ensureShift:        { method: 'POST', args: ['data'] },
+      // สุปเยี่ยมตึก (สแกน QR + ลงชื่อ) / การตรวจเยี่ยมและประเมินคุณภาพ / ตั้งค่าระบบ
+      visitScan:          { method: 'POST', args: ['data'] },
+      visitSign:          { method: 'POST', args: ['data'] },
+      roundSave:          { method: 'POST', args: ['data'] },
+      adminSettings:      { method: 'GET',  args: [] },
+      adminSetSetting:    { method: 'POST', args: ['data'] }
     };
 
     // เส้นทางหลัก: โหลด/บันทึก/ลบ/อัปโหลด ผ่านระบบจำข้อมูลในเครื่อง (ใช้งานได้แม้สัญญาณไม่ดี)
@@ -2234,7 +2804,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         else if (currentSheet === 'DailyDashboard') renderDailyDashboard();
         else if (currentSheet === 'MonthlyDashboard') renderMonthlyDashboard();
         else if (currentSheet === 'WardEntry') showWardEntry();
-        else if (currentSheet !== 'WISOP' && currentSheet !== 'Roster' && currentSheet !== 'Users') renderTable();
+        else if (currentSheet === 'Rounding') { const el = document.getElementById('rd-recent'); if (el) el.innerHTML = rdRecentHtml(); }
+        else if (!['WISOP', 'Roster', 'Users', 'Rounding', 'Settings'].includes(currentSheet)) renderTable();
       } catch (e) { console.error(e); }
     }
 
@@ -3411,6 +3982,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       document.getElementById('filterYear').innerHTML = `<option value="${d.getFullYear() + 543}">${d.getFullYear() + 543}</option>`;
       renderMenus();
       try { switchTab('DailyRecord'); } catch(e) { console.error(e); }
+      setFontMode(fontMode());
       fetchData();
       loadMe(); // ตรวจบัญชีผู้ใช้ (รอเข้าสู่ระบบ LINE ก่อน)
       initLiff(); // ✅ แก้ไข: เรียก LIFF init ตอนนี้ที่แน่ใจว่า SDK โหลดเสร็จแล้ว (กัน race condition)
@@ -3441,7 +4013,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
     function switchTab(sheetName) {
       currentSheet = sheetName;
-      ['table-view','daily-record-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      ['table-view','daily-record-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view','rounding-view','settings-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
 
       let addBtnContainer = document.getElementById('headerAddBtnContainer');
       let addBtn = document.getElementById('headerAddBtn');
@@ -3455,7 +4027,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           addBtn.innerHTML = `<i class="fa-solid fa-plus"></i> เพิ่มข้อมูลเวรใหม่`;
         }
         if(filterSection) filterSection.classList.add('hidden');
-      } else if (['DailyRecord', 'WISOP', 'Roster', 'WardEntry', 'Users'].includes(sheetName)) {
+      } else if (['DailyRecord', 'WISOP', 'Roster', 'WardEntry', 'Users', 'Rounding', 'Settings'].includes(sheetName)) {
         if(addBtnContainer) addBtnContainer.classList.add('hidden');
         if(addBtn) addBtn.classList.add('hidden');
         if(filterSection) filterSection.classList.add('hidden');
@@ -3494,6 +4066,12 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       } else if (sheetName === 'Users') {
         document.getElementById('users-view').classList.remove('hidden');
         showUsersAdmin();
+      } else if (sheetName === 'Rounding') {
+        document.getElementById('rounding-view').classList.remove('hidden');
+        showRounding();
+      } else if (sheetName === 'Settings') {
+        document.getElementById('settings-view').classList.remove('hidden');
+        showSettings();
       } else if (sheetName === 'MonthlyDashboard') {
         document.getElementById('monthly-dashboard-view').classList.remove('hidden');
         initMonthlyFilters();
@@ -3517,6 +4095,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       else if (currentSheet === 'Roster') { rosFetch(); }
       else if (currentSheet === 'WardEntry') { showWardEntry(); }
       else if (currentSheet === 'Users') { showUsersAdmin(); }
+      else if (currentSheet === 'Rounding') { showRounding(); }
+      else if (currentSheet === 'Settings') { showSettings(); }
       else renderTable();
     }
 
@@ -3646,7 +4226,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
 
     function showDailyRecord(dataId = null) {
       currentSheet = 'DailyRecord';
-      ['table-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+      ['table-view','daily-dashboard-view','monthly-dashboard-view','wi-sop-view','roster-view','ward-entry-view','users-view','rounding-view','settings-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
       document.getElementById('daily-record-view').classList.remove('hidden');
       renderMenus();
 
@@ -4090,6 +4670,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       }
 
       let statLine = `RN: ${rnCount} | NA: ${naCount} | PT: ${patCount}`;
+      let visitChip = record ? visitChipHtml(String(record['ID'] || currentId).trim(), deptName) : '';
 
       if (isReallyFilled) {
         return `<div onclick="openModal(${idx}, '${esc(type)}', '${esc(deptName)}')" class="card-zoom bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-300 rounded-2xl p-3 flex flex-col items-center justify-center text-center relative min-h-[9rem]">
@@ -4097,7 +4678,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           <h4 class="font-bold text-emerald-800 text-sm leading-tight mt-1 line-clamp-2">${esc(deptName)}</h4>
           <div class="text-[10px] text-emerald-800 bg-white/70 mt-1 px-1 py-1 rounded font-semibold w-full text-center shadow-sm">${statLine}</div>
           <div class="text-xs text-emerald-600 mt-2 bg-emerald-200/50 px-2 py-0.5 rounded-full"><i class="fa-solid fa-phone"></i> ${esc(phone)}</div>
-          ${profileHtml}
+          ${profileHtml}${visitChip}
         </div>`;
       } else if (record) {
         return `<div onclick="openModal(${idx}, '${esc(type)}', '${esc(deptName)}')" class="card-zoom bg-gradient-to-br from-red-50 to-rose-50 border border-rose-200 rounded-2xl p-3 flex flex-col items-center justify-center text-center relative min-h-[9rem] opacity-95">
@@ -4105,7 +4686,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           <h4 class="font-bold text-rose-700 text-sm leading-tight mt-1 line-clamp-2">${esc(deptName)}</h4>
           <div class="text-[10px] text-rose-800 bg-white/70 mt-1 px-1 py-1 rounded font-semibold w-full text-center shadow-sm">${statLine}</div>
           <div class="text-xs text-rose-500 mt-2 bg-rose-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-phone"></i> ${esc(phone)}</div>
-          ${profileHtml}
+          ${profileHtml}${visitChip}
         </div>`;
       } else {
         return `<div onclick="openPreFilledModal('${esc(type)}', '${esc(date)}', '${esc(shift)}', '${esc(deptName)}')" class="card-zoom bg-gradient-to-br from-red-50 to-rose-50 border border-rose-200 rounded-2xl p-3 flex flex-col items-center justify-center text-center relative min-h-[9rem] opacity-95">
@@ -4287,6 +4868,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         return d.y === p.year && p.months.includes(d.m);
       });
       renderAnalyticsBlock('monthly-dashboard-content', sumFiltered, { showTrend: true, trendKey: p.mode === 'month' ? 'day' : 'month', sheetHeaders: globalData.headers['สรุป'] || [] });
+      try { renderRoundingSummary(p); } catch (e) { console.warn('[rounding]', e); }
     }
 
     // ==========================================
@@ -5579,6 +6161,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       modal.classList.remove('hidden');
       modal.style.display = 'flex';
       setTimeout(() => { modal.classList.remove('opacity-0'); modalContent.classList.remove('scale-95'); }, 10);
+      try { renderVisitPanel(targetSheet, idx !== null ? globalData.tables[targetSheet][idx] : null, currentDept); } catch (e) { console.warn('[visit]', e); }
       setTimeout(() => { Object.keys(primaryHeaders).forEach(h => renderBadges(h)); }, 50);
     }
 
