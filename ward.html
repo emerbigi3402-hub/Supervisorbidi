@@ -144,6 +144,45 @@
     .dr-sub .dr-item small{margin-left:auto;font-size:.68rem;font-weight:700;opacity:.8}
     .dr-sub-t{font-size:.7rem;color:var(--muted);font-weight:700;margin:.4rem .5rem .1rem}
     .dr-foot{padding:.7rem 1rem;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+    /* ตัวกรองแดชบอร์ด */
+    .flt{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+    .flt-f{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;font-weight:700;color:#5B5444}
+    .msel{position:relative}
+    .msel-btn{display:flex;align-items:center;justify-content:space-between;gap:.4rem;text-align:left;font-weight:700;cursor:pointer}
+    .msel-btn i{color:var(--goldd);font-size:.8rem}
+    .msel-pop{position:absolute;z-index:30;top:calc(100% + 4px);right:0;width:min(86vw,300px);max-height:62vh;overflow-y:auto;background:#FFFDF8;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px -12px rgba(14,58,36,.45);padding:.5rem .6rem}
+    .msel-acts{display:flex;justify-content:space-between;padding:.1rem .2rem .4rem;border-bottom:1px solid var(--line2);margin-bottom:.2rem}
+    .msel-opt{display:flex;align-items:center;gap:.55rem;padding:.42rem .2rem;border-bottom:1px solid var(--line2);font-weight:600;font-size:.9rem;color:#2F3A32}
+    .msel-opt input{width:1.15rem;height:1.15rem;accent-color:var(--green)}
+    .msel-opt small{margin-left:auto}
+    .msel-opt.off{opacity:.4}
+    /* การ์ดสถิติแบบหน้าสุป */
+    .sc-wrap{padding:.9rem .85rem}
+    .sc-h{font-family:var(--head);font-size:1rem;color:var(--greend);margin:.9rem .1rem .5rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+    .sc-wrap .sc-h:first-child{margin-top:0}
+    .sc-h i{color:var(--goldd)} .sc-h small{font-family:'Sarabun';font-weight:500;color:var(--muted);font-size:.72rem}
+    .sc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+    @media(min-width:600px){.sc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    .sc-big,.sc-mini,.sc-o2{border-radius:16px;border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 14px -10px rgba(14,58,36,.45);cursor:pointer;transition:transform .15s}
+    .sc-big:active,.sc-mini:active,.sc-o2:active,.sc-bed:active{transform:scale(.97)}
+    .sc-big{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.75rem .8rem}
+    .sc-big p,.sc-mini p,.sc-o2 p{margin:0;font-size:.74rem;font-weight:700;color:#4A4636;line-height:1.25}
+    .sc-big b{display:block;font-family:var(--head);font-size:1.7rem;line-height:1.1;color:#1F2A24}
+    .sc-ico{width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.05rem;flex:none}
+    .sc-ico.s{width:2.1rem;height:2.1rem;font-size:.95rem;margin:0 auto .3rem;background:rgba(255,255,255,.6)!important}
+    .sc-mini,.sc-o2{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.65rem .45rem}
+    .sc-mini b{font-family:var(--head);font-size:1.35rem;line-height:1.15}
+    .sc-mini small{font-size:.64rem;font-weight:700;opacity:.8}
+    .sc-o2 .sc-ico{margin-bottom:.35rem} .sc-o2 b{font-family:var(--head);font-size:1.7rem;line-height:1.1}
+    .sc-bed{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:#fff;border:1px solid #E3DCC6;border-radius:14px;padding:.55rem .7rem;cursor:pointer}
+    .sc-bed span{font-size:.8rem;font-weight:700;color:#3B463E} .sc-bed b{font-family:var(--head);font-size:1.15rem;color:#165A37;background:#EEF5EA;border-radius:9px;padding:0 .5rem}
+    .c-green{background:linear-gradient(135deg,#E6F2E7,#CFE6D3)} .c-green .sc-ico{background:#2E8B57} .c-green b,.c-green .sc-ico.s{color:#1E6B3D}
+    .c-blue{background:linear-gradient(135deg,#E5EEFA,#CFDDF4)} .c-blue .sc-ico{background:#3B6FB6} .c-blue b,.c-blue .sc-ico.s{color:#1C4E91}
+    .c-gold{background:linear-gradient(135deg,#FFF5D6,#F6E2A2)} .c-gold .sc-ico{background:#C9A24A} .c-gold b,.c-gold .sc-ico.s{color:#7A5614}
+    .c-red{background:linear-gradient(135deg,#FCE7E5,#F6CCC7)} .c-red .sc-ico{background:#C2413A} .c-red b,.c-red .sc-ico.s{color:#9B2C25}
+    .c-orange{background:linear-gradient(135deg,#FDEBDC,#F8D3B4)} .c-orange .sc-ico{background:#D9792E} .c-orange b,.c-orange .sc-ico.s{color:#9A4E12}
+    .c-amber{background:linear-gradient(135deg,#FFF1D0,#F8DE9A)} .c-amber .sc-ico{background:#D49A1E} .c-amber b,.c-amber .sc-ico.s{color:#855A08}
+    .c-rose{background:linear-gradient(135deg,#FBE7EC,#F3CBD6)} .c-rose .sc-ico{background:#BF4B6B} .c-rose b,.c-rose .sc-ico.s{color:#8E2945}
     /* แดชบอร์ด */
     .seg{display:inline-flex;background:#F3EBD6;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
     .seg button{border:none;background:none;border-radius:999px;padding:.35rem .9rem;font-weight:800;font-size:.85rem;color:#6B6150}
@@ -1206,8 +1245,10 @@ async function renderDashDay() {
   if (S.tab !== 'dashDay' || ward !== S.ward) return;
   const groups = fieldGroups(type, ward), mk = mainValueKey(type);
   let filled = 0, sumMain = 0, nMain = 0, staffN = 0, signedN = 0;
+  const dayItems = [];
   const cards = shifts.map(sh => {
     const r = shiftRow(data, type, ward, S.dDate, sh), sig = signedOf(ward, S.dDate, sh);
+    if (r) dayItems.push({ row: r.row, date: S.dDate, shift: sh });
     if (sig) signedN++;
     const head = `<div class="row between wrap" style="gap:.4rem;margin-bottom:.45rem"><div class="row" style="gap:.4rem"><span class="sh ${SHIFT_CLS[sh]}" style="padding:.15rem .6rem;border-radius:10px;font-weight:800">${esc(sh)}</span>
       ${r ? (r.src === 'ward' ? '<span class="tag green">ตึกลง</span>' : '<span class="tag">สุปบันทึก</span>') : '<span class="tag gray">ยังไม่มีข้อมูล</span>'}
@@ -1242,69 +1283,108 @@ async function renderDashDay() {
           <input type="date" value="${beToIso(S.dDate)}" max="${beToIso(todayBE())}" onchange="if(this.value){S.dDate=isoToBe(this.value);renderDashDay()}"></label>
         <button class="dbtn" onclick="dashDayMove(1)" aria-label="วันถัดไป" ${S.dDate === todayBE() ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-right"></i></button>
       </div>
-      <div class="kpis" style="margin-top:.8rem">
-        <div class="kpi"><b>${filled}<small style="display:inline;font-size:.6em">/${shifts.length}</small></b><span>เวรที่มีข้อมูล</span></div>
-        <div class="kpi"><b>${nMain ? fmt(sumMain / nMain, 1) : '-'}</b><span>${type === 'IPD' ? 'ยอดผู้ป่วยเฉลี่ยต่อเวร' : 'ผู้รับบริการเฉลี่ยต่อเวร'}</span></div>
-        <div class="kpi"><b>${staffN}</b><span>บุคลากร (คน-เวร)</span></div>
-        <div class="kpi"><b>${signedN}</b><span>เวรที่สุปลงชื่อ</span></div>
-      </div>
-    </div>${cards}`;
+      <p class="tiny muted" style="margin:.6rem 0 0">ลงข้อมูลแล้ว ${filled}/${shifts.length} เวร • สุปลงชื่อ ${signedN} เวร • บุคลากร ${staffN} คน-เวร</p>
+    </div>${dayItems.length ? statCardsHtml(statsOf(dayItems, type, ward), type) : ''}<h3 class="sc-h" style="margin:.4rem .2rem .5rem"><i class="fa-solid fa-clock"></i> รายละเอียดแต่ละเวร</h3>${cards}`;
 }
 function dashDayMove(n) { let d = addDays(S.dDate, n); if (beNum(d) > beNum(todayBE())) d = todayBE(); S.dDate = d; renderDashDay(); }
 
 // ---------- แดชบอร์ดรายเดือน / ปีงบประมาณ / เลือกหลายเดือน ----------
 function curFY() { const t = bePart(todayBE()); return t.m >= 10 ? t.y + 1 : t.y; }
 function fyMonths(fy) { const out = []; for (let i = 0; i < 12; i++) { const m = (9 + i) % 12 + 1, y = m >= 10 ? fy - 1 : fy; out.push({ y, m }); } return out; }
+function yearMonths(y) { return Array.from({ length: 12 }, (_, i) => ({ y, m: i + 1 })); }
 function ymKey(o) { return o.y + '-' + o.m; }
 function ymNum(o) { return o.y * 100 + o.m; }
 function notFuture(o) { const t = bePart(todayBE()); return ymNum(o) <= t.y * 100 + t.m; }
-function recentMonths(n) { const t = bePart(todayBE()), out = []; let y = t.y, m = t.m; for (let i = 0; i < n; i++) { out.unshift({ y, m }); m--; if (m < 1) { m = 12; y--; } } return out; }
 function monthLabel(o, long) { return (long ? TH_MF : TH_M)[o.m - 1] + ' ' + (long ? o.y : String(o.y).slice(-2)); }
-function drState() {
-  if (!S.dr) { const t = bePart(todayBE()); S.dr = { mode: 'fy', fy: curFY(), months: [ymKey({ y: t.y, m: t.m })] }; }
-  return S.dr;
+
+// ---------- ตัวกรอง: ปี (ปี พ.ศ./ปีงบประมาณ ที่มีข้อมูลจริง) + เดือน (เลือกได้หลายเดือน) ----------
+// ไม่เลือกปีและเดือน = เดือนปัจจุบันของปีปัจจุบัน • เลือกปีแต่ไม่เลือกเดือน = ทุกเดือนของปีนั้น
+function drState() { if (!S.dr) S.dr = { year: '', months: [] }; return S.dr; }
+async function loadWardMonths(ward) {
+  S.wmonths = S.wmonths || {};
+  if (S.wmonths[ward]) return S.wmonths[ward];
+  const lk = 'ward:wm:' + S.uid + ':' + ward, cached = lsGet(lk, null);
+  if (cached && Date.now() - cached.at < 6 * 3600 * 1000) return (S.wmonths[ward] = cached.list);
+  try { const list = await api('wardMonths', { ward }); lsSet(lk, { at: Date.now(), list }); return (S.wmonths[ward] = list); }
+  catch (e) { return (S.wmonths[ward] = cached ? cached.list : []); }
+}
+function drYearOptions(ward) {
+  const t = bePart(todayBE()), have = (S.wmonths && S.wmonths[ward]) || [];
+  const ys = new Set([t.y]), fys = new Set([curFY()]);
+  have.forEach(k => { const [y, m] = k.split('-').map(Number); ys.add(y); fys.add(m >= 10 ? y + 1 : y); });
+  return { years: [...ys].sort((a, b) => b - a), fys: [...fys].sort((a, b) => b - a) };
+}
+function drMonthsOfYear() {
+  const d = drState(), t = bePart(todayBE());
+  if (!d.year) return yearMonths(t.y);
+  const [kind, v] = d.year.split(':'); return kind === 'fy' ? fyMonths(+v) : yearMonths(+v);
 }
 function drSelected() {
+  const d = drState(), t = bePart(todayBE());
+  if (!d.year && !d.months.length) return [{ y: t.y, m: t.m }];
+  const base = drMonthsOfYear().filter(notFuture);
+  const list = d.months.length ? base.filter(o => d.months.includes(ymKey(o))) : base;
+  return list.sort((a, b) => ymNum(a) - ymNum(b));
+}
+function drLabel() {
+  const d = drState(), sel = drSelected();
+  if (!d.year && !d.months.length) return 'เดือนปัจจุบัน (' + monthLabel(sel[0], true) + ')';
+  const yl = !d.year ? 'ปี ' + bePart(todayBE()).y : d.year.startsWith('fy:') ? 'ปีงบประมาณ ' + d.year.slice(3) : 'ปี ' + d.year.slice(2);
+  if (!d.months.length) return 'ทุกเดือนของ' + yl;
+  return sel.length === 1 ? monthLabel(sel[0], true) : sel.length + ' เดือน (' + sel.map(o => monthLabel(o)).join(', ') + ')';
+}
+function drFilterHtml(ward) {
+  const d = drState(), yo = drYearOptions(ward), have = new Set((S.wmonths && S.wmonths[ward]) || []);
+  const months = drMonthsOfYear();
+  const btnText = d.months.length ? (d.months.length === 1 ? monthLabel(months.find(o => ymKey(o) === d.months[0]) || { y: 0, m: 1 }, true) : 'เลือกไว้ ' + d.months.length + ' เดือน') : (d.year ? 'ทุกเดือน' : 'เดือนปัจจุบัน');
+  return `<div class="flt">
+      <label class="flt-f"><span>ปี</span>
+        <select class="ipt" onchange="drSetYear(this.value)">
+          <option value="" ${!d.year ? 'selected' : ''}>ปีปัจจุบัน (${bePart(todayBE()).y})</option>
+          <optgroup label="ปี พ.ศ. ที่มีข้อมูล">${yo.years.map(y => `<option value="y:${y}" ${d.year === 'y:' + y ? 'selected' : ''}>พ.ศ. ${y}</option>`).join('')}</optgroup>
+          <optgroup label="ปีงบประมาณ (ต.ค.–ก.ย.)">${yo.fys.map(f => `<option value="fy:${f}" ${d.year === 'fy:' + f ? 'selected' : ''}>ปีงบประมาณ ${f}</option>`).join('')}</optgroup>
+        </select></label>
+      <div class="flt-f"><span>เดือน (เลือกได้หลายเดือน)</span>
+        <div class="msel">
+          <button type="button" class="ipt msel-btn" onclick="drToggleMenu(event)">${esc(btnText)}<i class="fa-solid fa-chevron-down"></i></button>
+          <div class="msel-pop hidden" id="mselPop" onclick="event.stopPropagation()">
+            <div class="msel-acts"><button type="button" class="linkbtn" onclick="drPickAll(true)">เลือกทั้งหมด</button><button type="button" class="linkbtn" onclick="drPickAll(false)">ล้าง</button></div>
+            ${months.map(o => { const k = ymKey(o), fut = !notFuture(o); return `<label class="msel-opt ${fut ? 'off' : ''}"><input type="checkbox" value="${k}" ${d.months.includes(k) ? 'checked' : ''} ${fut ? 'disabled' : ''}>
+              <span>${esc(monthLabel(o, true))}</span>${have.has(k) ? '<small class="tag green">มีข้อมูล</small>' : '<small class="muted tiny">ไม่มีข้อมูล</small>'}</label>`; }).join('')}
+            <button type="button" class="btn btn-green btn-block" style="margin-top:.5rem;padding:.55rem" onclick="drApplyMonths()">ตกลง</button>
+          </div>
+        </div></div>
+    </div>
+    <p class="tiny muted" style="margin:.45rem 0 0"><i class="fa-regular fa-calendar"></i> กำลังแสดง: <b>${esc(drLabel())}</b></p>`;
+}
+function drSetYear(v) { const d = drState(); d.year = v; d.months = []; renderDashRange(); }
+function drToggleMenu(ev) {
+  ev.stopPropagation();
+  const pop = $('#mselPop'); if (!pop) return;
+  const open = pop.classList.contains('hidden');
+  pop.classList.toggle('hidden', !open);
+  if (open) setTimeout(() => document.addEventListener('click', drCloseMenu, { once: true }), 0);
+}
+function drCloseMenu() { const pop = $('#mselPop'); if (pop && !pop.classList.contains('hidden')) drApplyMonths(); }
+function drPickAll(on) { $$('#mselPop input[type=checkbox]').forEach(c => { if (!c.disabled) c.checked = on; }); }
+function drApplyMonths() {
+  const picked = $$('#mselPop input[type=checkbox]').filter(c => c.checked).map(c => c.value);
   const d = drState();
-  const list = d.mode === 'fy' ? fyMonths(d.fy) : d.months.map(k => { const [y, m] = k.split('-').map(Number); return { y, m }; });
-  return list.filter(notFuture).sort((a, b) => ymNum(a) - ymNum(b));
-}
-function drFilterHtml() {
-  const d = drState(), fy = curFY();
-  const fyBtns = [fy, fy - 1, fy - 2].map(f => `<button class="mchip ${d.mode === 'fy' && d.fy === f ? 'on' : ''}" style="padding:.4rem .7rem" onclick="drSetFY(${f})">ปีงบ ${f}</button>`).join('');
-  const months = recentMonths(24);
-  const byFy = {}; months.forEach(o => { const f = o.m >= 10 ? o.y + 1 : o.y; (byFy[f] = byFy[f] || []).push(o); });
-  const monthGrid = Object.keys(byFy).sort((a, b) => b - a).map(f => `<div class="dr-sub-t" style="margin:.5rem 0 .25rem">ปีงบประมาณ ${f}</div>
-    <div class="mgrid">${byFy[f].map(o => `<button class="mchip ${d.months.includes(ymKey(o)) ? 'on' : ''}" onclick="drToggleMonth('${ymKey(o)}')">${monthLabel(o)}</button>`).join('')}</div>`).join('');
-  const opts = months.slice().reverse().map(o => `<option value="${ymKey(o)}">${monthLabel(o, true)}</option>`).join('');
-  return `<div class="row between wrap" style="gap:.5rem"><div class="seg"><button class="${d.mode === 'fy' ? 'on' : ''}" onclick="drMode('fy')">ปีงบประมาณ</button><button class="${d.mode === 'months' ? 'on' : ''}" onclick="drMode('months')">เลือกเดือน</button></div></div>
-    ${d.mode === 'fy' ? `<div class="row wrap" style="gap:.4rem;margin-top:.7rem">${fyBtns}</div><p class="tiny muted" style="margin:.45rem 0 0">ปีงบประมาณ ${d.fy} = ต.ค. ${d.fy - 1} – ก.ย. ${d.fy} (แสดงถึงเดือนปัจจุบัน)</p>`
-      : `<div class="row wrap" style="gap:.4rem;margin-top:.7rem;align-items:center"><span class="small" style="font-weight:700">ช่วงเดือน</span>
-          <select class="ipt" id="drFrom" style="width:auto;padding:.4rem .5rem">${opts}</select><span class="small">ถึง</span><select class="ipt" id="drTo" style="width:auto;padding:.4rem .5rem">${opts}</select>
-          <button class="fchip" onclick="drRange()">เลือกช่วงนี้</button><button class="fchip" onclick="S.dr.months=[];renderDashRange(true)">ล้าง</button></div>
-        <p class="tiny muted" style="margin:.35rem 0 0">หรือแตะเลือกได้หลายเดือน (เลือกแล้ว ${d.months.length} เดือน)</p>${monthGrid}`}
-    <button class="btn btn-green btn-block" style="margin-top:.8rem" onclick="renderDashRange()"><i class="fa-solid fa-chart-column"></i> แสดงแดชบอร์ด</button>`;
-}
-function drMode(m) { drState().mode = m; renderDashRange(true); }
-function drSetFY(f) { const d = drState(); d.mode = 'fy'; d.fy = f; renderDashRange(); }
-function drToggleMonth(k) { const d = drState(); d.months = d.months.includes(k) ? d.months.filter(x => x !== k) : d.months.concat(k); renderDashRange(true); }
-function drRange() {
-  const a = $('#drFrom').value, b = $('#drTo').value; if (!a || !b) return;
-  const n = k => { const [y, m] = k.split('-').map(Number); return y * 100 + m; };
-  const lo = Math.min(n(a), n(b)), hi = Math.max(n(a), n(b));
-  drState().months = recentMonths(24).filter(o => ymNum(o) >= lo && ymNum(o) <= hi).map(ymKey);
-  renderDashRange();
+  if (!d.year && picked.length) d.year = 'y:' + bePart(todayBE()).y;
+  const same = JSON.stringify(picked) === JSON.stringify(d.months);
+  d.months = picked;
+  const pop = $('#mselPop'); if (pop) pop.classList.add('hidden');
+  if (!same) renderDashRange();
 }
 async function pool(items, size, fn) { let i = 0; const run = async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }; await Promise.all(Array.from({ length: Math.min(size, items.length) }, run)); }
-/** filterOnly = วาดเฉพาะตัวเลือกช่วงเวลา (ยังไม่โหลดข้อมูล) */
-async function renderDashRange(filterOnly) {
-  const ward = S.ward, type = typeOf(ward), shifts = shiftsOf(ward);
-  const sel = drSelected(), view = $('#view');
-  const head = `<div class="card"><div class="row between"><h2 style="margin:0"><i class="fa-solid fa-chart-column" style="color:var(--goldd)"></i> แดชบอร์ดตามช่วงเวลา</h2><div>${wardChipHtml()}</div></div>
-    <div style="margin-top:.75rem">${drFilterHtml()}</div><div id="drProg"></div></div>`;
-  if (filterOnly === true && S.drLast !== JSON.stringify([ward, sel.map(ymKey)])) { view.innerHTML = head + '<div id="drOut"></div>'; return; }
-  view.innerHTML = head + '<div id="drOut"></div>';
-  if (!sel.length) { $('#drOut').innerHTML = '<div class="card empty"><i class="fa-regular fa-calendar"></i>เลือกอย่างน้อย 1 เดือน</div>'; return; }
+async function renderDashRange() {
+  const ward = S.ward, type = typeOf(ward), shifts = shiftsOf(ward), view = $('#view');
+  const draw = () => `<div class="card" style="z-index:25"><div class="row between"><h2 style="margin:0"><i class="fa-solid fa-chart-column" style="color:var(--goldd)"></i> แดชบอร์ดรายเดือน / ปีงบประมาณ</h2><div>${wardChipHtml()}</div></div>
+    <div style="margin-top:.75rem" id="drFilter">${drFilterHtml(ward)}</div><div id="drProg"></div></div><div id="drOut"></div>`;
+  view.innerHTML = draw();
+  if (!(S.wmonths && S.wmonths[ward])) loadWardMonths(ward).then(() => { if (S.tab === 'dashRange' && S.ward === ward && $('#drFilter') && $('#mselPop') && $('#mselPop').classList.contains('hidden')) $('#drFilter').innerHTML = drFilterHtml(ward); });
+  const sel = drSelected();
+  if (!sel.length) { $('#drOut').innerHTML = '<div class="card empty"><i class="fa-regular fa-calendar"></i>ยังไม่มีเดือนที่เลือกได้ในช่วงนี้</div>'; return; }
   const prog = $('#drProg'); let done = 0;
   prog.innerHTML = `<div class="tiny muted" style="margin-top:.6rem">กำลังโหลดข้อมูล ${sel.length} เดือน...</div><div class="progress"><div style="width:0%"></div></div>`;
   const t = bePart(todayBE()), data = {};
@@ -1317,16 +1397,83 @@ async function renderDashRange(filterOnly) {
   } catch (e) { $('#drOut').innerHTML = `<div class="card"><div class="notice red"><i class="fa-solid fa-circle-exclamation"></i><div>${esc(e.message)}</div></div></div>`; return; }
   if (S.tab !== 'dashRange' || ward !== S.ward) return;
   prog.innerHTML = '';
-  S.drLast = JSON.stringify([ward, sel.map(ymKey)]);
   $('#drOut').innerHTML = drCompute(ward, type, shifts, sel, data);
 }
+
+// ---------- การ์ดสถิติแบบหน้าสุป (เฉพาะยอดของตึก) ----------
+const O2_KEYS = [
+  { k: 'On Respirator', re: /^on\s*respirator$/i, icon: 'fa-lungs-virus', c: 'red' },
+  { k: 'On HFNC', re: /^on\s*hfnc$/i, icon: 'fa-wind', c: 'orange' },
+  { k: 'Mask c bag', re: /^mask\s*c\s*bag$/i, icon: 'fa-mask-face', c: 'gold' },
+  { k: 'Cannular', re: /^cannul/i, icon: 'fa-circle-nodes', c: 'green' }
+];
+const DIS_STYLE = [[/pui/i, 'fa-lungs-virus', 'gold'], [/covid/i, 'fa-virus-covid', 'red'], [/hiv/i, 'fa-ribbon', 'rose'], [/tb/i, 'fa-lungs', 'blue'], [/dhf/i, 'fa-droplet', 'rose'],
+  [/^df$/i, 'fa-temperature-full', 'orange'], [/flu|influenza/i, 'fa-head-side-mask', 'green'], [/^ad$|diarr/i, 'fa-bowl-food', 'green'], [/rsv/i, 'fa-virus', 'blue'], [/monkeypox/i, 'fa-disease', 'gold'], [/.*/, 'fa-virus', 'gold']];
+/** รวมสถิติจากแถวของแต่ละเวร: items = [{ row, date, shift }] */
+function statsOf(items, type, ward) {
+  const heads = ((S.boot.headers || {})[type] || []).map(h => String(h).trim());
+  const nf = numFields(type, ward), mk = mainValueKey(type);
+  const diseaseF = type === 'IPD' ? nf.filter(h => IPD_SECTIONS[3].match(h)) : nf.filter(h => DIS_STYLE.slice(0, -1).some(d => d[0].test(h)));
+  const bedF = heads.filter(h => /ว่าง$/.test(h));
+  const helpF = heads.find(h => /ความช่วยเหลือในการเคลื่อนย้าย/.test(h));
+  const o2F = O2_KEYS.map(o => ({ ...o, h: heads.find(h => o.re.test(h)) })).filter(o => o.h);
+  const st = { n: items.length, pat: 0, nPat: 0, staff: { RN: 0, PN: 0, NA: 0, 'พนักงาน': 0 }, help: 0, o2: {}, beds: {}, dis: {}, det: {} };
+  const add = (key, it, v) => { if (!v) return; (st.det[key] = st.det[key] || []).push({ date: it.date, shift: it.shift, v }); };
+  items.forEach(it => {
+    const r = it.row;
+    if (String(r[mk] || '').trim() !== '') { const v = num(r[mk]); st.pat += v; st.nPat++; add('pat', it, v); }
+    staffOfRow(r).forEach(x => { if (st.staff[x.pos] !== undefined) { st.staff[x.pos]++; add('staff:' + x.pos, it, x.name); } });
+    if (helpF) { const v = num(r[helpF]); st.help += v; add('help', it, v); }
+    o2F.forEach(o => { const v = num(r[o.h]); st.o2[o.k] = (st.o2[o.k] || 0) + v; add('o2:' + o.k, it, v); });
+    bedF.forEach(h => { const v = num(r[h]); st.beds[h] = (st.beds[h] || 0) + v; add('bed:' + h, it, v); });
+    diseaseF.forEach(h => { const v = num(r[h]); st.dis[h] = (st.dis[h] || 0) + v; add('dis:' + h, it, v); });
+  });
+  st.o2F = o2F; st.bedF = bedF; st.diseaseF = diseaseF; st.hasHelp = !!helpF;
+  return st;
+}
+function statCardsHtml(st, type) {
+  S.statDet = st.det;
+  const o2Total = Object.values(st.o2).reduce((a, b) => a + b, 0);
+  const big = (title, val, icon, c, key) => `<div class="sc-big c-${c}" ${key ? `onclick="statDetail('${key}', '${esc(title)}')"` : ''}><div><p>${esc(title)}</p><b>${val}</b></div><span class="sc-ico"><i class="fa-solid ${icon}"></i></span></div>`;
+  const mini = (title, val, icon, c, key, sub) => `<div class="sc-mini c-${c}" onclick="statDetail('${key}', '${esc(title)}')"><span class="sc-ico s"><i class="fa-solid ${icon}"></i></span><p>${esc(title)}</p><b>${val}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+  const isIPD = type === 'IPD';
+  let html = `<h3 class="sc-h"><i class="fa-solid fa-chart-pie"></i> สรุปข้อมูลยอด${isIPD ? 'ผู้ป่วย' : 'ผู้รับบริการ'}</h3>
+    <div class="sc-grid">${big(isIPD ? 'ผู้ป่วยทั้งหมด (ราย-เวร)' : 'ผู้รับบริการทั้งหมด', fmt(st.pat), 'fa-bed-pulse', 'green', 'pat')}
+      ${big('จำนวนเวรที่บันทึก', fmt(st.n), 'fa-clipboard-list', 'blue')}
+      ${big(isIPD ? 'เฉลี่ยผู้ป่วย/เวร' : 'เฉลี่ยผู้รับบริการ/เวร', st.nPat ? fmt(st.pat / st.nPat, 1) : '-', 'fa-chart-line', 'gold')}
+      ${big('ผู้ป่วยใช้ O₂ รวม', fmt(o2Total), 'fa-lungs', 'red')}</div>
+    <h3 class="sc-h"><i class="fa-solid fa-users-gear"></i> อัตรากำลังและการช่วยเหลือ <small>(แตะการ์ดเพื่อดูรายละเอียด)</small></h3>
+    <div class="sc-grid">${mini('พยาบาล (RN)', fmt(st.staff.RN), 'fa-user-nurse', 'blue', 'staff:RN', 'คน-เวร')}${mini('PN', fmt(st.staff.PN), 'fa-user-doctor', 'green', 'staff:PN', 'คน-เวร')}
+      ${mini('NA', fmt(st.staff.NA), 'fa-hand-holding-medical', 'gold', 'staff:NA', 'คน-เวร')}${mini('พนักงาน', fmt(st.staff['พนักงาน']), 'fa-people-carry-box', 'orange', 'staff:พนักงาน', 'คน-เวร')}
+      ${st.hasHelp ? mini('ช่วยเคลื่อนย้าย', fmt(st.help), 'fa-hands-helping', 'amber', 'help', 'ราย-เวร') : ''}</div>`;
+  if (st.bedF.length) html += `<h3 class="sc-h"><i class="fa-solid fa-bed"></i> สถิติเตียงว่าง <span class="tag gold">รวม ${fmt(Object.values(st.beds).reduce((a, b) => a + b, 0))}</span></h3>
+    <div class="sc-grid">${st.bedF.map(h => `<div class="sc-bed" onclick="statDetail('bed:${esc(h)}', '${esc(h)}')"><span>${esc(h.replace(/\s*ว่าง$/, ''))}</span><b>${fmt(st.beds[h] || 0)}</b></div>`).join('')}</div>`;
+  if (st.diseaseF.length) html += `<h3 class="sc-h"><i class="fa-solid fa-virus"></i> สถิติโรคเฝ้าระวัง</h3>
+    <div class="sc-grid">${st.diseaseF.map(h => { const ds = DIS_STYLE.find(d => d[0].test(h)); return mini(h, fmt(st.dis[h] || 0), ds[1], ds[2], 'dis:' + h); }).join('')}</div>`;
+  if (st.o2F.length) html += `<h3 class="sc-h"><i class="fa-solid fa-lungs"></i> สรุปการใช้ออกซิเจน (สำรองเหตุฉุกเฉิน)</h3>
+    <div class="sc-grid">${st.o2F.map(o => `<div class="sc-o2 c-${o.c}" onclick="statDetail('o2:${o.k}', '${esc(o.k)}')"><span class="sc-ico"><i class="fa-solid ${o.icon}"></i></span><p>${esc(o.k)}</p><b>${fmt(st.o2[o.k] || 0)}</b></div>`).join('')}</div>`;
+  return `<div class="card sc-wrap">${html}</div>`;
+}
+function statDetail(key, title) {
+  const list = (S.statDet || {})[key] || [];
+  const rows = list.slice().sort((a, b) => (beNum(a.date) - beNum(b.date)) || (['เวรเช้า', 'เวรบ่าย', 'เวรดึก'].indexOf(a.shift) - ['เวรเช้า', 'เวรบ่าย', 'เวรดึก'].indexOf(b.shift)));
+  const isName = key.startsWith('staff:');
+  let body;
+  if (isName) {
+    const byDay = {}; rows.forEach(r => { const k = r.date + '|' + r.shift; (byDay[k] = byDay[k] || { date: r.date, shift: r.shift, names: [] }).names.push(r.v); });
+    body = Object.values(byDay).map(x => `<tr><td>${esc(thDate(x.date))}</td><td>${esc(SHIFT_SHORT[x.shift] || x.shift)}</td><td style="text-align:left">${esc(x.names.join(', '))}</td></tr>`).join('');
+  } else body = rows.map(r => `<tr><td>${esc(thDate(r.date))}</td><td>${esc(SHIFT_SHORT[r.shift] || r.shift)}</td><td><b>${fmt(r.v)}</b></td></tr>`).join('');
+  swal({ title: esc(title), width: 'min(96vw,560px)', confirmButtonText: 'ปิด',
+    html: rows.length ? `<table class="tbl" style="font-size:.9rem"><thead><tr><th style="text-align:left">วันที่</th><th>เวร</th><th>${isName ? 'รายชื่อ' : 'จำนวน'}</th></tr></thead><tbody>${body}</tbody></table>` : '<p class="muted">ไม่มีข้อมูลในช่วงที่เลือก</p>' });
+}
+
 function drCompute(ward, type, shifts, sel, data) {
   const t = bePart(todayBE()), mk = mainValueKey(type), groups = fieldGroups(type, ward);
   const allF = [].concat(...groups.map(g => g.fields));
   const fs = {}; allF.forEach(h => { fs[h] = { sum: 0, max: 0, n: 0 }; });
   const perShift = {}; shifts.forEach(s => { perShift[s] = { n: 0, main: 0, nMain: 0, RN: 0, PN: 0, NA: 0, 'พนักงาน': 0 }; });
-  const perMonth = [], people = {};
-  let slots = 0, filled = 0, fromWard = 0, fromSup = 0, sumMain = 0, nMain = 0, maxMain = 0, sumRN = 0, sumMainRN = 0, signed = 0, reqPend = 0, reqOk = 0;
+  const perMonth = [], people = {}, items = [];
+  let slots = 0, filled = 0, fromWard = 0, fromSup = 0, sumMain = 0, nMain = 0, maxMain = 0, sumRN = 0, sumMainRN = 0, signed = 0;
   sel.forEach(o => {
     const d = data[ymKey(o)] || EMPTY_MONTH();
     const last = (o.y === t.y && o.m === t.m) ? t.d : new Date(Date.UTC(o.y - 543, o.m, 0)).getUTCDate();
@@ -1338,11 +1485,11 @@ function drCompute(ward, type, shifts, sel, data) {
         const r = shiftRow(d, type, ward, be, sh); if (!r) return;
         filled++; mFilled++; (r.src === 'ward' ? fromWard++ : fromSup++);
         const row = r.row, ps = perShift[sh]; ps.n++;
+        items.push({ row, date: be, shift: sh });
         if (String(row[mk] || '').trim() !== '') { const v = num(row[mk]); sumMain += v; nMain++; mSum += v; mN++; maxMain = Math.max(maxMain, v); ps.main += v; ps.nMain++; }
         allF.forEach(h => { const v = num(row[h]); if (v) { fs[h].sum += v; fs[h].n++; fs[h].max = Math.max(fs[h].max, v); } });
-        const st = staffOfRow(row);
         let rn = 0;
-        st.forEach(x => {
+        staffOfRow(row).forEach(x => {
           if (ps[x.pos] !== undefined) ps[x.pos]++;
           if (x.pos === 'RN') rn++;
           const pr = people[x.name] = people[x.name] || { name: x.name, pos: x.pos, total: 0, by: {} };
@@ -1352,30 +1499,22 @@ function drCompute(ward, type, shifts, sel, data) {
       });
     }
     signed += (d.visits || []).filter(v => wardKey(v['หน่วยงาน']) === wardKey(ward) && String(v['ลายเซ็นสุป'] || '').trim()).length;
-    (d.requests || []).forEach(r => { if (r['สถานะ'] === 'รอยืนยัน') reqPend++; else if (r['สถานะ'] === 'ยืนยันแล้ว') reqOk++; });
     perMonth.push({ o, slots: mSlots, filled: mFilled, avg: mN ? mSum / mN : 0, sum: mSum });
   });
-  const isIPD = type === 'IPD';
-  const pct = slots ? Math.round(filled / slots * 100) : 0;
-  const kpis = `<div class="kpis">
+  const isIPD = type === 'IPD', pct = slots ? Math.round(filled / slots * 100) : 0;
+  const head = `<div class="card"><div class="kpis">
     <div class="kpi"><b>${pct}%</b><span>เวรที่มีข้อมูล</span><small>${filled}/${slots} เวร (ตึกลง ${fromWard} • สุป ${fromSup})</small></div>
-    ${isIPD ? `<div class="kpi"><b>${nMain ? fmt(sumMain / nMain, 1) : '-'}</b><span>ยอดผู้ป่วยเฉลี่ยต่อเวร</span><small>สูงสุด ${fmt(maxMain)} ราย</small></div>
-      <div class="kpi"><b>${sumRN ? fmt(sumMainRN / sumRN, 1) + ' : 1' : '-'}</b><span>ผู้ป่วยต่อ RN 1 คน</span><small>เฉลี่ยทุกเวรที่ระบุ RN</small></div>`
-      : `<div class="kpi"><b>${fmt(sumMain)}</b><span>ผู้รับบริการรวม</span><small>เฉลี่ย ${nMain ? fmt(sumMain / nMain, 1) : '-'} ต่อเวร</small></div>
-      <div class="kpi"><b>${Object.keys(people).length}</b><span>บุคลากรที่ขึ้นเวร</span><small>คน</small></div>`}
-    <div class="kpi"><b>${signed}</b><span>สุปเยี่ยม+ลงชื่อ</span><small>${reqPend ? `รอยืนยันแก้ไข ${reqPend}` : reqOk ? `แก้ไขที่ยืนยันแล้ว ${reqOk}` : 'ครั้ง'}</small></div></div>`;
+    <div class="kpi"><b>${isIPD ? fmt(maxMain) : (nMain ? fmt(sumMain / nMain, 1) : '-')}</b><span>${isIPD ? 'ยอดผู้ป่วยสูงสุดต่อเวร' : 'ผู้รับบริการเฉลี่ยต่อเวร'}</span></div>
+    <div class="kpi"><b>${isIPD ? (sumRN ? fmt(sumMainRN / sumRN, 1) + ' : 1' : '-') : Object.keys(people).length}</b><span>${isIPD ? 'ผู้ป่วยต่อ RN 1 คน' : 'บุคลากรที่ขึ้นเวร (คน)'}</span></div>
+    <div class="kpi"><b>${signed}</b><span>สุปเยี่ยม+ลงชื่อ</span><small>ครั้ง</small></div></div></div>`;
   const maxBar = Math.max(1, ...perMonth.map(x => isIPD ? x.avg : x.sum));
-  const monthBars = `<div class="card"><h3><i class="fa-solid fa-calendar-days" style="color:var(--goldd)"></i> ${isIPD ? 'ยอดผู้ป่วยเฉลี่ยต่อเวร รายเดือน' : 'ผู้รับบริการรวม รายเดือน'}</h3>
+  const monthBars = perMonth.length > 1 ? `<div class="card"><h3><i class="fa-solid fa-calendar-days" style="color:var(--goldd)"></i> ${isIPD ? 'ยอดผู้ป่วยเฉลี่ยต่อเวร รายเดือน' : 'ผู้รับบริการรวม รายเดือน'}</h3>
     <div class="bars">${perMonth.map(x => { const v = isIPD ? x.avg : x.sum; return `<div class="bar-row"><span>${monthLabel(x.o)}</span><div class="track"><div class="fill" style="width:${v / maxBar * 100}%"></div></div><span class="v">${x.filled ? fmt(v, isIPD ? 1 : 0) : '-'}</span></div>
-      <div class="tiny muted" style="margin:-.2rem 0 .2rem 5.1rem">ลงข้อมูล ${x.filled}/${x.slots} เวร</div>`; }).join('')}</div></div>`;
+      <div class="tiny muted" style="margin:-.2rem 0 .2rem 5.1rem">ลงข้อมูล ${x.filled}/${x.slots} เวร</div>`; }).join('')}</div></div>` : '';
   const shiftTbl = `<div class="card"><h3><i class="fa-solid fa-clock" style="color:var(--goldd)"></i> แยกตามเวร</h3><table class="tbl"><thead><tr><th>เวร</th><th>มีข้อมูล</th><th>${isIPD ? 'ผู้ป่วยเฉลี่ย' : 'ผู้รับบริการเฉลี่ย'}</th><th>RN</th><th>PN</th><th>NA</th><th>พนักงาน</th></tr></thead><tbody>
     ${shifts.map(sh => { const p = perShift[sh], a = k => p.n ? fmt(p[k] / p.n, 1) : '-'; return `<tr><td>${esc(sh)}</td><td>${p.n}</td><td>${p.nMain ? fmt(p.main / p.nMain, 1) : '-'}</td><td>${a('RN')}</td><td>${a('PN')}</td><td>${a('NA')}</td><td>${a('พนักงาน')}</td></tr>`; }).join('')}
     </tbody></table><p class="tiny muted" style="margin:.4rem 0 0">RN / PN / NA / พนักงาน = จำนวนคนเฉลี่ยต่อเวร</p></div>`;
-  const fieldCards = groups.map(g => {
-    const rows = g.fields.filter(h => h !== mk && fs[h].n).map(h => `<tr><td>${esc(h)}</td><td>${fmt(fs[h].sum / filled || 0, 1)}</td><td>${fmt(fs[h].max)}</td><td>${fmt(fs[h].n)}</td></tr>`).join('');
-    return rows ? `<div class="card"><h3 style="color:${g.color}"><i class="fa-solid ${g.icon}"></i> ${esc(g.title)}</h3><table class="tbl"><thead><tr><th>รายการ</th><th>เฉลี่ย/เวร</th><th>สูงสุด</th><th>จำนวนเวรที่มี</th></tr></thead><tbody>${rows}</tbody></table></div>` : '';
-  }).join('');
-  return kpis.replace('<div class="kpis">', '<div class="card"><div class="kpis">') + '</div>' + monthBars + shiftTbl + fieldCards + drStaffHtml(ward, people, shifts);
+  return statCardsHtml(statsOf(items, type, ward), type) + head + monthBars + shiftTbl + drStaffHtml(ward, people, shifts);
 }
 /** รายชื่อบุคลากรของตึก แยกตามตำแหน่ง พร้อมจำนวนเวรที่ขึ้นในช่วงที่เลือก */
 function drStaffHtml(ward, people, shifts) {
