@@ -1119,6 +1119,25 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   .visit-chip{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#0E3A24;padding:2px 8px;border-radius:999px;
     background:linear-gradient(135deg,#FFF2C6,#E9C874);box-shadow:0 0 0 1px rgba(201,162,74,.55),0 0 10px rgba(201,162,74,.35);}
   html.gen-x .visit-chip{font-size:12.5px;}
+  @keyframes wrBlink{0%,100%{box-shadow:0 0 0 0 rgba(201,162,74,0),0 8px 18px -10px rgba(14,58,36,.35)}50%{box-shadow:0 0 0 4px rgba(232,170,40,.75),0 0 22px 4px rgba(232,170,40,.55)}}
+  @keyframes wrPulse{0%,100%{opacity:1}50%{opacity:.55}}
+  .card-zoom:has(.wr-chip){animation:wrBlink 1.1s ease-in-out infinite;border-color:#E3B341 !important;}
+  .wr-chip{margin-top:6px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;cursor:pointer;border:1px solid #D99A1E;color:#5E3B00;background:linear-gradient(145deg,#FFE7A0,#F2C14E);animation:wrPulse 1.1s ease-in-out infinite;}
+  .wr-banner{border-radius:16px;margin-bottom:14px;padding:10px 12px;background:linear-gradient(135deg,#FFF6DA,#FFE9B0);border:1px solid #E9C979;}
+  .wr-banner-h{font-weight:800;color:#6A4B10;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .wr-banner-h i{animation:wrPulse 1.1s ease-in-out infinite;color:#C98A10}
+  .wr-banner-h small{font-weight:600;color:#8A6A2A;font-size:.75rem}
+  .wr-banner-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .wr-banner-list button{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:12px;background:#fff;border:1px solid #E9C979;font-size:.8rem;cursor:pointer;color:#3B2A08}
+  .wr-banner-list button span{color:#8A6A2A;font-size:.72rem}
+  .wr-review{text-align:left;font-size:.9rem}
+  .wr-review .wr-meta{color:#4A4636;margin-bottom:8px}
+  .wr-review .wr-reason{background:#FFF6DA;border:1px solid #F1D68A;border-radius:10px;padding:8px 10px;margin-bottom:10px;color:#5E430B}
+  .wr-review table{width:100%;border-collapse:collapse;font-size:.85rem}
+  .wr-review th{text-align:left;font-size:.75rem;color:#7A6A48;border-bottom:1px solid #EADFC3;padding:4px 6px}
+  .wr-review td{border-bottom:1px solid #F3ECD9;padding:5px 6px;vertical-align:top}
+  .wr-review td.old{color:#9A3B3B;text-decoration:line-through}
+  .wr-review td.new{color:#165A37;font-weight:800}
   .ward-pull{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-radius:14px;padding:10px 12px;font-size:.85rem;color:#6B6150;background:rgba(255,255,255,.7);border:1px dashed #E6D6AE;}
   .ward-pull.has{background:linear-gradient(135deg,rgba(31,107,67,.07),rgba(201,162,74,.12));border:1px solid rgba(31,107,67,.35);color:#1F2A24;}
   .ward-pull b{display:block;color:#165A37;font-size:.95rem;} .ward-pull small{display:block;color:#7A6A48;font-size:.75rem;}
@@ -2070,6 +2089,69 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       box.classList.remove('hidden');
     }
 
+    // ---------- คำขอแก้ไขข้อมูลของตึก: ตึกแก้เวรที่สุปลงชื่อแล้วต้องให้สุปหรือแอดมินยืนยัน ----------
+    const WARD_REQS = { list: [], at: 0, loading: false };
+    function reqWardKey(s) { return String(s || '').replace(/^ตึก\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+    function reqIdParts(id) {
+      const t = String(id || ''), m = t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/), sh = (t.match(/(เวร\S+)$/) || [])[1] || '';
+      if (!m) return null; let y = +m[3]; if (y < 2400) y += 543;
+      return { n: y * 10000 + (+m[2]) * 100 + (+m[1]), shift: sh };
+    }
+    function reqSameShift(a, b) { const x = reqIdParts(a), y = reqIdParts(b); return !!(x && y && x.n === y.n && x.shift === y.shift); }
+    function pendingReqFor(id, dept) { return WARD_REQS.list.find(r => r['สถานะ'] === 'รอยืนยัน' && reqWardKey(r['หน่วยงาน']) === reqWardKey(dept) && reqSameShift(r['ID เวร'], id)) || null; }
+    function wardReqChipHtml(id, dept) {
+      const r = pendingReqFor(id, dept); if (!r) return '';
+      return `<button type="button" class="wr-chip" onclick="event.stopPropagation(); reviewWardReq('${esc(r['รหัสคำขอ'])}')"><i class="fa-solid fa-bell"></i> ขอแก้ไขข้อมูล</button>`;
+    }
+    async function loadWardReqs(force) {
+      if (!canAssess() || WARD_REQS.loading) return;
+      if (!force && Date.now() - WARD_REQS.at < 60000) return;
+      WARD_REQS.loading = true;
+      const before = JSON.stringify(WARD_REQS.list.map(r => r['รหัสคำขอ']));
+      try { const res = await apiCallRaw('wardEditRequests', [{}]); WARD_REQS.list = Array.isArray(res) ? res : []; WARD_REQS.at = Date.now(); }
+      catch (e) { WARD_REQS.at = Date.now(); }
+      finally { WARD_REQS.loading = false; }
+      if (currentSheet === 'DailyRecord' && JSON.stringify(WARD_REQS.list.map(r => r['รหัสคำขอ'])) !== before) showDailyRecord();
+    }
+    function renderWardReqBanner(container) {
+      const list = WARD_REQS.list.filter(r => r['สถานะ'] === 'รอยืนยัน');
+      if (!list.length || !container) return;
+      const box = document.createElement('div');
+      box.className = 'wr-banner';
+      box.innerHTML = `<div class="wr-banner-h"><i class="fa-solid fa-bell"></i> คำขอแก้ไขข้อมูลจากตึก ${list.length} รายการ <small>ตึกขอแก้เวรที่สุปลงชื่อรับรองแล้ว • แตะเพื่อพิจารณา</small></div>
+        <div class="wr-banner-list">${list.map(r => `<button type="button" onclick="reviewWardReq('${esc(r['รหัสคำขอ'])}')"><b>${esc(r['หน่วยงาน'])}</b> ${esc(r['วันที่'])} ${esc(r['เวร'])}<span>${esc(r['ผู้ขอ'])}</span></button>`).join('')}</div>`;
+      container.insertBefore(box, container.firstChild);
+    }
+    async function reviewWardReq(id) {
+      const r = WARD_REQS.list.find(x => x['รหัสคำขอ'] === id); if (!r) return;
+      const ch = r.changes || {};
+      const rows = Object.keys(ch).map(h => `<tr><td>${esc(h)}</td><td class="old">${esc(ch[h][0] || '-')}</td><td class="new">${esc(ch[h][1] || '-')}</td></tr>`).join('');
+      const res = await Swal.fire({
+        title: 'คำขอแก้ไขข้อมูล',
+        html: `<div class="wr-review"><div class="wr-meta"><b>ตึก ${esc(r['หน่วยงาน'])}</b> • ${esc(r['วันที่'])} ${esc(r['เวร'])}<br>ผู้ขอ ${esc(r['ผู้ขอ'])} • ${esc(r['ขอเมื่อ'])}</div>
+          <div class="wr-reason"><i class="fa-solid fa-comment-dots"></i> ${esc(r['เหตุผล'])}</div>
+          <table><thead><tr><th>รายการ</th><th>เดิม</th><th>ขอแก้เป็น</th></tr></thead><tbody>${rows}</tbody></table></div>`,
+        showDenyButton: true, showCancelButton: true, confirmButtonText: 'ยืนยันการแก้ไข', denyButtonText: 'ไม่อนุมัติ', cancelButtonText: 'ปิด', width: 640
+      });
+      let approve = null, note = '';
+      if (res.isConfirmed) approve = true;
+      else if (res.isDenied) {
+        const n = await Swal.fire({ title: 'เหตุผลที่ไม่อนุมัติ', input: 'textarea', inputPlaceholder: 'ตึกจะเห็นข้อความนี้', showCancelButton: true, confirmButtonText: 'ส่ง', cancelButtonText: 'ยกเลิก',
+          inputValidator: v => !String(v || '').trim() && 'กรุณาระบุเหตุผล' });
+        if (!n.isConfirmed) return;
+        approve = false; note = String(n.value || '').trim();
+      }
+      if (approve === null) return;
+      Swal.fire({ title: 'กำลังบันทึก...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        await apiCallRaw('wardEditDecide', [{ id, approve, note }]);
+        WARD_REQS.list = WARD_REQS.list.filter(x => x['รหัสคำขอ'] !== id);
+        if (currentSheet === 'DailyRecord') showDailyRecord();
+        Swal.fire({ icon: 'success', title: approve ? 'ยืนยันการแก้ไขแล้ว' : 'ไม่อนุมัติคำขอแล้ว',
+          text: approve ? 'ข้อมูลของตึกอัปเดตแล้ว — ถ้าต้องการให้ใบของสุปตรงกัน เปิดการ์ดตึกแล้วกด "ดึงข้อมูลที่ตึกลง"' : 'ตึกจะเห็นเหตุผลในหน้าบันทึกข้อมูลของตึก' });
+      } catch (e) { Swal.fire({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message }); }
+    }
+
     // ---------- ดึงข้อมูลที่ตึกลงไว้ (ชีต IPD_ตึก / OPD_ตึก) มาเติมในฟอร์มของสุป ----------
     let WARD_PULL = null;
     async function renderWardPull(sheet, rec, dept) {
@@ -2704,7 +2786,10 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       adminSetWardMode:   { method: 'POST', args: ['data'] },
       adminSaveSettings:  { method: 'POST', args: ['data'] },
       // ระบบตึกกรอกเอง: สุปดึงข้อมูลที่ตึกลงไว้
-      wardEntryGet:       { method: 'POST', args: ['data'] }
+      wardEntryGet:       { method: 'POST', args: ['data'] },
+      // คำขอแก้ไขข้อมูลของตึก (เวรที่สุปลงชื่อแล้ว)
+      wardEditRequests:   { method: 'POST', args: ['data'] },
+      wardEditDecide:     { method: 'POST', args: ['data'] }
     };
 
     // เส้นทางหลัก: โหลด/บันทึก/ลบ/อัปโหลด ผ่านระบบจำข้อมูลในเครื่อง (ใช้งานได้แม้สัญญาณไม่ดี)
@@ -4702,6 +4787,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         </div>
         ${buildAIChatPanel(date)}` : ''}`;
       container.innerHTML = html;
+      try { renderWardReqBanner(container); loadWardReqs(); } catch (e) { console.warn('[ward-req]', e); }
     }
 
 
@@ -4988,7 +5074,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       }
 
       let statLine = `RN: ${rnCount} | NA: ${naCount} | PT: ${patCount}`;
-      let visitChip = (record ? visitChipHtml(String(record['ID'] || currentId).trim(), deptName) : '') + modeChipHtml(deptName);
+      let visitChip = (record ? visitChipHtml(String(record['ID'] || currentId).trim(), deptName) : '') + modeChipHtml(deptName) + wardReqChipHtml(currentId, deptName);
 
       if (isReallyFilled) {
         return `<div onclick="openModal(${idx}, '${esc(type)}', '${esc(deptName)}')" class="card-zoom bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-300 rounded-2xl p-3 flex flex-col items-center justify-center text-center relative min-h-[9rem]">
@@ -5012,7 +5098,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           <h4 class="font-bold text-rose-700 text-sm leading-tight mt-1 line-clamp-2">${esc(deptName)}</h4>
           <div class="text-[10px] text-rose-800 bg-white/70 mt-1 px-1 py-1 rounded font-semibold w-full text-center shadow-sm">ยังไม่ลงข้อมูล</div>
           <div class="text-xs text-rose-500 mt-2 bg-rose-100 px-2 py-0.5 rounded-full"><i class="fa-solid fa-phone"></i> ${esc(phone)}</div>
-          ${profileHtml}${modeChipHtml(deptName)}
+          ${profileHtml}${modeChipHtml(deptName)}${wardReqChipHtml(currentId, deptName)}
         </div>`;
       }
     }
