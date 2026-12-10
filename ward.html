@@ -17,7 +17,7 @@
       --gold:#C9A24A; --goldl:#F1D68A; --goldxl:#FFF2C6; --goldd:#9A7023;
       --line:#E6D6AE; --line2:#F0E7D2; --ink:#1F2A24; --muted:#6B7568; --red:#B4232A;
       --head:'Taviraj','Sarabun',serif; --ease:cubic-bezier(.2,.7,.2,1);
-      --tabh:64px; --safe-b:env(safe-area-inset-bottom,0px);
+      --tabh:0px; --safe-b:env(safe-area-inset-bottom,0px);
     }
     html{font-size:16px} html.gen-x{font-size:18.5px}
     *{box-sizing:border-box}
@@ -118,15 +118,73 @@
     .savebar{position:fixed;left:0;right:0;bottom:calc(var(--tabh) + var(--safe-b));z-index:35;padding:.5rem .8rem;background:#FFFDF8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -10px 22px -16px rgba(14,58,36,.45)}
     .savebar .inner{max-width:760px;margin:0 auto;display:flex;gap:.5rem;align-items:center}
     .savebar .meta{flex:1;min-width:0;font-size:.76rem;color:var(--muted);line-height:1.3}
-    /* แท็บล่าง */
-    .tabs{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#FFFDF8;border-top:2px solid var(--goldl);padding-bottom:var(--safe-b);box-shadow:0 -6px 18px -10px rgba(14,58,36,.35)}
-    .tabs .inner{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--tabh)}
-    .tab{border:none;background:none;color:#7C8378;font-weight:700;font-size:.8rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;position:relative}
-    .tab i{font-size:1.15rem}
-    .tab.on{color:var(--green)}
-    .tab.on::before{content:'';position:absolute;top:-2px;left:28%;right:28%;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#C9A24A,#F1D68A,#C9A24A)}
-    .tab .badge{position:absolute;top:.45rem;right:calc(50% - 1.5rem);background:var(--gold);color:#0E3A24;font-size:.65rem;border-radius:999px;padding:0 .35rem;min-width:1.1rem;text-align:center}
-    /* ประวัติ */
+    /* เมนูด้านข้าง */
+    .menu-btn{position:relative}
+    .menu-btn .dot{position:absolute;top:.15rem;right:.1rem;width:.6rem;height:.6rem;border-radius:50%;background:#F1D68A;border:2px solid #0E3A24}
+    .drawer-bg{position:fixed;inset:0;background:rgba(10,30,20,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .22s}
+    .drawer-bg.show{opacity:1;pointer-events:auto}
+    .drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,330px);z-index:71;transform:translateX(-102%);transition:transform .26s var(--ease);
+      background:linear-gradient(180deg,#FFFDF7 0%,#FBF4E2 100%);border-right:2px solid var(--goldl);box-shadow:12px 0 30px -12px rgba(14,58,36,.45);display:flex;flex-direction:column;
+      padding-top:env(safe-area-inset-top,0px);padding-bottom:var(--safe-b)}
+    .drawer.show{transform:none}
+    .dr-head{display:flex;align-items:center;gap:.65rem;padding:.9rem 1rem .8rem;border-bottom:1px solid var(--line)}
+    .dr-head .brand-mark{width:2.1rem;height:2.1rem;font-size:.95rem}
+    .dr-head b{font-family:var(--head);color:var(--greend);font-size:1rem;display:block;line-height:1.2}
+    .dr-head small{color:var(--muted);font-size:.74rem}
+    .dr-body{flex:1;overflow-y:auto;padding:.55rem .6rem 1rem}
+    .dr-grp{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--goldd);margin:.85rem .55rem .3rem;display:flex;align-items:center;gap:.4rem}
+    .dr-grp::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--goldl),transparent)}
+    .dr-item{display:flex;align-items:center;gap:.65rem;width:100%;border:none;background:none;text-align:left;padding:.58rem .7rem;border-radius:12px;font-weight:700;color:#2F3A32;font-size:.95rem}
+    .dr-item i.lead{width:1.5rem;text-align:center;color:var(--green)}
+    .dr-item:active{background:rgba(201,162,74,.12)}
+    .dr-item.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);color:#FFF8E6;box-shadow:0 6px 14px -8px rgba(14,58,36,.7)}
+    .dr-item.on i.lead{color:#F1D68A}
+    .dr-sub{margin:.1rem 0 .2rem 1.6rem;border-left:2px solid var(--line);padding-left:.45rem}
+    .dr-sub .dr-item{font-size:.9rem;padding:.45rem .6rem}
+    .dr-sub .dr-item small{margin-left:auto;font-size:.68rem;font-weight:700;opacity:.8}
+    .dr-sub-t{font-size:.7rem;color:var(--muted);font-weight:700;margin:.4rem .5rem .1rem}
+    .dr-foot{padding:.7rem 1rem;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+    /* แดชบอร์ด */
+    .seg{display:inline-flex;background:#F3EBD6;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+    .seg button{border:none;background:none;border-radius:999px;padding:.35rem .9rem;font-weight:800;font-size:.85rem;color:#6B6150}
+    .seg button.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);color:#FFF8E6}
+    .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
+    @media(min-width:520px){.mgrid{grid-template-columns:repeat(6,1fr)}}
+    .mchip{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .2rem;font-weight:700;font-size:.8rem;color:#3B463E;text-align:center}
+    .mchip.on{background:linear-gradient(135deg,#1F6B43,#0E3A24);color:#FFF8E6;border-color:var(--gold)}
+    .mchip[disabled]{opacity:.35}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem}
+    @media(min-width:560px){.kpis{grid-template-columns:repeat(4,1fr)}}
+    .kpi{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.7rem .75rem;position:relative;overflow:hidden}
+    .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#C9A24A,#1F6B43)}
+    .kpi b{display:block;font-family:var(--head);font-size:1.55rem;color:var(--green);line-height:1.15}
+    .kpi span{font-size:.75rem;color:var(--muted);font-weight:700}
+    .kpi small{display:block;font-size:.7rem;color:#9A8F72}
+    .bars .bar-row{display:grid;grid-template-columns:4.6rem 1fr 3.4rem;align-items:center;gap:.5rem;margin:.3rem 0;font-size:.82rem}
+    .bars .track{height:.75rem;background:#F1EAD8;border-radius:999px;overflow:hidden}
+    .bars .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#1F6B43,#C9A24A)}
+    .bars .v{text-align:right;font-weight:800;color:var(--greend)}
+    .tbl{width:100%;border-collapse:collapse;font-size:.84rem}
+    .tbl th{font-size:.72rem;color:var(--muted);text-align:right;padding:.3rem .35rem;border-bottom:1px solid var(--line)}
+    .tbl th:first-child,.tbl td:first-child{text-align:left}
+    .tbl td{padding:.38rem .35rem;border-bottom:1px solid var(--line2);text-align:right;font-weight:700;color:#2F3A32}
+    .tbl td:first-child{font-weight:600}
+    .chips{display:flex;flex-wrap:wrap;gap:.3rem}
+    .mini{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;padding:.12rem .55rem;font-size:.76rem;font-weight:700;background:#F6F1E3;border:1px solid var(--line);color:#4A4636}
+    .mini b{color:var(--green)}
+    .shift-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:.75rem .8rem;margin-bottom:.6rem}
+    .shift-card .big{font-family:var(--head);font-size:2rem;font-weight:700;color:var(--green);line-height:1}
+    .staff-cnt{display:flex;align-items:center;gap:.55rem;padding:.42rem .1rem;border-bottom:1px solid var(--line2)}
+    .staff-cnt:last-child{border-bottom:none}
+    .staff-cnt .n{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--green);min-width:2.2rem;text-align:right}
+    .staff-cnt .zero{color:#C9BFA6}
+    .progress{height:.4rem;border-radius:999px;background:#F1EAD8;overflow:hidden;margin-top:.5rem}
+    .progress div{height:100%;background:linear-gradient(90deg,#1F6B43,#C9A24A);transition:width .2s}
+    .lockbar{border-radius:14px;padding:.65rem .8rem;margin-bottom:.7rem;background:linear-gradient(135deg,#FFF4D6,#FFE9B0);border:1px solid #E9C979;color:#5E430B;font-size:.88rem}
+    .lockbar b{color:#7A5614}
+    .req-list{margin:.35rem 0 0;padding-left:1.1rem;font-size:.82rem}
+    .btn-req{background:linear-gradient(145deg,#F6E2A2,#C9A24A);color:#0E3A24;border-color:#E3C673}
+    /* ประวัติ */    /* ประวัติ */
     .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
     .tile{border:1px solid var(--line);border-radius:14px;background:#fff;padding:.55rem .4rem;text-align:center}
     .tile b{display:block;font-family:var(--head);font-size:1.35rem;color:var(--green);line-height:1.2}
@@ -183,21 +241,18 @@
 <body>
   <header class="top" id="top">
     <div class="top-row">
-      <div class="brand-mark"><i class="fa-solid fa-hospital-user"></i></div>
-      <div class="brand-txt"><b>บันทึกข้อมูลตึก</b><small id="topSub">Smart Supervisor BIDI</small></div>
+      <button class="ico-btn menu-btn hidden" id="btnMenu" aria-label="เปิดเมนู" onclick="openDrawer()"><i class="fa-solid fa-bars"></i></button>
+      <div class="brand-mark" id="brandMark"><i class="fa-solid fa-hospital-user"></i></div>
+      <div class="brand-txt"><b id="topTitle">บันทึกข้อมูลตึก</b><small id="topSub">Smart Supervisor BIDI</small></div>
       <button class="ico-btn hidden" id="btnRefresh" aria-label="โหลดข้อมูลใหม่" onclick="refreshAll()"><i class="fa-solid fa-rotate"></i></button>
       <button class="avatar hidden" id="btnMe" aria-label="บัญชีของฉัน" onclick="openAccount()"></button>
     </div>
-    <div class="ward-switch hidden" id="wardSwitch"></div>
     <div class="net hidden" id="netBar"></div>
   </header>
   <main id="view"><div class="loader"><div><div class="spin"></div>กำลังเข้าสู่ระบบ...</div></div></main>
   <div class="savebar hidden" id="saveBar"><div class="inner"><div class="meta" id="saveMeta"></div><button class="btn btn-green" id="btnSave" onclick="saveEntry()"><i class="fa-solid fa-floppy-disk"></i> บันทึกยอดเวร</button></div></div>
-  <nav class="tabs hidden" id="tabs"><div class="inner">
-    <button class="tab" data-tab="entry" onclick="go('entry')"><i class="fa-solid fa-pen-to-square"></i>บันทึกยอดเวร</button>
-    <button class="tab" data-tab="history" onclick="go('history')"><i class="fa-solid fa-calendar-check"></i>ข้อมูลตึก</button>
-    <button class="tab" data-tab="staff" onclick="go('staff')"><i class="fa-solid fa-users"></i>บุคลากร</button>
-  </div></nav>
+  <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer" aria-label="เมนู"></aside>
   <div id="sheetHost"></div>
 
 <script>
@@ -400,8 +455,7 @@ function route() {
   if (!S.ward || !S.wards.includes(S.ward)) S.ward = S.wards.includes(saved) ? saved : S.wards[0];
   if (!S.date) S.date = todayBE();
   pickDefaultShift();
-  renderWardSwitch();
-  $('#tabs').classList.remove('hidden');
+  $('#btnMenu').classList.remove('hidden');
   go(S.tab || 'entry');
 }
 function pickDefaultShift() {
@@ -415,42 +469,84 @@ function pickDefaultShift() {
 function setNet() {
   const bar = $('#netBar'); const q = outbox().length;
   const off = navigator.onLine === false || S.offline;
-  if (!off && !q) { bar.classList.add('hidden'); updateTabBadge(); return; }
+  if (!off && !q) { bar.classList.add('hidden'); updateMenuDot(); return; }
   bar.classList.remove('hidden');
   bar.innerHTML = off
     ? `<i class="fa-solid fa-wifi"></i> ไม่มีสัญญาณ — บันทึกไว้ในเครื่องได้ จะส่งให้เองเมื่อมีสัญญาณ${q ? ` (ค้าง ${q} รายการ)` : ''}`
     : `<i class="fa-solid fa-cloud-arrow-up"></i> มีข้อมูลรอส่ง ${q} รายการ <button class="linkbtn" style="color:#FFF2C6" onclick="flushOutbox(true)">ส่งตอนนี้</button>`;
-  updateTabBadge();
+  updateMenuDot();
 }
-function updateTabBadge() {
-  const t = $('.tab[data-tab="entry"]'); if (!t) return;
-  const q = outbox().length; let b = t.querySelector('.badge');
-  if (!q) { if (b) b.remove(); return; }
-  if (!b) { b = document.createElement('span'); b.className = 'badge'; t.appendChild(b); }
-  b.textContent = q;
+function updateMenuDot() {
+  const b = $('#btnMenu'); if (!b) return;
+  let d = b.querySelector('.dot');
+  if (!outbox().length) { if (d) d.remove(); return; }
+  if (!d) { d = document.createElement('span'); d.className = 'dot'; b.appendChild(d); }
 }
-function renderWardSwitch() {
-  const box = $('#wardSwitch');
-  $('#topSub').textContent = (S.boot.user && S.boot.user.name ? S.boot.user.name + ' • ' : '') + 'Smart Supervisor BIDI';
-  if (S.wards.length < 2) { box.classList.add('hidden'); return; }
-  box.classList.remove('hidden');
-  box.innerHTML = S.wards.map(w => `<button class="ward-pill ${w === S.ward ? 'on' : ''}" onclick="setWard('${esc(w)}')">${esc(w)}</button>`).join('');
-  const on = box.querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+// ---------- หัวเรื่อง + เมนูด้านข้าง ----------
+const PAGES = {
+  entry: { label: 'ลงข้อมูลประจำวัน', icon: 'fa-pen-to-square' },
+  dashDay: { label: 'แดชบอร์ดรายวัน', icon: 'fa-chart-simple' },
+  dashRange: { label: 'แดชบอร์ดรายเดือน / ปีงบประมาณ', icon: 'fa-chart-column' },
+  history: { label: 'ประวัติการลงข้อมูล', icon: 'fa-calendar-check' },
+  staff: { label: 'รายชื่อบุคลากร', icon: 'fa-users' }
+};
+function wardTitle(w) { return /^\d+\/\d+$/.test(String(w || '').trim()) ? 'ตึก ' + w : String(w || ''); }
+function renderHeader() {
+  $('#topTitle').textContent = S.ward ? wardTitle(S.ward) : 'บันทึกข้อมูลตึก';
+  const pg = PAGES[S.tab];
+  $('#topSub').textContent = (pg ? pg.label : 'Smart Supervisor BIDI') + (S.boot && S.boot.user && S.boot.user.name ? ' • ' + S.boot.user.name : '');
+  renderDrawer();
 }
-function setWard(w) {
-  if (w === S.ward) return;
-  S.ward = w; lsSet('ward:sel:' + S.uid, w); S.photo = null;
-  pickDefaultShift(); renderWardSwitch(); go(S.tab);
+function renderDrawer() {
+  const dr = $('#drawer'); if (!dr || !S.boot) return;
+  const u = S.boot.user || {};
+  const item = (tab, extra) => `<button class="dr-item ${S.tab === tab ? 'on' : ''}" onclick="go('${tab}')"><i class="fa-solid ${PAGES[tab].icon} lead"></i>${PAGES[tab].label}${extra || ''}</button>`;
+  const wItem = (w) => { const d = deptOf(w); const tag = (d.supOnly || supOnly(w)) ? 'สุปบันทึก' : d.mode === 'x' ? 'Gen X' : (canEdit(w) ? '' : 'ดูอย่างเดียว');
+    return `<button class="dr-item ${S.tab === 'entry' && S.ward === w ? 'on' : ''}" onclick="pickWard('${esc(w)}')"><i class="fa-solid fa-hospital lead"></i>${esc(wardTitle(w))}${tag ? `<small>${tag}</small>` : ''}</button>`; };
+  let wardList;
+  if (S.wards.length > 8) {
+    const ipd = S.wards.filter(w => typeOf(w) === 'IPD'), opd = S.wards.filter(w => typeOf(w) === 'OPD');
+    wardList = (ipd.length ? `<div class="dr-sub-t">ผู้ป่วยใน (IPD)</div>${ipd.map(wItem).join('')}` : '') + (opd.length ? `<div class="dr-sub-t">ผู้ป่วยนอก (OPD)</div>${opd.map(wItem).join('')}` : '');
+  } else wardList = S.wards.map(wItem).join('');
+  const q = outbox().length, gx = document.documentElement.classList.contains('gen-x');
+  dr.innerHTML = `
+    <div class="dr-head"><div class="brand-mark"><i class="fa-solid fa-hospital-user"></i></div>
+      <div class="grow"><b>บันทึกข้อมูลตึก</b><small>${esc(u.name || (S.prof && S.prof.displayName) || '')}</small></div>
+      <button class="ico-btn" style="color:var(--green);border-color:var(--line)" onclick="closeDrawer()" aria-label="ปิดเมนู"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="dr-body">
+      <div class="dr-grp">บันทึกข้อมูล</div>
+      <button class="dr-item ${S.tab === 'entry' ? 'on' : ''}" onclick="go('entry')"><i class="fa-solid fa-pen-to-square lead"></i>ลงข้อมูลประจำวัน${q ? `<small style="margin-left:auto" class="tag gold">รอส่ง ${q}</small>` : ''}</button>
+      <div class="dr-sub">${wardList}</div>
+      <div class="dr-grp">แดชบอร์ด ${esc(wardTitle(S.ward))}</div>
+      ${item('dashDay')}${item('dashRange')}
+      <div class="dr-grp">ข้อมูลของตึก</div>
+      ${item('history')}${item('staff')}
+      <div class="dr-grp">ตั้งค่า</div>
+      <div class="row" style="gap:.4rem;padding:.2rem .6rem"><span class="small muted" style="font-weight:700">ตัวอักษร</span>
+        <button class="fchip ${gx ? '' : 'on'}" onclick="setFont('y', true)">Gen Y up</button><button class="fchip ${gx ? 'on' : ''}" onclick="setFont('x', true)">Gen X</button></div>
+      <button class="dr-item" onclick="closeDrawer();openAccount()"><i class="fa-solid fa-user-gear lead"></i>บัญชีของฉัน</button>
+    </div>
+    <div class="dr-foot">Smart Supervisor BIDI • หน้าบันทึกข้อมูลตึก</div>`;
 }
+function openDrawer() { renderDrawer(); $('#drawer').classList.add('show'); $('#drawerBg').classList.add('show'); }
+function closeDrawer() { $('#drawer').classList.remove('show'); $('#drawerBg').classList.remove('show'); }
+function pickWard(w) {
+  if (w !== S.ward) { S.ward = w; lsSet('ward:sel:' + S.uid, w); S.photo = null; pickDefaultShift(); }
+  go('entry');
+}
+function setWard(w) { pickWard(w); }
 function go(tab) {
   S.tab = tab;
-  $$('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+  closeDrawer();
   $('#saveBar').classList.add('hidden');
   $('#view').classList.remove('notabs');
+  renderHeader();
   window.scrollTo(0, 0);
   if (tab === 'entry') return renderEntry();
   if (tab === 'history') return renderHistory();
   if (tab === 'staff') return renderStaff();
+  if (tab === 'dashDay') return renderDashDay();
+  if (tab === 'dashRange') return renderDashRange();
 }
 async function refreshAll() {
   const b = $('#btnRefresh'); b.firstElementChild.classList.add('fa-spin');
@@ -459,7 +555,7 @@ async function refreshAll() {
 }
 
 // ================= หน้าจอพิเศษ =================
-function hideChrome() { $('#tabs').classList.add('hidden'); $('#saveBar').classList.add('hidden'); $('#wardSwitch').classList.add('hidden'); $('#view').classList.add('notabs'); }
+function hideChrome() { $('#btnMenu').classList.add('hidden'); closeDrawer(); $('#saveBar').classList.add('hidden'); $('#view').classList.add('notabs'); }
 function fatal(title, msg) {
   hideChrome();
   $('#view').innerHTML = `<div class="card hero"><div class="seal"><i class="fa-solid fa-triangle-exclamation"></i></div><h1>${esc(title)}</h1><p class="muted">${esc(msg || '')}</p>
@@ -544,18 +640,22 @@ async function submitRegister() {
 
 // ================= ข้อมูลรายเดือน =================
 function mKey(ward, y, m) { return ward + '|' + y + '|' + m; }
-async function loadMonth(ward, y, m, force) {
+const EMPTY_MONTH = () => ({ IPD: [], OPD: [], supIPD: [], supOPD: [], visits: [], requests: [] });
+async function loadMonth(ward, y, m, force, preferCache) {
   const k = mKey(ward, y, m);
   const hit = S.month[k];
   if (hit && !force && Date.now() - hit.at < 60000) return hit.data;
   const lk = 'ward:m:' + S.uid + ':' + k;
+  const cachedRaw = lsGet(lk, null);
+  const cached = cachedRaw && cachedRaw.__at ? cachedRaw.data : cachedRaw;
+  // เดือนที่ผ่านมาแล้ว (แดชบอร์ด): ใช้ข้อมูลที่เก็บในเครื่องได้ 6 ชั่วโมง เพื่อให้เปิดเร็ว
+  if (preferCache && !force && cachedRaw && cachedRaw.__at && Date.now() - cachedRaw.__at < 6 * 3600 * 1000) { S.month[k] = { data: cached, at: Date.now() }; return cached; }
   try {
     const data = await api('wardData', { wards: [ward], from: y * 10000 + m * 100 + 1, to: y * 10000 + m * 100 + 31 });
-    S.month[k] = { data, at: Date.now() }; lsSet(lk, data); S.offline = false;
+    S.month[k] = { data, at: Date.now() }; lsSet(lk, { __at: Date.now(), data }); S.offline = false;
     return data;
   } catch (e) {
-    const cached = lsGet(lk, null);
-    if (e.net) { S.offline = true; setNet(); if (cached) { S.month[k] = { data: cached, at: Date.now() - 50000 }; return cached; } return { IPD: [], OPD: [], supIPD: [], supOPD: [], visits: [] }; }
+    if (e.net) { S.offline = true; setNet(); if (cached) { S.month[k] = { data: cached, at: Date.now() - 50000 }; return cached; } return EMPTY_MONTH(); }
     throw e;
   }
 }
@@ -569,13 +669,21 @@ function visitsOf(ward, date, shift) {
   const mm = monthOf(date); if (!mm) return [];
   return (mm.data.visits || []).filter(v => wardKey(v['หน่วยงาน']) === wardKey(ward) && (sameShift(v['ID เวร'], date, shift) || (beNum(v['วันที่']) === beNum(date) && v['เวร'] === shift)));
 }
+// เวรที่สุปสแกน QR และลงชื่อแล้ว = ล็อก (ตึกแก้ได้ผ่านคำขอให้สุป/แอดมินยืนยัน)
+function signedOf(ward, date, shift) { return visitsOf(ward, date, shift).find(v => String(v['ลายเซ็นสุป'] || '').trim()) || null; }
+function reqsOf(ward, date, shift) {
+  const mm = monthOf(date); if (!mm) return [];
+  return (mm.data.requests || []).filter(r => wardKey(r['หน่วยงาน']) === wardKey(ward) && sameShift(r['ID เวร'] || (r['วันที่'] + r['เวร']), date, shift))
+    .sort((a, b) => String(b['ขอเมื่อ']).localeCompare(String(a['ขอเมื่อ'])));
+}
+function lockedFor(ward, date, shift) { return !isAdmin() && !!entryOf(ward, date, shift) && !!signedOf(ward, date, shift); }
 function putEntry(row) {
   const p = bePart(row['วันที่'] || row.ID); if (!p) return;
   const mm = S.month[mKey(S.ward, p.y, p.m)]; if (!mm) return;
   const arr = mm.data[row._type] = mm.data[row._type] || [];
   const i = arr.findIndex(r => String(r.ID) === String(row.ID) && wardKey(r['หน่วยงาน']) === wardKey(row['หน่วยงาน']));
   if (i > -1) arr[i] = row; else arr.push(row);
-  lsSet('ward:m:' + S.uid + ':' + mKey(S.ward, p.y, p.m), mm.data);
+  lsSet('ward:m:' + S.uid + ':' + mKey(S.ward, p.y, p.m), { __at: Date.now(), data: mm.data });
 }
 
 // ================= ข้อมูลรอส่ง (ไม่มีสัญญาณ) =================
@@ -682,13 +790,24 @@ async function renderEntry() {
   if (pend) notes += `<div class="notice gold"><i class="fa-solid fa-cloud-arrow-up"></i><div>เวรนี้บันทึกไว้ในเครื่องแล้ว กำลังรอส่งเข้าระบบ${pend.error ? ` — <b>ระบบไม่รับ:</b> ${esc(pend.error)}` : ''}${pend.photoDropped ? ' (รูปแนบเก็บในเครื่องไม่พอ กรุณาแนบใหม่เมื่อมีสัญญาณ)' : ''}</div></div>`;
   if (draft) notes += `<div class="notice gold"><i class="fa-solid fa-clock-rotate-left"></i><div>กู้คืนข้อมูลที่กรอกค้างไว้ (${esc(timeOf(draft.at) || '')}) <button class="linkbtn" onclick="discardDraft()">ล้างร่าง</button></div></div>`;
   if (sup) notes += `<div class="notice green"><i class="fa-solid fa-user-shield"></i><div>สุปบันทึกเวรนี้ของตึกแล้ว — ข้อมูลที่ตึกแก้หลังจากนี้ สุปกด "ดึงข้อมูลที่ตึกลง" เพื่ออัปเดตได้</div></div>`;
+  const signed = signedOf(ward, S.date, S.shift), locked = lockedFor(ward, S.date, S.shift);
+  const reqs = reqsOf(ward, S.date, S.shift), pendingReq = reqs.find(r => r['สถานะ'] === 'รอยืนยัน'), lastDone = reqs.find(r => r['สถานะ'] === 'ยืนยันแล้ว' || r['สถานะ'] === 'ไม่อนุมัติ');
+  if (locked) notes += `<div class="lockbar"><i class="fa-solid fa-lock"></i> <b>สุปลงชื่อรับรองเวรนี้แล้ว</b>${signed['สุปผู้เยี่ยม'] ? ` (${esc(signed['สุปผู้เยี่ยม'])} ${esc(timeOf(signed['ลงชื่อเมื่อ'] || signed['เวลาสแกน']))})` : ''}<br>
+      แก้ไขยอดผู้ป่วยหรือรายชื่อเจ้าหน้าที่ได้โดย <b>ส่งคำขอแก้ไข</b> ให้สุปหรือแอดมินยืนยันก่อน</div>`;
+  if (pendingReq) notes += `<div class="notice gold"><i class="fa-solid fa-hourglass-half"></i><div><b>รอสุป/แอดมินยืนยันคำขอแก้ไข</b> (ส่งเมื่อ ${esc(timeOf(pendingReq['ขอเมื่อ']))} โดย ${esc(pendingReq['ผู้ขอ'])})
+      <ul class="req-list">${Object.keys(pendingReq.changes || {}).map(h => `<li>${esc(h)}: ${esc(pendingReq.changes[h][0] || '-')} → <b>${esc(pendingReq.changes[h][1] || '-')}</b></li>`).join('')}</ul>
+      <div class="tiny">ส่งคำขอใหม่จะแทนที่คำขอนี้</div></div></div>`;
+  else if (lastDone && lastDone['สถานะ'] === 'ไม่อนุมัติ') notes += `<div class="notice red"><i class="fa-solid fa-circle-xmark"></i><div>คำขอแก้ไขล่าสุด<b>ไม่ได้รับอนุมัติ</b> โดย ${esc(lastDone['ผู้พิจารณา'])}${lastDone['หมายเหตุผู้พิจารณา'] ? ' — ' + esc(lastDone['หมายเหตุผู้พิจารณา']) : ''}</div></div>`;
+  else if (lastDone) notes += `<div class="notice green"><i class="fa-solid fa-circle-check"></i><div>คำขอแก้ไขล่าสุดได้รับการยืนยันโดย ${esc(lastDone['ผู้พิจารณา'])} (${esc(timeOf(lastDone['พิจารณาเมื่อ']))})</div></div>`;
   body.innerHTML = notes + `<form id="wf" onsubmit="return false" autocomplete="off">${formHtml(type, ward, S.shift, values)}</form>`;
   bindForm();
   const bar = $('#saveBar'); bar.classList.remove('hidden');
   $('#saveMeta').innerHTML = entry
     ? `ลงแล้วโดย <b>${esc(entry['ผู้กรอก'] || '-')}</b>${entry['แก้ไขล่าสุดโดย'] && entry['แก้ไขล่าสุดโดย'] !== entry['ผู้กรอก'] ? `<br>แก้ล่าสุด ${esc(entry['แก้ไขล่าสุดโดย'])}` : ''} • ${esc(timeOf(entry['แก้ไขล่าสุดเมื่อ']) || '')}`
     : `${esc(SHIFT_SHORT[S.shift] || S.shift)} • ${esc(thDate(S.date))}<br>ยังไม่ได้บันทึก`;
-  $('#btnSave').innerHTML = entry ? '<i class="fa-solid fa-floppy-disk"></i> บันทึกการแก้ไข' : '<i class="fa-solid fa-floppy-disk"></i> บันทึกยอดเวร';
+  const bs = $('#btnSave');
+  bs.classList.toggle('btn-req', locked); bs.classList.toggle('btn-green', !locked);
+  bs.innerHTML = locked ? '<i class="fa-solid fa-paper-plane"></i> ส่งคำขอแก้ไข' : entry ? '<i class="fa-solid fa-floppy-disk"></i> บันทึกการแก้ไข' : '<i class="fa-solid fa-floppy-disk"></i> บันทึกยอดเวร';
 }
 function visitHtml(v) {
   const sig = isUrl(v['ลายเซ็นสุป']) ? directLink(v['ลายเซ็นสุป']) : '';
@@ -916,6 +1035,7 @@ async function saveEntry() {
     if (!c.isConfirmed) return;
   }
   const job = { id: uuid(), ward, date, shift, record: rec, file: S.photo ? { b64: S.photo.b64, mime: S.photo.mime, name: S.photo.name } : null, at: Date.now() };
+  if (lockedFor(ward, date, shift)) return requestEdit(job);
   const btn = $('#btnSave'); btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังบันทึก...';
   try {
     if (navigator.onLine === false) { const e = new Error('offline'); e.net = true; throw e; }
@@ -932,8 +1052,30 @@ async function saveEntry() {
         swal({ icon: 'info', title: 'บันทึกไว้ในเครื่องแล้ว', text: 'ยังไม่มีสัญญาณ ระบบจะส่งข้อมูลให้อัตโนมัติเมื่อกลับมาออนไลน์' + (ok === 'nophoto' ? ' (รูปแนบใหญ่เกินที่เก็บในเครื่องได้ กรุณาแนบใหม่ภายหลัง)' : '') });
         renderEntry();
       } else swal({ icon: 'error', title: 'บันทึกในเครื่องไม่ได้', text: 'พื้นที่ในเครื่องเต็ม กรุณาลองใหม่เมื่อมีสัญญาณ' });
+    } else if (e.code === 'LOCKED') {
+      // สุปเพิ่งลงชื่อระหว่างที่กรอก: โหลดข้อมูลใหม่แล้วเสนอให้ส่งเป็นคำขอแก้ไข
+      const p = bePart(date); await loadMonth(ward, p.y, p.m, true).catch(() => {});
+      const c = await swal({ icon: 'info', title: 'สุปลงชื่อรับรองเวรนี้แล้ว', text: 'ส่งการแก้ไขนี้เป็นคำขอให้สุปหรือแอดมินยืนยันไหม?', showCancelButton: true, confirmButtonText: 'ส่งคำขอแก้ไข', cancelButtonText: 'ยกเลิก' });
+      if (c.isConfirmed) { btn.disabled = false; return requestEdit(job); }
+      renderEntry();
     } else swal({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message });
   } finally { btn.disabled = false; }
+}
+async function requestEdit(job) {
+  if (navigator.onLine === false) return swal({ icon: 'warning', title: 'ต้องมีสัญญาณ', text: 'การส่งคำขอแก้ไขต้องเชื่อมต่อระบบ กรุณาลองใหม่เมื่อมีสัญญาณ' });
+  const r = await Swal.fire({ title: 'ส่งคำขอแก้ไข', input: 'textarea', inputLabel: 'เหตุผลที่ขอแก้ไข (สุป/แอดมินจะเห็นข้อความนี้)', inputPlaceholder: 'เช่น นับยอดผู้ป่วยผิด รับย้ายเพิ่ม 1 ราย',
+    showCancelButton: true, confirmButtonText: 'ส่งคำขอ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#165A37', inputValidator: v => !String(v || '').trim() && 'กรุณาระบุเหตุผล' });
+  if (!r.isConfirmed) return;
+  const btn = $('#btnSave'); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่ง...'; }
+  try {
+    const rec = Object.assign({}, job.record);
+    if (job.file) rec['แนบรูป'] = directLink(await api('uploadImageToDrive', undefined, { base64: job.file.b64, fileName: job.file.name, mimeType: job.file.mime }));
+    const req = await api('wardEditRequest', { ward: job.ward, date: job.date, shift: job.shift, record: rec, reason: r.value.trim() });
+    const mm = monthOf(job.date); if (mm) { (mm.data.requests = (mm.data.requests || []).filter(x => !(x['คีย์ตึกเวร'] === req['คีย์ตึกเวร'] && x['สถานะ'] === 'รอยืนยัน'))).push(req); }
+    lsDel(draftKey()); S.photo = null;
+    swal({ icon: 'success', title: 'ส่งคำขอแก้ไขแล้ว', text: 'รอสุปหรือแอดมินยืนยัน — การ์ดของตึกจะกะพริบในหน้าบันทึกข้อมูลรายวันของสุป', timer: 2600, showConfirmButton: false });
+  } catch (e) { swal({ icon: 'error', title: 'ส่งคำขอไม่สำเร็จ', text: e.message }); }
+  finally { if (btn) btn.disabled = false; renderEntry(); }
 }
 
 // ---------- แสดงข้อมูลแบบอ่านอย่างเดียว ----------
@@ -985,6 +1127,8 @@ async function renderHistory(force) {
         <span class="sh ${SHIFT_CLS[s]}">${SHIFT_SHORT[s]}</span>
         <span class="grow small">${q ? '<span class="tag gold"><i class="fa-solid fa-cloud-arrow-up"></i> รอส่ง</span>' : e ? `<span class="tag green"><i class="fa-solid fa-check"></i> ตึกลงแล้ว</span>` : '<span class="tag gray">ตึกยังไม่ลง</span>'}
           ${su ? ' <span class="tag"><i class="fa-solid fa-user-shield"></i> สุปบันทึก</span>' : ''}
+          ${e && vs.some(v => String(v['ลายเซ็นสุป'] || '').trim()) ? ' <span class="tag gold"><i class="fa-solid fa-lock"></i> สุปรับรอง</span>' : ''}
+          ${(data.requests || []).some(r => wardKey(r['หน่วยงาน']) === wardKey(ward) && sameShift(r['ID เวร'], be, s) && r['สถานะ'] === 'รอยืนยัน') ? ' <span class="tag gold"><i class="fa-solid fa-hourglass-half"></i> รอยืนยันแก้ไข</span>' : ''}
           ${vs.length ? `<div class="tiny" style="color:#7A5614;margin-top:.2rem"><i class="fa-solid fa-signature"></i> ${esc(vs[0]['สุปผู้เยี่ยม'] || 'สุป')} ${esc(timeOf(vs[0]['เวลาสแกน']))}</div>` : ''}</span>
         ${sig ? `<img class="sig-mini" src="${esc(directLink(sig['ลายเซ็นสุป']))}" alt="">` : ''}
         <span class="val">${esc(val)}</span></button>`;
@@ -1015,6 +1159,245 @@ function keyValue(r, type) {
 }
 function moveMonth(n) { let { y, m } = S.hMonth; m += n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } S.hMonth = { y, m }; renderHistory(); }
 function openShift(be, s) { S.date = be; S.shift = s; S.photo = null; go('entry'); }
+
+// ================= แดชบอร์ด =================
+const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
+const fmt = (n, d) => (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toLocaleString('th-TH');
+const NON_NUM = ['หมายเหตุ', 'แนบรูป', 'แพทย์', 'เวร EKG', 'เวลา', 'ช่วยงานตึก'];
+/** ข้อมูลของเวร: ใช้ที่ตึกลงก่อน ถ้าไม่มีใช้ที่สุปบันทึก */
+function shiftRow(data, type, ward, date, shift) {
+  const e = findIn(data[type], ward, date, shift); if (e) return { row: e, src: 'ward' };
+  const s2 = findIn(data['sup' + type], ward, date, shift); return s2 ? { row: s2, src: 'sup' } : null;
+}
+function numFields(type, ward) {
+  const plan = fieldPlan(type, ward, 'เวรบ่าย');
+  return plan.fields.filter(h => !plan.primary[h] && !NON_NUM.includes(h) && !SHIFT_COUNT_FIELDS.includes(h) && !h.includes('เวรดึก')
+    && (/ผู้ป่วยประเภท\s*[1-5]/.test(h) || h === 'ยอดผู้ป่วยทั้งหมด' || !TEXT_KEYWORDS.some(k => h.includes(k))));
+}
+function fieldGroups(type, ward) {
+  const nf = numFields(type, ward);
+  if (type !== 'IPD') return [{ title: 'ยอดผู้รับบริการ', icon: 'fa-chart-simple', color: '#be123c', fields: nf }];
+  const used = new Set(), out = [];
+  IPD_SECTIONS.slice(1, 6).forEach(sec => { const fs = nf.filter(h => !used.has(h) && sec.match(h)); fs.forEach(h => used.add(h)); if (fs.length) out.push({ title: sec.title, icon: sec.icon, color: sec.color, fields: fs }); });
+  const rest = nf.filter(h => !used.has(h)); if (rest.length) out.push({ title: 'ข้อมูลอื่น ๆ', icon: 'fa-list', color: '#6b7280', fields: rest });
+  return out;
+}
+/** รายชื่อผู้ขึ้นเวรนี้ (เฉพาะบุคลากรของเวรนั้น ไม่นับรายชื่อเวรดึกที่จัดล่วงหน้า) */
+function staffOfRow(row) {
+  const out = [];
+  STAFF_GROUPS.forEach(g => {
+    if (/เวรดึก/.test(g.regex.source)) return;
+    Object.keys(row).filter(h => g.regex.test(h)).forEach(h => String(row[h] || '').split(',').map(x => x.trim()).filter(Boolean)
+      .forEach(n => { if (!out.some(o => o.name === n)) out.push({ name: n, pos: g.posType }); }));
+  });
+  return out;
+}
+function mainValueKey(type) { return type === 'IPD' ? 'ยอดผู้ป่วยทั้งหมด' : 'ยอดผู้รับบริการ'; }
+function wardChipHtml() { const d = deptOf(S.ward); return `<span class="tag green">${typeOf(S.ward)}</span> <span class="tag">${shiftsOf(S.ward).length} เวร</span>`; }
+
+// ---------- แดชบอร์ดรายวัน ----------
+async function renderDashDay() {
+  const ward = S.ward, type = typeOf(ward), shifts = shiftsOf(ward);
+  if (!S.dDate) S.dDate = todayBE();
+  const p = bePart(S.dDate), view = $('#view');
+  view.innerHTML = `<div class="loader" style="min-height:40vh"><div><div class="spin"></div>กำลังโหลดแดชบอร์ด...</div></div>`;
+  let data;
+  try { data = await loadMonth(ward, p.y, p.m); } catch (e) { view.innerHTML = `<div class="card"><div class="notice red"><i class="fa-solid fa-circle-exclamation"></i><div>${esc(e.message)}</div></div></div>`; return; }
+  if (S.tab !== 'dashDay' || ward !== S.ward) return;
+  const groups = fieldGroups(type, ward), mk = mainValueKey(type);
+  let filled = 0, sumMain = 0, nMain = 0, staffN = 0, signedN = 0;
+  const cards = shifts.map(sh => {
+    const r = shiftRow(data, type, ward, S.dDate, sh), sig = signedOf(ward, S.dDate, sh);
+    if (sig) signedN++;
+    const head = `<div class="row between wrap" style="gap:.4rem;margin-bottom:.45rem"><div class="row" style="gap:.4rem"><span class="sh ${SHIFT_CLS[sh]}" style="padding:.15rem .6rem;border-radius:10px;font-weight:800">${esc(sh)}</span>
+      ${r ? (r.src === 'ward' ? '<span class="tag green">ตึกลง</span>' : '<span class="tag">สุปบันทึก</span>') : '<span class="tag gray">ยังไม่มีข้อมูล</span>'}
+      ${sig ? '<span class="tag gold"><i class="fa-solid fa-lock"></i> สุปรับรอง</span>' : ''}</div>
+      ${sig ? `<span class="tiny" style="color:#7A5614"><i class="fa-solid fa-signature"></i> ${esc(sig['สุปผู้เยี่ยม'] || '')} ${esc(timeOf(sig['เวลาสแกน']))}</span>` : ''}</div>`;
+    if (!r) return `<div class="shift-card">${head}<div class="muted small">ยังไม่ได้ลงข้อมูลเวรนี้</div></div>`;
+    filled++;
+    const row = r.row, staff = staffOfRow(row); staffN += staff.length;
+    const main = num(row[mk]); if (String(row[mk] || '').trim() !== '') { sumMain += main; nMain++; }
+    const byPos = {}; staff.forEach(x => { (byPos[x.pos] = byPos[x.pos] || []).push(x.name); });
+    const rn = (byPos.RN || []).length;
+    const typeBars = type === 'IPD' ? [1, 2, 3, 4, 5].map(i => { const v = num(row['ผู้ป่วยประเภท ' + i]); return `<div class="bar-row"><span>ประเภท ${i}</span><div class="track"><div class="fill" style="width:${main ? Math.min(100, v / main * 100) : 0}%"></div></div><span class="v">${fmt(v)}</span></div>`; }).join('') : '';
+    const chips = groups.filter(g => !(type === 'IPD' && g.title === 'จำนวนผู้ป่วยตามประเภท')).map(g => {
+      const nz = g.fields.filter(h => h !== mk && num(row[h]) > 0);
+      return nz.length ? `<div style="margin-top:.45rem"><div class="tiny" style="font-weight:800;color:${g.color}"><i class="fa-solid ${g.icon}"></i> ${esc(g.title)}</div><div class="chips" style="margin-top:.2rem">${nz.map(h => `<span class="mini">${esc(h)} <b>${fmt(num(row[h]))}</b></span>`).join('')}</div></div>` : '';
+    }).join('');
+    return `<div class="shift-card">${head}
+      <div class="row" style="gap:1rem;align-items:flex-end"><div><div class="big">${fmt(main)}</div><div class="tiny muted">${esc(mk)}</div></div>
+        ${type === 'IPD' && rn ? `<div><div style="font-family:var(--head);font-weight:700;font-size:1.2rem;color:#7A5614">${fmt(main / rn, 1)} : 1</div><div class="tiny muted">ผู้ป่วยต่อ RN 1 คน</div></div>` : ''}</div>
+      ${typeBars ? `<div class="bars" style="margin-top:.5rem">${typeBars}</div>` : ''}
+      <div style="margin-top:.5rem"><div class="tiny" style="font-weight:800;color:#1d4ed8"><i class="fa-solid fa-user-nurse"></i> บุคลากรในเวร ${staff.length} คน</div>
+        ${Object.keys(byPos).map(pos => `<div class="small" style="margin-top:.15rem"><span class="chip ${posCls(pos)}" style="padding:.05rem .55rem;font-size:.75rem">${esc(pos)} ${byPos[pos].length}</span> ${esc(byPos[pos].join(', '))}</div>`).join('') || '<div class="tiny muted">ไม่ได้ระบุรายชื่อ</div>'}</div>
+      ${chips}
+      ${row['หมายเหตุ'] ? `<div class="notice gold" style="margin:.55rem 0 0"><i class="fa-solid fa-note-sticky"></i><div>${esc(row['หมายเหตุ'])}</div></div>` : ''}</div>`;
+  }).join('');
+  view.innerHTML = `
+    <div class="card">
+      <div class="row between"><h2 style="margin:0"><i class="fa-solid fa-chart-simple" style="color:var(--goldd)"></i> แดชบอร์ดรายวัน</h2><div>${wardChipHtml()}</div></div>
+      <div class="datebar" style="margin-top:.75rem">
+        <button class="dbtn" onclick="dashDayMove(-1)" aria-label="วันก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+        <label>${esc(thDate(S.dDate, true))}<small>${S.dDate === todayBE() ? 'วันนี้ • แตะเพื่อเปลี่ยนวันที่' : 'แตะเพื่อเปลี่ยนวันที่'}</small>
+          <input type="date" value="${beToIso(S.dDate)}" max="${beToIso(todayBE())}" onchange="if(this.value){S.dDate=isoToBe(this.value);renderDashDay()}"></label>
+        <button class="dbtn" onclick="dashDayMove(1)" aria-label="วันถัดไป" ${S.dDate === todayBE() ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div class="kpis" style="margin-top:.8rem">
+        <div class="kpi"><b>${filled}<small style="display:inline;font-size:.6em">/${shifts.length}</small></b><span>เวรที่มีข้อมูล</span></div>
+        <div class="kpi"><b>${nMain ? fmt(sumMain / nMain, 1) : '-'}</b><span>${type === 'IPD' ? 'ยอดผู้ป่วยเฉลี่ยต่อเวร' : 'ผู้รับบริการเฉลี่ยต่อเวร'}</span></div>
+        <div class="kpi"><b>${staffN}</b><span>บุคลากร (คน-เวร)</span></div>
+        <div class="kpi"><b>${signedN}</b><span>เวรที่สุปลงชื่อ</span></div>
+      </div>
+    </div>${cards}`;
+}
+function dashDayMove(n) { let d = addDays(S.dDate, n); if (beNum(d) > beNum(todayBE())) d = todayBE(); S.dDate = d; renderDashDay(); }
+
+// ---------- แดชบอร์ดรายเดือน / ปีงบประมาณ / เลือกหลายเดือน ----------
+function curFY() { const t = bePart(todayBE()); return t.m >= 10 ? t.y + 1 : t.y; }
+function fyMonths(fy) { const out = []; for (let i = 0; i < 12; i++) { const m = (9 + i) % 12 + 1, y = m >= 10 ? fy - 1 : fy; out.push({ y, m }); } return out; }
+function ymKey(o) { return o.y + '-' + o.m; }
+function ymNum(o) { return o.y * 100 + o.m; }
+function notFuture(o) { const t = bePart(todayBE()); return ymNum(o) <= t.y * 100 + t.m; }
+function recentMonths(n) { const t = bePart(todayBE()), out = []; let y = t.y, m = t.m; for (let i = 0; i < n; i++) { out.unshift({ y, m }); m--; if (m < 1) { m = 12; y--; } } return out; }
+function monthLabel(o, long) { return (long ? TH_MF : TH_M)[o.m - 1] + ' ' + (long ? o.y : String(o.y).slice(-2)); }
+function drState() {
+  if (!S.dr) { const t = bePart(todayBE()); S.dr = { mode: 'fy', fy: curFY(), months: [ymKey({ y: t.y, m: t.m })] }; }
+  return S.dr;
+}
+function drSelected() {
+  const d = drState();
+  const list = d.mode === 'fy' ? fyMonths(d.fy) : d.months.map(k => { const [y, m] = k.split('-').map(Number); return { y, m }; });
+  return list.filter(notFuture).sort((a, b) => ymNum(a) - ymNum(b));
+}
+function drFilterHtml() {
+  const d = drState(), fy = curFY();
+  const fyBtns = [fy, fy - 1, fy - 2].map(f => `<button class="mchip ${d.mode === 'fy' && d.fy === f ? 'on' : ''}" style="padding:.4rem .7rem" onclick="drSetFY(${f})">ปีงบ ${f}</button>`).join('');
+  const months = recentMonths(24);
+  const byFy = {}; months.forEach(o => { const f = o.m >= 10 ? o.y + 1 : o.y; (byFy[f] = byFy[f] || []).push(o); });
+  const monthGrid = Object.keys(byFy).sort((a, b) => b - a).map(f => `<div class="dr-sub-t" style="margin:.5rem 0 .25rem">ปีงบประมาณ ${f}</div>
+    <div class="mgrid">${byFy[f].map(o => `<button class="mchip ${d.months.includes(ymKey(o)) ? 'on' : ''}" onclick="drToggleMonth('${ymKey(o)}')">${monthLabel(o)}</button>`).join('')}</div>`).join('');
+  const opts = months.slice().reverse().map(o => `<option value="${ymKey(o)}">${monthLabel(o, true)}</option>`).join('');
+  return `<div class="row between wrap" style="gap:.5rem"><div class="seg"><button class="${d.mode === 'fy' ? 'on' : ''}" onclick="drMode('fy')">ปีงบประมาณ</button><button class="${d.mode === 'months' ? 'on' : ''}" onclick="drMode('months')">เลือกเดือน</button></div></div>
+    ${d.mode === 'fy' ? `<div class="row wrap" style="gap:.4rem;margin-top:.7rem">${fyBtns}</div><p class="tiny muted" style="margin:.45rem 0 0">ปีงบประมาณ ${d.fy} = ต.ค. ${d.fy - 1} – ก.ย. ${d.fy} (แสดงถึงเดือนปัจจุบัน)</p>`
+      : `<div class="row wrap" style="gap:.4rem;margin-top:.7rem;align-items:center"><span class="small" style="font-weight:700">ช่วงเดือน</span>
+          <select class="ipt" id="drFrom" style="width:auto;padding:.4rem .5rem">${opts}</select><span class="small">ถึง</span><select class="ipt" id="drTo" style="width:auto;padding:.4rem .5rem">${opts}</select>
+          <button class="fchip" onclick="drRange()">เลือกช่วงนี้</button><button class="fchip" onclick="S.dr.months=[];renderDashRange(true)">ล้าง</button></div>
+        <p class="tiny muted" style="margin:.35rem 0 0">หรือแตะเลือกได้หลายเดือน (เลือกแล้ว ${d.months.length} เดือน)</p>${monthGrid}`}
+    <button class="btn btn-green btn-block" style="margin-top:.8rem" onclick="renderDashRange()"><i class="fa-solid fa-chart-column"></i> แสดงแดชบอร์ด</button>`;
+}
+function drMode(m) { drState().mode = m; renderDashRange(true); }
+function drSetFY(f) { const d = drState(); d.mode = 'fy'; d.fy = f; renderDashRange(); }
+function drToggleMonth(k) { const d = drState(); d.months = d.months.includes(k) ? d.months.filter(x => x !== k) : d.months.concat(k); renderDashRange(true); }
+function drRange() {
+  const a = $('#drFrom').value, b = $('#drTo').value; if (!a || !b) return;
+  const n = k => { const [y, m] = k.split('-').map(Number); return y * 100 + m; };
+  const lo = Math.min(n(a), n(b)), hi = Math.max(n(a), n(b));
+  drState().months = recentMonths(24).filter(o => ymNum(o) >= lo && ymNum(o) <= hi).map(ymKey);
+  renderDashRange();
+}
+async function pool(items, size, fn) { let i = 0; const run = async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }; await Promise.all(Array.from({ length: Math.min(size, items.length) }, run)); }
+/** filterOnly = วาดเฉพาะตัวเลือกช่วงเวลา (ยังไม่โหลดข้อมูล) */
+async function renderDashRange(filterOnly) {
+  const ward = S.ward, type = typeOf(ward), shifts = shiftsOf(ward);
+  const sel = drSelected(), view = $('#view');
+  const head = `<div class="card"><div class="row between"><h2 style="margin:0"><i class="fa-solid fa-chart-column" style="color:var(--goldd)"></i> แดชบอร์ดตามช่วงเวลา</h2><div>${wardChipHtml()}</div></div>
+    <div style="margin-top:.75rem">${drFilterHtml()}</div><div id="drProg"></div></div>`;
+  if (filterOnly === true && S.drLast !== JSON.stringify([ward, sel.map(ymKey)])) { view.innerHTML = head + '<div id="drOut"></div>'; return; }
+  view.innerHTML = head + '<div id="drOut"></div>';
+  if (!sel.length) { $('#drOut').innerHTML = '<div class="card empty"><i class="fa-regular fa-calendar"></i>เลือกอย่างน้อย 1 เดือน</div>'; return; }
+  const prog = $('#drProg'); let done = 0;
+  prog.innerHTML = `<div class="tiny muted" style="margin-top:.6rem">กำลังโหลดข้อมูล ${sel.length} เดือน...</div><div class="progress"><div style="width:0%"></div></div>`;
+  const t = bePart(todayBE()), data = {};
+  try {
+    await pool(sel, 3, async (o) => {
+      const isCur = o.y === t.y && o.m === t.m;
+      data[ymKey(o)] = await loadMonth(ward, o.y, o.m, false, !isCur);
+      done++; const bar = $('#drProg .progress div'); if (bar) bar.style.width = (done / sel.length * 100) + '%';
+    });
+  } catch (e) { $('#drOut').innerHTML = `<div class="card"><div class="notice red"><i class="fa-solid fa-circle-exclamation"></i><div>${esc(e.message)}</div></div></div>`; return; }
+  if (S.tab !== 'dashRange' || ward !== S.ward) return;
+  prog.innerHTML = '';
+  S.drLast = JSON.stringify([ward, sel.map(ymKey)]);
+  $('#drOut').innerHTML = drCompute(ward, type, shifts, sel, data);
+}
+function drCompute(ward, type, shifts, sel, data) {
+  const t = bePart(todayBE()), mk = mainValueKey(type), groups = fieldGroups(type, ward);
+  const allF = [].concat(...groups.map(g => g.fields));
+  const fs = {}; allF.forEach(h => { fs[h] = { sum: 0, max: 0, n: 0 }; });
+  const perShift = {}; shifts.forEach(s => { perShift[s] = { n: 0, main: 0, nMain: 0, RN: 0, PN: 0, NA: 0, 'พนักงาน': 0 }; });
+  const perMonth = [], people = {};
+  let slots = 0, filled = 0, fromWard = 0, fromSup = 0, sumMain = 0, nMain = 0, maxMain = 0, sumRN = 0, sumMainRN = 0, signed = 0, reqPend = 0, reqOk = 0;
+  sel.forEach(o => {
+    const d = data[ymKey(o)] || EMPTY_MONTH();
+    const last = (o.y === t.y && o.m === t.m) ? t.d : new Date(Date.UTC(o.y - 543, o.m, 0)).getUTCDate();
+    let mSlots = 0, mFilled = 0, mSum = 0, mN = 0;
+    for (let day = 1; day <= last; day++) {
+      const be = `${day}/${o.m}/${o.y}`;
+      shifts.forEach(sh => {
+        slots++; mSlots++;
+        const r = shiftRow(d, type, ward, be, sh); if (!r) return;
+        filled++; mFilled++; (r.src === 'ward' ? fromWard++ : fromSup++);
+        const row = r.row, ps = perShift[sh]; ps.n++;
+        if (String(row[mk] || '').trim() !== '') { const v = num(row[mk]); sumMain += v; nMain++; mSum += v; mN++; maxMain = Math.max(maxMain, v); ps.main += v; ps.nMain++; }
+        allF.forEach(h => { const v = num(row[h]); if (v) { fs[h].sum += v; fs[h].n++; fs[h].max = Math.max(fs[h].max, v); } });
+        const st = staffOfRow(row);
+        let rn = 0;
+        st.forEach(x => {
+          if (ps[x.pos] !== undefined) ps[x.pos]++;
+          if (x.pos === 'RN') rn++;
+          const pr = people[x.name] = people[x.name] || { name: x.name, pos: x.pos, total: 0, by: {} };
+          pr.total++; pr.by[sh] = (pr.by[sh] || 0) + 1;
+        });
+        if (type === 'IPD' && rn && String(row[mk] || '').trim() !== '') { sumRN += rn; sumMainRN += num(row[mk]); }
+      });
+    }
+    signed += (d.visits || []).filter(v => wardKey(v['หน่วยงาน']) === wardKey(ward) && String(v['ลายเซ็นสุป'] || '').trim()).length;
+    (d.requests || []).forEach(r => { if (r['สถานะ'] === 'รอยืนยัน') reqPend++; else if (r['สถานะ'] === 'ยืนยันแล้ว') reqOk++; });
+    perMonth.push({ o, slots: mSlots, filled: mFilled, avg: mN ? mSum / mN : 0, sum: mSum });
+  });
+  const isIPD = type === 'IPD';
+  const pct = slots ? Math.round(filled / slots * 100) : 0;
+  const kpis = `<div class="kpis">
+    <div class="kpi"><b>${pct}%</b><span>เวรที่มีข้อมูล</span><small>${filled}/${slots} เวร (ตึกลง ${fromWard} • สุป ${fromSup})</small></div>
+    ${isIPD ? `<div class="kpi"><b>${nMain ? fmt(sumMain / nMain, 1) : '-'}</b><span>ยอดผู้ป่วยเฉลี่ยต่อเวร</span><small>สูงสุด ${fmt(maxMain)} ราย</small></div>
+      <div class="kpi"><b>${sumRN ? fmt(sumMainRN / sumRN, 1) + ' : 1' : '-'}</b><span>ผู้ป่วยต่อ RN 1 คน</span><small>เฉลี่ยทุกเวรที่ระบุ RN</small></div>`
+      : `<div class="kpi"><b>${fmt(sumMain)}</b><span>ผู้รับบริการรวม</span><small>เฉลี่ย ${nMain ? fmt(sumMain / nMain, 1) : '-'} ต่อเวร</small></div>
+      <div class="kpi"><b>${Object.keys(people).length}</b><span>บุคลากรที่ขึ้นเวร</span><small>คน</small></div>`}
+    <div class="kpi"><b>${signed}</b><span>สุปเยี่ยม+ลงชื่อ</span><small>${reqPend ? `รอยืนยันแก้ไข ${reqPend}` : reqOk ? `แก้ไขที่ยืนยันแล้ว ${reqOk}` : 'ครั้ง'}</small></div></div>`;
+  const maxBar = Math.max(1, ...perMonth.map(x => isIPD ? x.avg : x.sum));
+  const monthBars = `<div class="card"><h3><i class="fa-solid fa-calendar-days" style="color:var(--goldd)"></i> ${isIPD ? 'ยอดผู้ป่วยเฉลี่ยต่อเวร รายเดือน' : 'ผู้รับบริการรวม รายเดือน'}</h3>
+    <div class="bars">${perMonth.map(x => { const v = isIPD ? x.avg : x.sum; return `<div class="bar-row"><span>${monthLabel(x.o)}</span><div class="track"><div class="fill" style="width:${v / maxBar * 100}%"></div></div><span class="v">${x.filled ? fmt(v, isIPD ? 1 : 0) : '-'}</span></div>
+      <div class="tiny muted" style="margin:-.2rem 0 .2rem 5.1rem">ลงข้อมูล ${x.filled}/${x.slots} เวร</div>`; }).join('')}</div></div>`;
+  const shiftTbl = `<div class="card"><h3><i class="fa-solid fa-clock" style="color:var(--goldd)"></i> แยกตามเวร</h3><table class="tbl"><thead><tr><th>เวร</th><th>มีข้อมูล</th><th>${isIPD ? 'ผู้ป่วยเฉลี่ย' : 'ผู้รับบริการเฉลี่ย'}</th><th>RN</th><th>PN</th><th>NA</th><th>พนักงาน</th></tr></thead><tbody>
+    ${shifts.map(sh => { const p = perShift[sh], a = k => p.n ? fmt(p[k] / p.n, 1) : '-'; return `<tr><td>${esc(sh)}</td><td>${p.n}</td><td>${p.nMain ? fmt(p.main / p.nMain, 1) : '-'}</td><td>${a('RN')}</td><td>${a('PN')}</td><td>${a('NA')}</td><td>${a('พนักงาน')}</td></tr>`; }).join('')}
+    </tbody></table><p class="tiny muted" style="margin:.4rem 0 0">RN / PN / NA / พนักงาน = จำนวนคนเฉลี่ยต่อเวร</p></div>`;
+  const fieldCards = groups.map(g => {
+    const rows = g.fields.filter(h => h !== mk && fs[h].n).map(h => `<tr><td>${esc(h)}</td><td>${fmt(fs[h].sum / filled || 0, 1)}</td><td>${fmt(fs[h].max)}</td><td>${fmt(fs[h].n)}</td></tr>`).join('');
+    return rows ? `<div class="card"><h3 style="color:${g.color}"><i class="fa-solid ${g.icon}"></i> ${esc(g.title)}</h3><table class="tbl"><thead><tr><th>รายการ</th><th>เฉลี่ย/เวร</th><th>สูงสุด</th><th>จำนวนเวรที่มี</th></tr></thead><tbody>${rows}</tbody></table></div>` : '';
+  }).join('');
+  return kpis.replace('<div class="kpis">', '<div class="card"><div class="kpis">') + '</div>' + monthBars + shiftTbl + fieldCards + drStaffHtml(ward, people, shifts);
+}
+/** รายชื่อบุคลากรของตึก แยกตามตำแหน่ง พร้อมจำนวนเวรที่ขึ้นในช่วงที่เลือก */
+function drStaffHtml(ward, people, shifts) {
+  const pool = (S.boot.staff || []).filter(s => inPool(s.ward, ward));
+  const list = pool.map(s => Object.assign({ name: s.name, pos: s.pos, total: 0, by: {}, inList: true }, people[s.name] ? { total: people[s.name].total, by: people[s.name].by } : {}));
+  Object.values(people).forEach(p => { if (!pool.some(s => s.name === p.name)) list.push(Object.assign({ inList: false }, p)); });
+  const posOf = p => { const u = String(p.pos || '').toUpperCase(); return u.includes('RN') ? 'RN' : u.includes('PN') ? 'PN' : u.includes('NA') ? 'NA' : (u.includes('เวรเปล') ? 'พนักงานเวรเปล' : 'พนักงาน'); };
+  const order = ['RN', 'PN', 'NA', 'พนักงาน', 'พนักงานเวรเปล'];
+  const by = {}; list.forEach(p => { (by[posOf(p)] = by[posOf(p)] || []).push(p); });
+  const total = list.reduce((a, p) => a + p.total, 0);
+  const sec = order.filter(k => by[k]).map(k => {
+    const arr = by[k].sort((a, b) => (b.total - a.total) || a.name.localeCompare(b.name, 'th'));
+    return `<div class="grp-t" style="margin-top:.8rem">${esc(k)} • ${arr.length} คน • ${arr.reduce((a, p) => a + p.total, 0)} เวร</div>
+      ${arr.map(p => `<div class="staff-cnt"><span class="pi chip ${posCls(k)}" style="padding:.05rem .5rem;font-size:.7rem">${esc(k === 'พนักงานเวรเปล' ? 'เปล' : k.slice(0, 3))}</span>
+        <div class="grow"><div style="font-weight:700">${esc(p.name)}${p.inList ? '' : ' <span class="tag gray" style="font-size:.65rem">ไม่อยู่ในรายชื่อตึก</span>'}</div>
+          <div class="tiny muted">${shifts.map(sh => `${SHIFT_SHORT[sh]} ${p.by[sh] || 0}`).join(' • ')}</div></div>
+        <span class="n ${p.total ? '' : 'zero'}">${p.total}</span></div>`).join('')}`;
+  }).join('');
+  return `<div class="card"><div class="row between"><h3 style="margin:0"><i class="fa-solid fa-users" style="color:var(--goldd)"></i> บุคลากรและจำนวนเวรที่ขึ้น</h3>
+      ${canEditStaff(ward) ? '<button class="btn btn-gold" style="padding:.45rem .8rem" onclick="editStaff()"><i class="fa-solid fa-user-plus"></i> เพิ่มรายชื่อ</button>' : ''}</div>
+    <p class="tiny muted" style="margin:.3rem 0 0">นับจากรายชื่อที่ลงในแต่ละเวรของช่วงที่เลือก (รวม ${total} คน-เวร)</p>${sec || '<div class="empty">ยังไม่มีรายชื่อ</div>'}</div>`;
+}
 
 // ================= แท็บ: บุคลากร =================
 function renderStaff() {
@@ -1063,7 +1446,7 @@ async function submitStaff(id) {
     const i = arr.findIndex(x => (id && x.id === id) || (x.name === s.name && inPool(x.ward, S.ward)));
     if (i > -1) arr[i] = Object.assign({}, arr[i], s); else arr.push(s);
     lsSet('ward:boot:' + S.uid, S.boot);
-    closeSheet(); renderStaff(); toast('บันทึกรายชื่อแล้ว');
+    closeSheet(); if (S.tab === 'dashRange') renderDashRange(true); else renderStaff(); toast('บันทึกรายชื่อแล้ว');
   } catch (e) { swal({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message }); }
 }
 
@@ -1084,10 +1467,10 @@ function openAccount() {
       ${(typeof liff !== 'undefined' && !liff.isInClient()) ? `<button class="btn btn-line" style="color:var(--red)" onclick="liff.logout();location.reload()"><i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ</button>` : ''}
     </div>`);
 }
-function setFont(m) {
+function setFont(m, fromDrawer) {
   document.documentElement.classList.toggle('gen-x', m === 'x');
   try { localStorage.setItem('supv:font', m); } catch (e) {}
-  openAccount();
+  if (fromDrawer) renderDrawer(); else openAccount();
 }
 </script>
 </body>
