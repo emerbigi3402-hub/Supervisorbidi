@@ -273,6 +273,42 @@
     .wopt.on{background:linear-gradient(145deg,#1F6B43,#0E3A24);color:#FFF8E6;border-color:var(--gold)}
     .grp-t{font-weight:800;font-size:.8rem;color:var(--goldd);letter-spacing:.04em;margin:.7rem 0 .35rem}
     .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 5.2rem + var(--safe-b));transform:translateX(-50%);background:#0E3A24;color:#FFF2C6;border:1px solid var(--gold);padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.88rem;z-index:80;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+    /* ===== จอกว้าง (แท็บเล็ต/คอมพิวเตอร์): ใช้เต็มจอเหมือนหน้าสุป ===== */
+    .hist-grid,.shift-grid{display:block}
+    @media(min-width:700px){
+      main{max-width:none;padding-left:1.4rem;padding-right:1.4rem}
+      main.notabs{max-width:820px}
+      .top-row,.net,.savebar .inner{max-width:none}
+      .top{padding-left:1.4rem;padding-right:1.4rem}
+      .hist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 1rem;align-items:start}
+      .shift-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.8rem;align-items:start}
+      .shift-grid .shift-card{margin-bottom:0}
+      .dash-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:0 .85rem;align-items:start}
+      #staffList{column-count:2;column-gap:2rem}
+      #staffList .person{break-inside:avoid}
+      .staff-cols{column-count:2;column-gap:2rem}
+      .staff-cols .staff-cnt,.staff-cols .grp-t{break-inside:avoid}
+      .sc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .shifts{max-width:640px}
+    }
+    @media(min-width:1200px){
+      #wf{column-count:2;column-gap:.9rem}
+      #wf .sec{break-inside:avoid;display:inline-block;width:100%}
+      .sc-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+      .sc-grid.sc-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .staff-cols{column-count:3}
+      .g-num{grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
+    /* เมนูด้านข้างค้างไว้บนจอกว้าง */
+    @media(min-width:1024px){
+      body.has-menu .drawer{transform:none;width:290px;box-shadow:4px 0 18px -12px rgba(14,58,36,.35)}
+      body.has-menu .drawer-bg{display:none}
+      body.has-menu .drawer .dr-head .ico-btn{display:none}
+      body.has-menu #btnMenu{display:none}
+      body.has-menu .top,body.has-menu main{margin-left:290px}
+      body.has-menu .savebar{left:290px}
+      body.has-menu .sheet{left:290px}
+    }
     .swal2-popup{font-family:'Sarabun',sans-serif!important;border-radius:20px!important;background:#FFFDF8!important;border:1px solid #E6D6AE!important}
     .swal2-title{font-family:'Taviraj','Sarabun',serif!important;color:#0E3A24!important}
   </style>
@@ -495,6 +531,7 @@ function route() {
   if (!S.date) S.date = todayBE();
   pickDefaultShift();
   $('#btnMenu').classList.remove('hidden');
+  document.body.classList.add('has-menu');
   go(S.tab || 'entry');
 }
 function pickDefaultShift() {
@@ -594,7 +631,7 @@ async function refreshAll() {
 }
 
 // ================= หน้าจอพิเศษ =================
-function hideChrome() { $('#btnMenu').classList.add('hidden'); closeDrawer(); $('#saveBar').classList.add('hidden'); $('#view').classList.add('notabs'); }
+function hideChrome() { $('#btnMenu').classList.add('hidden'); document.body.classList.remove('has-menu'); closeDrawer(); $('#saveBar').classList.add('hidden'); $('#view').classList.add('notabs'); }
 function fatal(title, msg) {
   hideChrome();
   $('#view').innerHTML = `<div class="card hero"><div class="seal"><i class="fa-solid fa-triangle-exclamation"></i></div><h1>${esc(title)}</h1><p class="muted">${esc(msg || '')}</p>
@@ -1189,7 +1226,7 @@ async function renderHistory(force) {
         <div class="tile"><b>${vCount}</b><span>สุปเยี่ยม+ลงชื่อ</span></div>
       </div>
     </div>
-    ${html || '<div class="card empty"><i class="fa-regular fa-calendar"></i>ยังไม่มีข้อมูลในเดือนนี้</div>'}`;
+    ${html ? `<div class="hist-grid">${html}</div>` : '<div class="card empty"><i class="fa-regular fa-calendar"></i>ยังไม่มีข้อมูลในเดือนนี้</div>'}`;
 }
 function keyValue(r, type) {
   const ks = type === 'IPD' ? ['ยอดผู้ป่วยทั้งหมด'] : ['ยอดผู้รับบริการ', 'ยอดผู้ป่วยผ่าตัด'];
@@ -1284,7 +1321,7 @@ async function renderDashDay() {
         <button class="dbtn" onclick="dashDayMove(1)" aria-label="วันถัดไป" ${S.dDate === todayBE() ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-right"></i></button>
       </div>
       <p class="tiny muted" style="margin:.6rem 0 0">ลงข้อมูลแล้ว ${filled}/${shifts.length} เวร • สุปลงชื่อ ${signedN} เวร • บุคลากร ${staffN} คน-เวร</p>
-    </div>${dayItems.length ? statCardsHtml(statsOf(dayItems, type, ward), type) : ''}<h3 class="sc-h" style="margin:.4rem .2rem .5rem"><i class="fa-solid fa-clock"></i> รายละเอียดแต่ละเวร</h3>${cards}`;
+    </div>${dayItems.length ? statCardsHtml(statsOf(dayItems, type, ward), type) : ''}<h3 class="sc-h" style="margin:.4rem .2rem .5rem"><i class="fa-solid fa-clock"></i> รายละเอียดแต่ละเวร</h3><div class="shift-grid">${cards}</div>`;
 }
 function dashDayMove(n) { let d = addDays(S.dDate, n); if (beNum(d) > beNum(todayBE())) d = todayBE(); S.dDate = d; renderDashDay(); }
 
@@ -1438,7 +1475,7 @@ function statCardsHtml(st, type) {
   const mini = (title, val, icon, c, key, sub) => `<div class="sc-mini c-${c}" onclick="statDetail('${key}', '${esc(title)}')"><span class="sc-ico s"><i class="fa-solid ${icon}"></i></span><p>${esc(title)}</p><b>${val}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
   const isIPD = type === 'IPD';
   let html = `<h3 class="sc-h"><i class="fa-solid fa-chart-pie"></i> สรุปข้อมูลยอด${isIPD ? 'ผู้ป่วย' : 'ผู้รับบริการ'}</h3>
-    <div class="sc-grid">${big(isIPD ? 'ผู้ป่วยทั้งหมด (ราย-เวร)' : 'ผู้รับบริการทั้งหมด', fmt(st.pat), 'fa-bed-pulse', 'green', 'pat')}
+    <div class="sc-grid sc-g4">${big(isIPD ? 'ผู้ป่วยทั้งหมด (ราย-เวร)' : 'ผู้รับบริการทั้งหมด', fmt(st.pat), 'fa-bed-pulse', 'green', 'pat')}
       ${big('จำนวนเวรที่บันทึก', fmt(st.n), 'fa-clipboard-list', 'blue')}
       ${big(isIPD ? 'เฉลี่ยผู้ป่วย/เวร' : 'เฉลี่ยผู้รับบริการ/เวร', st.nPat ? fmt(st.pat / st.nPat, 1) : '-', 'fa-chart-line', 'gold')}
       ${big('ผู้ป่วยใช้ O₂ รวม', fmt(o2Total), 'fa-lungs', 'red')}</div>
@@ -1514,7 +1551,7 @@ function drCompute(ward, type, shifts, sel, data) {
   const shiftTbl = `<div class="card"><h3><i class="fa-solid fa-clock" style="color:var(--goldd)"></i> แยกตามเวร</h3><table class="tbl"><thead><tr><th>เวร</th><th>มีข้อมูล</th><th>${isIPD ? 'ผู้ป่วยเฉลี่ย' : 'ผู้รับบริการเฉลี่ย'}</th><th>RN</th><th>PN</th><th>NA</th><th>พนักงาน</th></tr></thead><tbody>
     ${shifts.map(sh => { const p = perShift[sh], a = k => p.n ? fmt(p[k] / p.n, 1) : '-'; return `<tr><td>${esc(sh)}</td><td>${p.n}</td><td>${p.nMain ? fmt(p.main / p.nMain, 1) : '-'}</td><td>${a('RN')}</td><td>${a('PN')}</td><td>${a('NA')}</td><td>${a('พนักงาน')}</td></tr>`; }).join('')}
     </tbody></table><p class="tiny muted" style="margin:.4rem 0 0">RN / PN / NA / พนักงาน = จำนวนคนเฉลี่ยต่อเวร</p></div>`;
-  return statCardsHtml(statsOf(items, type, ward), type) + head + monthBars + shiftTbl + drStaffHtml(ward, people, shifts);
+  return statCardsHtml(statsOf(items, type, ward), type) + head + `<div class="dash-cols">${monthBars}${shiftTbl}</div>` + drStaffHtml(ward, people, shifts);
 }
 /** รายชื่อบุคลากรของตึก แยกตามตำแหน่ง พร้อมจำนวนเวรที่ขึ้นในช่วงที่เลือก */
 function drStaffHtml(ward, people, shifts) {
@@ -1535,7 +1572,7 @@ function drStaffHtml(ward, people, shifts) {
   }).join('');
   return `<div class="card"><div class="row between"><h3 style="margin:0"><i class="fa-solid fa-users" style="color:var(--goldd)"></i> บุคลากรและจำนวนเวรที่ขึ้น</h3>
       ${canEditStaff(ward) ? '<button class="btn btn-gold" style="padding:.45rem .8rem" onclick="editStaff()"><i class="fa-solid fa-user-plus"></i> เพิ่มรายชื่อ</button>' : ''}</div>
-    <p class="tiny muted" style="margin:.3rem 0 0">นับจากรายชื่อที่ลงในแต่ละเวรของช่วงที่เลือก (รวม ${total} คน-เวร)</p>${sec || '<div class="empty">ยังไม่มีรายชื่อ</div>'}</div>`;
+    <p class="tiny muted" style="margin:.3rem 0 0">นับจากรายชื่อที่ลงในแต่ละเวรของช่วงที่เลือก (รวม ${total} คน-เวร)</p>${sec ? `<div class="staff-cols">${sec}</div>` : '<div class="empty">ยังไม่มีรายชื่อ</div>'}</div>`;
 }
 
 // ================= แท็บ: บุคลากร =================
