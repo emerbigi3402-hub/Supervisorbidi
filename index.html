@@ -1115,7 +1115,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   body.lux .card-zoom:hover{box-shadow:0 0 0 1px rgba(201,162,74,.65),0 0 22px -6px rgba(201,162,74,.6),0 14px 26px -16px rgba(14,58,36,.5);}
   @media (prefers-reduced-motion: reduce){body.lux .card-zoom::after{display:none;}}
 
-  /* ===================== หลักฐานสุปเยี่ยมตึก ===================== */
+  /* ===================== หลักฐานผู้ตรวจการเยี่ยมตึก ===================== */
   .visit-chip{margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#0E3A24;padding:2px 8px;border-radius:999px;
     background:linear-gradient(135deg,#FFF2C6,#E9C874);box-shadow:0 0 0 1px rgba(201,162,74,.55),0 0 10px rgba(201,162,74,.35);}
   html.gen-x .visit-chip{font-size:12.5px;}
@@ -1700,7 +1700,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
 
     // =====================================================================
-    // 👤 ผู้ใช้และสิทธิ์: ยืนยันตัวตนด้วยบัญชี LINE (LIFF) — แอดมิน / ทีมบริหาร / สุป / ตึก
+    // 👤 ผู้ใช้และสิทธิ์: ยืนยันตัวตนด้วยบัญชี LINE (LIFF) — แอดมิน / ทีมบริหาร / ผู้ตรวจการ / ตึก
     //   เซิร์ฟเวอร์เป็นผู้ตรวจสิทธิ์และกรองข้อมูล หน้าเว็บแสดงเมนูตามสิทธิ์
     // =====================================================================
     const AUTH = { token: '', uid: '', me: null, meLoaded: false };
@@ -1714,7 +1714,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function myUser() { const u = AUTH.me && AUTH.me.user; return (u && u.status === 'อนุมัติ') ? u : null; }
     function hasRole(r) { const u = myUser(); return !!(u && u.roles.indexOf(r) > -1); }
     function normPersonName(n) { return String(n || '').replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/, '').replace(/\s+/g, ''); }
-    // ปุ่ม AI: แอดมิน และสุปที่ลงข้อมูลเวรนั้นเท่านั้น (ผู้ที่ยังไม่ลงทะเบียน ใช้ได้ตามเดิมระหว่างยังปิดล็อก)
+    // ปุ่ม AI: แอดมิน และผู้ตรวจการที่ลงข้อมูลเวรนั้นเท่านั้น (ผู้ที่ยังไม่ลงทะเบียน ใช้ได้ตามเดิมระหว่างยังปิดล็อก)
     function aiAllowedForShift(row) {
       const u = myUser();
       if (!u) return !(AUTH.me && AUTH.me.lock);
@@ -1723,6 +1723,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const me = normPersonName(u.name);
       return !!me && String((row || {})['พยาบาลตรวจการ'] || '').split('/').some(n => normPersonName(n) === me);
     }
+    function roleText(r) { return r === 'สุป' ? 'พยาบาลตรวจการ' : r; } // ค่าในชีตยังเป็นคำเดิม เปลี่ยนเฉพาะที่แสดง
     function isWardOnly() { const u = myUser(); return !!(u && u.roles.length && u.roles.every(r => r === 'ตึก')); }
 
     // เมนูที่แต่ละบทบาทเห็น (null = เห็นทั้งหมด) — มีหลายบทบาทเห็นรวมกัน
@@ -1834,7 +1835,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       if (!AUTH.token) { name = 'ยังไม่ได้เข้าสู่ระบบ LINE'; sub = 'แตะเพื่อเข้าสู่ระบบ'; }
       else if (!AUTH.meLoaded) { name = window.__liffName || 'กำลังตรวจสอบบัญชี...'; sub = ''; }
       else if (!u) { name = window.__liffName || 'ผู้ใช้ LINE'; sub = 'แตะเพื่อลงทะเบียนใช้งาน'; }
-      else if (u.status === 'อนุมัติ') { name = u.name; sub = (u.roles || []).join(' • ') + (u.wards && u.wards.length ? ' • ' + u.wards.join(', ') : ''); }
+      else if (u.status === 'อนุมัติ') { name = u.name; sub = (u.roles || []).map(roleText).join(' • ') + (u.wards && u.wards.length ? ' • ' + u.wards.join(', ') : ''); }
       else if (u.status === 'ระงับ') { name = u.name; sub = 'บัญชีถูกระงับ'; }
       else { name = u.name; sub = 'รอแอดมินอนุมัติ'; }
       return `<button type="button" class="sv-user" onclick="openAccount()">
@@ -1863,7 +1864,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         body = `<div class="ag-icon"><i class="fa-solid fa-ban"></i></div><h2>บัญชีนี้ถูกระงับการใช้งาน</h2><p>กรุณาติดต่อแอดมินของระบบ</p>`;
       } else {
         body = `<div class="ag-icon"><i class="fa-solid fa-hourglass-half"></i></div><h2>ลงทะเบียนแล้ว รอแอดมินอนุมัติ</h2>
-          <p><b>${esc(u.name)}</b><br>${esc((u.roles || []).join(', '))}${u.wards && u.wards.length ? ' • ตึก ' + esc(u.wards.join(', ')) : ''}</p>
+          <p><b>${esc(u.name)}</b><br>${esc((u.roles || []).map(roleText).join(', '))}${u.wards && u.wards.length ? ' • ตึก ' + esc(u.wards.join(', ')) : ''}</p>
           <button type="button" class="ag-btn" onclick="recheckMe()"><i class="fa-solid fa-rotate"></i> ตรวจสอบอีกครั้ง</button>
           <button type="button" class="ag-link" onclick="openRegister()">แก้ไขข้อมูลที่ลงทะเบียน</button>`;
       }
@@ -1890,7 +1891,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         title: 'บัญชีของฉัน',
         html: `<div class="text-left text-sm space-y-2">
             <div><b>ชื่อ:</b> ${esc(u.name)}</div>
-            <div><b>บทบาท:</b> ${esc((u.roles || []).join(', ') || '-')}</div>
+            <div><b>บทบาท:</b> ${esc((u.roles || []).map(roleText).join(', ') || '-')}</div>
             <div><b>ตึก:</b> ${esc((u.wards || []).join(', ') || '-')}</div>
             <div><b>สถานะ:</b> ${esc(u.status)}</div>
             <div class="text-xs text-slate-400">ล็อกสิทธิ์: ${AUTH.me.lock ? 'เปิดอยู่' : 'ยังปิดอยู่ (ทุกคนใช้ได้ตามเดิม)'}</div></div>`,
@@ -1919,7 +1920,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
               <input id="rg-name" class="w-full border rounded-lg px-3 py-2 mt-1" list="rg-names" value="${esc(u.name || '')}" placeholder="ชื่อ-นามสกุลจริง (ใช้จับคู่กับชื่อพยาบาลตรวจการ)">
               <datalist id="rg-names">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist></div>
             <div><label class="font-bold">บทบาท (เลือกได้หลายอย่าง)</label>
-              <div class="flex flex-wrap gap-2 mt-1">${['ตึก', 'สุป', 'ทีมบริหาร'].map(r => `<label class="ward-pill"><input type="checkbox" name="rg-role" value="${r}" ${roles.indexOf(r) > -1 ? 'checked' : ''}><span>${r === 'ตึก' ? 'พยาบาลประจำตึก' : r === 'สุป' ? 'พยาบาลตรวจการ (สุป)' : 'ทีมบริหาร'}</span></label>`).join('')}</div></div>
+              <div class="flex flex-wrap gap-2 mt-1">${['ตึก', 'สุป', 'ทีมบริหาร'].map(r => `<label class="ward-pill"><input type="checkbox" name="rg-role" value="${r}" ${roles.indexOf(r) > -1 ? 'checked' : ''}><span>${r === 'ตึก' ? 'พยาบาลประจำตึก' : r === 'สุป' ? 'พยาบาลตรวจการ' : 'ทีมบริหาร'}</span></label>`).join('')}</div></div>
             <div><label class="font-bold">ตึกที่ปฏิบัติงาน (สำหรับพยาบาลประจำตึก เลือกได้หลายตึก)</label>
               ${wardCheckboxes(me.depts, u.wards || [], 'rg-ward')}</div>
             <p class="text-xs text-slate-400">ระบบใช้บัญชี LINE ของคุณยืนยันตัวตน ${me.firstUser ? '• คุณเป็นผู้ใช้คนแรก จะได้สิทธิ์แอดมินทันที' : '• หลังส่งแล้วรอแอดมินอนุมัติ'}</p>
@@ -1973,7 +1974,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       view.innerHTML = `<div class="rd-wrap"><div class="rd-sec text-center" style="padding:28px 18px">
           <div class="rd-hero-ico" style="margin:0 auto 12px;width:56px;height:56px;font-size:24px"><i class="fa-solid ${on ? 'fa-hospital-user' : 'fa-lock'}"></i></div>
           <h2 style="font-family:var(--lx-head);font-size:1.3rem;color:#0E3A24;margin-bottom:6px">${on ? 'บันทึกข้อมูลรายวันของตึก' : 'ระบบตึกกรอกเองยังไม่เปิดใช้งาน'}</h2>
-          <p class="text-sm text-slate-500 mb-4">${on ? 'กำลังเปิดหน้าบันทึกข้อมูลของตึก...' : 'แอดมินจะเปิดใช้พร้อมระบบสแกน QR เยี่ยมตึก ระหว่างนี้สุปเป็นผู้บันทึกข้อมูลตามเดิม'}</p>
+          <p class="text-sm text-slate-500 mb-4">${on ? 'กำลังเปิดหน้าบันทึกข้อมูลของตึก...' : 'แอดมินจะเปิดใช้พร้อมระบบสแกน QR เยี่ยมตึก ระหว่างนี้ผู้ตรวจการเป็นผู้บันทึกข้อมูลตามเดิม'}</p>
           ${on ? `<a href="${WARD_PAGE}" class="vp-btn" style="display:inline-flex;width:auto;padding:11px 22px;text-decoration:none"><i class="fa-solid fa-arrow-right"></i> เปิดหน้าบันทึกข้อมูลตึก</a>` : ''}
         </div></div>`;
       if (on) setTimeout(() => { location.href = WARD_PAGE; }, 250);
@@ -2004,7 +2005,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           <div class="space-y-2">${list.length ? list.map(u => `<div class="flex flex-wrap items-center gap-3 p-3 rounded-xl border border-slate-100 bg-slate-50">
               ${u.picture ? `<img src="${esc(u.picture)}" class="w-10 h-10 rounded-full object-cover" alt="">` : '<i class="fa-solid fa-circle-user text-3xl text-slate-300"></i>'}
               <div class="flex-1 min-w-[180px]"><div class="font-bold text-slate-800">${esc(u.name)} <span class="text-xs font-normal text-slate-400">LINE: ${esc(u.lineName)}</span></div>
-                <div class="flex flex-wrap gap-1 mt-1">${(u.roles || []).map(r => chip(r, 'bg-violet-100 text-violet-700')).join('')}${(u.wards || []).map(w => chip(w, 'bg-emerald-100 text-emerald-700')).join('')}
+                <div class="flex flex-wrap gap-1 mt-1">${(u.roles || []).map(r => chip(roleText(r), 'bg-violet-100 text-violet-700')).join('')}${(u.wards || []).map(w => chip(w, 'bg-emerald-100 text-emerald-700')).join('')}
                   ${chip(u.status, u.status === 'อนุมัติ' ? 'bg-teal-100 text-teal-700' : u.status === 'ระงับ' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700')}</div>
                 <div class="text-[11px] text-slate-400 mt-1">ลงทะเบียน ${esc(u.registeredAt)}${u.updatedBy ? ' • ล่าสุดโดย ' + esc(u.updatedBy) + ' ' + esc(u.updatedAt) : ''}</div></div>
               <div class="flex gap-2">${u.status !== 'อนุมัติ' ? `<button type="button" onclick="adminQuick('${esc(u.userId)}','อนุมัติ')" class="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-sm font-bold"><i class="fa-solid fa-check"></i> อนุมัติ</button>` : ''}
@@ -2026,7 +2027,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         title: 'แก้ไขสิทธิ์ผู้ใช้', width: 640,
         html: `<div class="text-left text-sm space-y-3">
             <div><label class="font-bold">ชื่อ-นามสกุล</label><input id="ad-name" class="w-full border rounded-lg px-3 py-2 mt-1" value="${esc(u.name)}"></div>
-            <div><label class="font-bold">บทบาท</label><div class="flex flex-wrap gap-2 mt-1">${['แอดมิน', 'ทีมบริหาร', 'สุป', 'ตึก'].map(r => `<label class="ward-pill"><input type="checkbox" name="ad-role" value="${r}" ${u.roles.indexOf(r) > -1 ? 'checked' : ''}><span>${r}</span></label>`).join('')}</div></div>
+            <div><label class="font-bold">บทบาท</label><div class="flex flex-wrap gap-2 mt-1">${['แอดมิน', 'ทีมบริหาร', 'สุป', 'ตึก'].map(r => `<label class="ward-pill"><input type="checkbox" name="ad-role" value="${r}" ${u.roles.indexOf(r) > -1 ? 'checked' : ''}><span>${roleText(r)}</span></label>`).join('')}</div></div>
             <div><label class="font-bold">ตึก</label>${wardCheckboxes(USERS_ADMIN.depts, u.wards || [], 'ad-ward')}</div>
             <div><label class="font-bold">สถานะ</label><select id="ad-status" class="w-full border rounded-lg px-3 py-2 mt-1">${['อนุมัติ', 'รออนุมัติ', 'ระงับ'].map(s => `<option ${s === u.status ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
           </div>`,
@@ -2065,7 +2066,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
 
     // =====================================================================
-    // 🛡️ สุปสแกน QR เยี่ยมตึก + ลงชื่อ (หลักฐานการตรวจเยี่ยม)
+    // 🛡️ ผู้ตรวจการสแกน QR เยี่ยมตึก + ลงชื่อ (หลักฐานการตรวจเยี่ยม)
     // =====================================================================
     const VISIT_SHEET = 'สุปเยี่ยมตึก';
     const ROUND_SHEET = 'Supervisor_Rounds';
@@ -2073,20 +2074,20 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function canAssess() { return !!myUser() && (hasRole('แอดมิน') || hasRole('สุป')); }
     function roundingOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.rounding); }
     function qrOn() { return !!(AUTH.me && AUTH.me.settings && AUTH.me.settings.qr); }
-    // หน้าตึก (ward.html) เปิดใช้ได้ตลอด • ปุ่ม "ดึงข้อมูลที่ตึกลง" ในฟอร์มสุปเปิดพร้อมสวิตช์สแกน QR เยี่ยมตึก
+    // หน้าตึก (ward.html) เปิดใช้ได้ตลอด • ปุ่ม "ดึงข้อมูลที่ตึกลง" ในฟอร์มผู้ตรวจการเปิดพร้อมสวิตช์สแกน QR เยี่ยมตึก
     function wardPullOn() { const st = AUTH.me && AUTH.me.settings; return !!(st && (st.wardPull || st.qr)); }
     const WARD_PAGE = 'ward.html';
-    // โหมดกรอกข้อมูลรายตึก: 'y' = ตึกกรอกเอง (ค่าเริ่มต้น) / 'x' = สุปกรอกให้
+    // โหมดกรอกข้อมูลรายตึก: 'y' = ตึกกรอกเอง (ค่าเริ่มต้น) / 'x' = ผู้ตรวจการกรอกให้
     function wardMode(ward) { const m = (AUTH.me && AUTH.me.settings && AUTH.me.settings.wardModes) || {}; return m[String(ward || '').trim()] === 'x' ? 'x' : 'y'; }
     function wardCantEdit(ward) { return !!myUser() && !hasRole('แอดมิน') && !hasRole('สุป') && hasRole('ตึก') && wardMode(ward) === 'x'; }
-    function modeChipHtml(ward) { return wardMode(ward) === 'x' ? '<div class="mode-chip" title="สุปเป็นผู้กรอกข้อมูลให้"><i class="fa-solid fa-user-nurse"></i> สุปกรอกให้</div>' : ''; }
+    function modeChipHtml(ward) { return ''; } // ป้ายโหมดบนการ์ดตึก: ปิดไว้จนกว่าจะประกาศใช้
     function showRecordReadOnly(sheet, idx, ward) {
       const row = idx !== null && idx !== undefined ? (globalData.tables[sheet] || [])[idx] : null;
       const rows = row ? Object.keys(row).filter(k => !['Code', 'ID'].includes(k) && String(row[k] ?? '').trim() !== '' && String(row[k]) !== '0')
         .map(k => `<div class="flex justify-between gap-3 py-1 border-b border-slate-100"><span class="text-slate-500">${esc(k)}</span><b class="text-right">${esc(row[k])}</b></div>`).join('') : '';
       Swal.fire({
         title: `ตึก ${esc(ward)}`, width: 560,
-        html: `<div class="text-sm text-left"><div class="p-2 mb-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-user-nurse"></i> ตึกนี้ตั้งค่าให้ <b>สุปเป็นผู้กรอกข้อมูล</b> ตึกดูข้อมูลได้อย่างเดียว</div>${rows || '<div class="text-center text-slate-400 py-4">สุปยังไม่ได้กรอกข้อมูลเวรนี้</div>'}</div>`,
+        html: `<div class="text-sm text-left"><div class="p-2 mb-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-user-nurse"></i> ตึกนี้ตั้งค่าให้ <b>ผู้ตรวจการเป็นผู้กรอกข้อมูล</b> ตึกดูข้อมูลได้อย่างเดียว</div>${rows || '<div class="text-center text-slate-400 py-4">ผู้ตรวจการยังไม่ได้กรอกข้อมูลเวรนี้</div>'}</div>`,
         confirmButtonText: 'ปิด'
       });
     }
@@ -2113,7 +2114,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     function visitChipHtml(id, ward) {
       if (!qrOn()) return '';
       const v = visitsFor(id, ward).filter(x => x['ลายเซ็นสุป'])[0];
-      return v ? `<div class="visit-chip" title="${esc(v['สุปผู้เยี่ยม'])}"><i class="fa-solid fa-shield-halved"></i> สุปเยี่ยม ${esc(timeOf(v['เวลาสแกน']))} น.</div>` : '';
+      return v ? `<div class="visit-chip" title="${esc(v['สุปผู้เยี่ยม'])}"><i class="fa-solid fa-shield-halved"></i> ผู้ตรวจการเยี่ยม ${esc(timeOf(v['เวลาสแกน']))} น.</div>` : '';
     }
 
     function renderVisitPanel(sheet, rec, dept) {
@@ -2126,19 +2127,19 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const signed = visitsFor(id, ward).filter(v => v['ลายเซ็นสุป']);
       let html = `<div class="visit-panel">
           <div class="vp-head"><span class="vp-ico"><i class="fa-solid fa-shield-halved"></i></span>
-            <div><b>สุปตรวจเยี่ยมตึก ${esc(ward)}</b><small>สแกน QR ที่ติดในตึก แล้วลงชื่อเป็นหลักฐาน • ${esc(date)} ${esc(shift)}</small></div></div>`;
+            <div><b>ผู้ตรวจการตรวจเยี่ยมตึก ${esc(ward)}</b><small>สแกน QR ที่ติดในตึก แล้วลงชื่อเป็นหลักฐาน • ${esc(date)} ${esc(shift)}</small></div></div>`;
       html += signed.length ? signed.map(v => `<div class="vp-row">
-            <img src="${esc(v['ลายเซ็นสุป'])}" data-url="${esc(v['ลายเซ็นสุป'])}" class="vp-sig" alt="ลายเซ็นสุป" onclick="openFileViewer(this.dataset.url, 'ลายเซ็นสุป')">
+            <img src="${esc(v['ลายเซ็นสุป'])}" data-url="${esc(v['ลายเซ็นสุป'])}" class="vp-sig" alt="ลายเซ็นผู้ตรวจการ" onclick="openFileViewer(this.dataset.url, 'ลายเซ็นผู้ตรวจการ')">
             <div class="min-w-0"><b>${esc(v['สุปผู้เยี่ยม'])}</b>
               <div class="vp-time"><i class="fa-regular fa-clock"></i> มาถึงตึก ${esc(timeOf(v['เวลาสแกน']))} น. <span>(${esc(dateOf(v['เวลาสแกน']))})</span></div></div>
-          </div>`).join('') : `<div class="vp-empty">ยังไม่มีสุปสแกนเยี่ยมตึกในเวรนี้</div>`;
+          </div>`).join('') : `<div class="vp-empty">ยังไม่มีผู้ตรวจการสแกนเยี่ยมตึกในเวรนี้</div>`;
       if (canAssess()) html += `<button type="button" class="vp-btn" onclick="startVisitScan()"><i class="fa-solid fa-qrcode"></i> สแกน QR ตึก ${esc(ward)}</button>`;
       html += '</div>';
       box.innerHTML = html;
       box.classList.remove('hidden');
     }
 
-    // ---------- จำนวนเวรของบุคลากร: นับจากรายชื่อในใบเวรที่สุปบันทึก (IPD/OPD) รายเดือน ----------
+    // ---------- จำนวนเวรของบุคลากร: นับจากรายชื่อในใบเวรที่ผู้ตรวจการบันทึก (IPD/OPD) รายเดือน ----------
     const SS = { y: 0, m: 0, pos: 'ทั้งหมด', ward: '', q: '', cache: {}, rows: [], people: [] };
     const SS_SHIFTS = ['เวรเช้า', 'เวรบ่าย', 'เวรดึก'];
     const SS_SHORT = { 'เวรเช้า': 'ช', 'เวรบ่าย': 'บ', 'เวรดึก': 'ด' };
@@ -2244,7 +2245,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
             <label>เกณฑ์ไม่เกิน (เวร/เดือน)<input type="number" min="0" inputmode="numeric" value="${limit || ''}" placeholder="ไม่กำหนด" onchange="ssSetLimit(this.value)"></label>
           </div>
           <div class="ss-pos">${['ทั้งหมด'].concat(SS_POS).map(k => `<button type="button" class="${SS.pos === k ? 'on' : ''}" onclick="SS.pos='${k}';renderStaffShifts()">${k}${k === 'ทั้งหมด' ? '' : ` <small>${posCount(k)}</small>`}</button>`).join('')}</div>
-          <p class="text-xs text-slate-500 mt-2">นับจากรายชื่อบุคลากรในใบเวรที่สุปบันทึก • รายชื่อเวรดึกที่จัดไว้ในใบเวรบ่าย นับเป็นเวรดึกของวันนั้น • แตะชื่อเพื่อดูรายละเอียดรายวัน</p>
+          <p class="text-xs text-slate-500 mt-2">นับจากรายชื่อบุคลากรในใบเวรที่ผู้ตรวจการบันทึก • รายชื่อเวรดึกที่จัดไว้ในใบเวรบ่าย นับเป็นเวรดึกของวันนั้น • แตะชื่อเพื่อดูรายละเอียดรายวัน</p>
         </section>
         <div class="ss-tiles">
           <div><b>${loading ? '…' : list.length}</b><span>บุคลากรที่ขึ้นเวร</span></div>
@@ -2278,7 +2279,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       });
     }
 
-    // ---------- คำขอแก้ไขข้อมูลของตึก: ตึกแก้เวรที่สุปลงชื่อแล้วต้องให้สุปหรือแอดมินยืนยัน ----------
+    // ---------- คำขอแก้ไขข้อมูลของตึก: ตึกแก้เวรที่ผู้ตรวจการลงชื่อแล้วต้องให้ผู้ตรวจการหรือแอดมินยืนยัน ----------
     const WARD_REQS = { list: [], at: 0, loading: false };
     function reqWardKey(s) { return String(s || '').replace(/^ตึก\s*/, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
     function reqIdParts(id) {
@@ -2307,7 +2308,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       if (!list.length || !container) return;
       const box = document.createElement('div');
       box.className = 'wr-banner';
-      box.innerHTML = `<div class="wr-banner-h"><i class="fa-solid fa-bell"></i> คำขอแก้ไขข้อมูลจากตึก ${list.length} รายการ <small>ตึกขอแก้เวรที่สุปลงชื่อรับรองแล้ว • แตะเพื่อพิจารณา</small></div>
+      box.innerHTML = `<div class="wr-banner-h"><i class="fa-solid fa-bell"></i> คำขอแก้ไขข้อมูลจากตึก ${list.length} รายการ <small>ตึกขอแก้เวรที่ผู้ตรวจการลงชื่อรับรองแล้ว • แตะเพื่อพิจารณา</small></div>
         <div class="wr-banner-list">${list.map(r => `<button type="button" onclick="reviewWardReq('${esc(r['รหัสคำขอ'])}')"><b>${esc(r['หน่วยงาน'])}</b> ${esc(r['วันที่'])} ${esc(r['เวร'])}<span>${esc(r['ผู้ขอ'])}</span></button>`).join('')}</div>`;
       container.insertBefore(box, container.firstChild);
     }
@@ -2337,11 +2338,11 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
         WARD_REQS.list = WARD_REQS.list.filter(x => x['รหัสคำขอ'] !== id);
         if (currentSheet === 'DailyRecord') showDailyRecord();
         Swal.fire({ icon: 'success', title: approve ? 'ยืนยันการแก้ไขแล้ว' : 'ไม่อนุมัติคำขอแล้ว',
-          text: approve ? 'ข้อมูลของตึกอัปเดตแล้ว — ถ้าต้องการให้ใบของสุปตรงกัน เปิดการ์ดตึกแล้วกด "ดึงข้อมูลที่ตึกลง"' : 'ตึกจะเห็นเหตุผลในหน้าบันทึกข้อมูลของตึก' });
+          text: approve ? 'ข้อมูลของตึกอัปเดตแล้ว — ถ้าต้องการให้ใบของผู้ตรวจการตรงกัน เปิดการ์ดตึกแล้วกด "ดึงข้อมูลที่ตึกลง"' : 'ตึกจะเห็นเหตุผลในหน้าบันทึกข้อมูลของตึก' });
       } catch (e) { Swal.fire({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message }); }
     }
 
-    // ---------- ดึงข้อมูลที่ตึกลงไว้ (ชีต IPD_ตึก / OPD_ตึก) มาเติมในฟอร์มของสุป ----------
+    // ---------- ดึงข้อมูลที่ตึกลงไว้ (ชีต IPD_ตึก / OPD_ตึก) มาเติมในฟอร์มของผู้ตรวจการ ----------
     let WARD_PULL = null;
     async function renderWardPull(sheet, rec, dept) {
       const box = document.getElementById('wardPull');
@@ -2459,7 +2460,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const r = await Swal.fire({
         icon: 'success', title: `สแกนถูกต้อง • ตึก ${esc(ctx.ward)}`,
         html: `<div class="text-sm mb-3">มาถึงตึกเวลา <b>${esc(timeOf(scan.time))} น.</b><br>${esc(scan.name)}</div>
-          <div class="text-left text-xs font-bold text-slate-600 mb-1">ลงชื่อสุป</div>
+          <div class="text-left text-xs font-bold text-slate-600 mb-1">ลงชื่อผู้ตรวจการ</div>
           <canvas id="visitSig" class="sig-pad" style="width:100%;height:150px;touch-action:none"></canvas>
           <button type="button" onclick="sigClear('visitSig')" class="text-xs text-rose-600 mt-1"><i class="fa-solid fa-eraser"></i> ล้างลายเซ็น</button>`,
         showCancelButton: true, confirmButtonText: 'บันทึกลายเซ็น', cancelButtonText: 'ยกเลิก', allowOutsideClick: false,
@@ -2521,7 +2522,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       depts.forEach(d => { const t = d['ประเภท'] || 'อื่น ๆ'; (groups[t] = groups[t] || []).push(String(d['แผนก']).trim()); });
       const wardOptions = Object.keys(groups).map(t => `<optgroup label="${esc(t)}">${groups[t].map(n => `<option value="${esc(n)}" ${n === RD.ward ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('');
       if (!canAssess()) {
-        view.innerHTML = `<div class="rd-wrap"><div class="rd-sec text-center text-slate-500 py-10">หน้านี้ใช้ได้เฉพาะพยาบาลตรวจการ (สุป) หรือแอดมินที่ลงทะเบียนและได้รับอนุมัติแล้ว</div></div>`;
+        view.innerHTML = `<div class="rd-wrap"><div class="rd-sec text-center text-slate-500 py-10">หน้านี้ใช้ได้เฉพาะพยาบาลตรวจการ หรือแอดมินที่ลงทะเบียนและได้รับอนุมัติแล้ว</div></div>`;
         return;
       }
       view.innerHTML = `<div class="rd-wrap">
@@ -2816,7 +2817,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       const st = SETTINGS_DATA.settings || {}, cur = st.wardModes || {};
       if (!!st.rounding !== SETTINGS_DRAFT.rounding || !!st.qr !== SETTINGS_DRAFT.qr) return true;
       const curS = st.wardShifts || {};
-      const fixed = new Set((SETTINGS_DATA.wards || []).filter(w => w.supOnly).map(w => w.ward)); // หน่วยที่สุปบันทึกเสมอ ไม่นับเป็นการแก้
+      const fixed = new Set((SETTINGS_DATA.wards || []).filter(w => w.supOnly).map(w => w.ward)); // หน่วยที่ผู้ตรวจการบันทึกเสมอ ไม่นับเป็นการแก้
       if (Object.keys(SETTINGS_DRAFT.wardShifts || {}).some(w => !fixed.has(w) && (curS[w] === 2 ? 2 : 3) !== SETTINGS_DRAFT.wardShifts[w])) return true;
       return Object.keys(SETTINGS_DRAFT.wardModes).some(w => !fixed.has(w) && (cur[w] === 'x' ? 'x' : 'y') !== SETTINGS_DRAFT.wardModes[w]);
     }
@@ -2858,38 +2859,38 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
             <div class="rd-sec-h"><i class="fa-solid fa-users-gear text-amber-600"></i> โหมดการกรอกข้อมูลและจำนวนเวรรายตึก</div>
             <div class="qr-item mb-2" style="justify-content:space-between"><span class="qr-ward">หน้าตึก</span><code>${esc(wardPageUrl())}</code>
               <button type="button" onclick="copyText(wardPageUrl())" aria-label="คัดลอกลิงก์"><i class="fa-regular fa-copy"></i></button></div>
-            <p class="text-xs text-slate-500 mb-1"><b>หน่วยงานที่ขึ้นต้นด้วย OPD และเวรเปล</b> สุปเป็นผู้บันทึกเสมอ ตึกดูข้อมูลได้อย่างเดียว</p>
+            <p class="text-xs text-slate-500 mb-1"><b>หน่วยงานที่ขึ้นต้นด้วย OPD และเวรเปล</b> ผู้ตรวจการเป็นผู้บันทึกเสมอ ตึกดูข้อมูลได้อย่างเดียว</p>
             <p class="text-xs text-slate-500 mb-1"><b>จำนวนเวร</b> = เวรที่ตึกลงข้อมูลเองในหน้าตึก (3 เวร = เช้า บ่าย ดึก • 2 เวร = เช้า บ่าย) ค่าเริ่มต้น IPD 3 เวร / OPD 2 เวร</p>
-            <p class="text-xs text-slate-500 mb-3"><b>ตึกกรอกเอง</b> = ตึกกรอกยอดผ่านโทรศัพท์ • <b>สุปกรอกให้</b> = ตึกดูได้อย่างเดียว • ตอนนี้สุปกรอกให้ ${nX} ตึก / ตึกกรอกเอง ${wards.length - nX} ตึก</p>
+            <p class="text-xs text-slate-500 mb-3"><b>ตึกกรอกเอง</b> = ตึกกรอกยอดผ่านโทรศัพท์ • <b>ผู้ตรวจการกรอกให้</b> = ตึกดูได้อย่างเดียว • ตอนนี้ผู้ตรวจการกรอกให้ ${nX} ตึก / ตึกกรอกเอง ${wards.length - nX} ตึก</p>
             <div class="flex flex-wrap gap-2 mb-3">
               <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('y')"><i class="fa-solid fa-mobile-screen"></i> ทุกตึกกรอกเอง</button>
-              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('x')"><i class="fa-solid fa-user-nurse"></i> สุปกรอกให้ทุกตึก</button>
+              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('x')"><i class="fa-solid fa-user-nurse"></i> ผู้ตรวจการกรอกให้ทุกตึก</button>
             </div>
             <div class="mode-list">${wards.map((w, i) => { const m = d.wardModes[w], n = d.wardShifts[w];
               const changed = ((saved.wardModes || {})[w] === 'x' ? 'x' : 'y') !== m || (((saved.wardShifts || {})[w] === 2) ? 2 : 3) !== n;
-              if ((SETTINGS_DATA.wards[i] || {}).supOnly) return `<div class="mode-item"><b>${esc(w)}</b><span class="mode-fixed"><i class="fa-solid fa-user-shield"></i> สุปบันทึกเสมอ</span></div>`;
+              if ((SETTINGS_DATA.wards[i] || {}).supOnly) return `<div class="mode-item"><b>${esc(w)}</b><span class="mode-fixed"><i class="fa-solid fa-user-shield"></i> ผู้ตรวจการบันทึกเสมอ</span></div>`;
               return `<div class="mode-item${changed ? ' changed' : ''}"><b>${esc(w)}</b>
                 <span class="flex flex-wrap gap-1 justify-end">
                 <span class="set-seg" title="จำนวนเวรที่ตึกลงข้อมูล"><button type="button" class="${n === 3 ? 'on' : ''}" onclick="draftShifts(${i}, 3)">3 เวร</button><button type="button" class="${n === 2 ? 'on' : ''}" onclick="draftShifts(${i}, 2)">2 เวร</button></span>
-                <span class="set-seg"><button type="button" class="${m === 'x' ? 'on x' : ''}" onclick="draftWard(${i}, 'x')">สุปกรอกให้</button><button type="button" class="${m === 'y' ? 'on' : ''}" onclick="draftWard(${i}, 'y')">ตึกกรอกเอง</button></span></span></div>`; }).join('')}</div>
+                <span class="set-seg"><button type="button" class="${m === 'x' ? 'on x' : ''}" onclick="draftWard(${i}, 'x')">ผู้ตรวจการกรอกให้</button><button type="button" class="${m === 'y' ? 'on' : ''}" onclick="draftWard(${i}, 'y')">ตึกกรอกเอง</button></span></span></div>`; }).join('')}</div>
           </section>
 
           <section class="rd-sec">
             <div class="set-row">
-              <div class="min-w-0"><b>เมนูบันทึกการตรวจเยี่ยมและประเมินคุณภาพ</b><small>เปิด = สุปเห็นเมนู ส่วนประเมินในฟอร์มตึก และผลบนแดชบอร์ด • ปิด = เห็นเฉพาะแอดมิน</small></div>
+              <div class="min-w-0"><b>เมนูบันทึกการตรวจเยี่ยมและประเมินคุณภาพ</b><small>เปิด = ผู้ตรวจการเห็นเมนู ส่วนประเมินในฟอร์มตึก และผลบนแดชบอร์ด • ปิด = เห็นเฉพาะแอดมิน</small></div>
               ${sw('rounding', d.rounding)}
             </div>
           </section>
 
           <section class="rd-sec">
             <div class="set-row">
-              <div class="min-w-0"><b>สแกน QR เยี่ยมตึก + ปุ่มดึงข้อมูลที่ตึกลง</b><small>สุปสแกน QR ที่ติดในตึก ลงชื่อ และบันทึกเวลามาถึงเป็นหลักฐาน • ในฟอร์มของสุปมีปุ่ม "ดึงข้อมูลที่ตึกลง" (หน้าตึกเปิดให้ลงข้อมูลได้ตลอด ไม่ขึ้นกับสวิตช์นี้) • การเปิดต้องใส่รหัส${d.qr && !saved.qr ? ' • <b class="text-emerald-700">ใส่รหัสแล้ว รอบันทึก</b>' : ''}</small></div>
+              <div class="min-w-0"><b>สแกน QR เยี่ยมตึก + ปุ่มดึงข้อมูลที่ตึกลง</b><small>ผู้ตรวจการสแกน QR ที่ติดในตึก ลงชื่อ และบันทึกเวลามาถึงเป็นหลักฐาน • ในฟอร์มของผู้ตรวจการมีปุ่ม "ดึงข้อมูลที่ตึกลง" (หน้าตึกเปิดให้ลงข้อมูลได้ตลอด ไม่ขึ้นกับสวิตช์นี้) • การเปิดต้องใส่รหัส${d.qr && !saved.qr ? ' • <b class="text-emerald-700">ใส่รหัสแล้ว รอบันทึก</b>' : ''}</small></div>
               ${sw('qr', d.qr)}
             </div>
             ${saved.qr && d.qr ? `<div class="mt-4">
               <div class="rd-sec-h"><i class="fa-solid fa-qrcode text-amber-600"></i> รหัส QR ประจำตึก
                 <button type="button" class="rd-allpass" onclick="copyAllQr()"><i class="fa-regular fa-copy"></i> คัดลอกทั้งหมด</button></div>
-              <p class="text-xs text-slate-500 mb-3">นำรหัสของแต่ละตึกไปสร้าง QR Code แล้วติดไว้ที่ตึกนั้น สุปต้องสแกน QR ของตึกให้ตรงจึงจะลงชื่อได้ • ถ้าต้องการใช้รหัสของตัวเอง แก้ได้ในชีต "QR ตึก"</p>
+              <p class="text-xs text-slate-500 mb-3">นำรหัสของแต่ละตึกไปสร้าง QR Code แล้วติดไว้ที่ตึกนั้น ผู้ตรวจการต้องสแกน QR ของตึกให้ตรงจึงจะลงชื่อได้ • ถ้าต้องการใช้รหัสของตัวเอง แก้ได้ในชีต "QR ตึก"</p>
               <div class="qr-list">${qr.map((q, i) => `<div class="qr-item"><span class="qr-ward">${esc(q.ward)}</span><code>${esc(q.code)}</code>
                   <button type="button" onclick="copyText(SETTINGS_DATA.qr[${i}].code)" aria-label="คัดลอกรหัส"><i class="fa-regular fa-copy"></i></button></div>`).join('')}</div></div>` : ''}
           </section>
@@ -2966,7 +2967,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       adminUpdateUser:    { method: 'POST', args: ['data'] },
       adminSetLock:       { method: 'POST', args: ['data'] },
       ensureShift:        { method: 'POST', args: ['data'] },
-      // สุปเยี่ยมตึก (สแกน QR + ลงชื่อ) / การตรวจเยี่ยมและประเมินคุณภาพ / ตั้งค่าระบบ
+      // ผู้ตรวจการเยี่ยมตึก (สแกน QR + ลงชื่อ) / การตรวจเยี่ยมและประเมินคุณภาพ / ตั้งค่าระบบ
       visitScan:          { method: 'POST', args: ['data'] },
       visitSign:          { method: 'POST', args: ['data'] },
       roundSave:          { method: 'POST', args: ['data'] },
@@ -2974,12 +2975,12 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
       adminSetSetting:    { method: 'POST', args: ['data'] },
       adminSetWardMode:   { method: 'POST', args: ['data'] },
       adminSaveSettings:  { method: 'POST', args: ['data'] },
-      // ระบบตึกกรอกเอง: สุปดึงข้อมูลที่ตึกลงไว้
+      // ระบบตึกกรอกเอง: ผู้ตรวจการดึงข้อมูลที่ตึกลงไว้
       wardEntryGet:       { method: 'POST', args: ['data'] },
-      // คำขอแก้ไขข้อมูลของตึก (เวรที่สุปลงชื่อแล้ว)
+      // คำขอแก้ไขข้อมูลของตึก (เวรที่ผู้ตรวจการลงชื่อแล้ว)
       wardEditRequests:   { method: 'POST', args: ['data'] },
       wardEditDecide:     { method: 'POST', args: ['data'] },
-      // จำนวนเวรของบุคลากร (สุป/แอดมิน)
+      // จำนวนเวรของบุคลากร (ผู้ตรวจการ/แอดมิน)
       staffShifts:        { method: 'POST', args: ['data'] }
     };
 
