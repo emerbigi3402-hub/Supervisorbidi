@@ -75,7 +75,7 @@
     .shift .dot.ok{background:#2E9B5C;box-shadow:0 0 0 3px rgba(46,155,92,.18)} .shift .dot.wait{background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.22)}
     .s-ok{color:#2E7D4F} .s-wait{color:#9A7023} .s-none{color:#8A8778}
     .shift.on .s-ok,.shift.on .s-wait,.shift.on .s-none{color:#F1D68A}
-    /* หลักฐานสุปเยี่ยม */
+    /* หลักฐานผู้ตรวจการเยี่ยม */
     .visit{display:flex;gap:.75rem;align-items:center;border:1px dashed var(--goldl);background:linear-gradient(135deg,#FFFBEA,#FFF6DC);border-radius:14px;padding:.65rem .75rem;margin-top:.5rem}
     .visit .sig{width:5.4rem;height:3.2rem;border-radius:10px;background:#fff;border:1px solid var(--line);object-fit:contain;flex:none}
     .visit .ico{width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--goldxl);color:var(--goldd);flex:none}
@@ -156,7 +156,7 @@
     .msel-opt input{width:1.15rem;height:1.15rem;accent-color:var(--green)}
     .msel-opt small{margin-left:auto}
     .msel-opt.off{opacity:.4}
-    /* การ์ดสถิติแบบหน้าสุป */
+    /* การ์ดสถิติแบบหน้าผู้ตรวจการ */
     .sc-wrap{padding:.9rem .85rem}
     .sc-h{font-family:var(--head);font-size:1rem;color:var(--greend);margin:.9rem .1rem .5rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
     .sc-wrap .sc-h:first-child{margin-top:0}
@@ -273,7 +273,7 @@
     .wopt.on{background:linear-gradient(145deg,#1F6B43,#0E3A24);color:#FFF8E6;border-color:var(--gold)}
     .grp-t{font-weight:800;font-size:.8rem;color:var(--goldd);letter-spacing:.04em;margin:.7rem 0 .35rem}
     .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 5.2rem + var(--safe-b));transform:translateX(-50%);background:#0E3A24;color:#FFF2C6;border:1px solid var(--gold);padding:.5rem 1rem;border-radius:999px;font-weight:700;font-size:.88rem;z-index:80;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
-    /* ===== จอกว้าง (แท็บเล็ต/คอมพิวเตอร์): ใช้เต็มจอเหมือนหน้าสุป ===== */
+    /* ===== จอกว้าง (แท็บเล็ต/คอมพิวเตอร์): ใช้เต็มจอเหมือนหน้าผู้ตรวจการ ===== */
     .hist-grid,.shift-grid{display:block}
     @media(min-width:700px){
       main{max-width:none;padding-left:1.4rem;padding-right:1.4rem}
@@ -577,7 +577,7 @@ function renderDrawer() {
   const dr = $('#drawer'); if (!dr || !S.boot) return;
   const u = S.boot.user || {};
   const item = (tab, extra) => `<button class="dr-item ${S.tab === tab ? 'on' : ''}" onclick="go('${tab}')"><i class="fa-solid ${PAGES[tab].icon} lead"></i>${PAGES[tab].label}${extra || ''}</button>`;
-  const wItem = (w) => { const d = deptOf(w); const tag = (d.supOnly || supOnly(w)) ? 'สุปบันทึก' : d.mode === 'x' ? 'ผู้ตรวจการกรอก' : (canEdit(w) ? '' : 'ดูอย่างเดียว');
+  const wItem = (w) => { const d = deptOf(w); const tag = (d.supOnly || supOnly(w)) ? 'ผู้ตรวจการบันทึก' : (canEdit(w) ? '' : 'ดูอย่างเดียว');
     return `<button class="dr-item ${S.tab === 'entry' && S.ward === w ? 'on' : ''}" onclick="pickWard('${esc(w)}')"><i class="fa-solid fa-hospital lead"></i>${esc(wardTitle(w))}${tag ? `<small>${tag}</small>` : ''}</button>`; };
   let wardList;
   if (S.wards.length > 8) {
@@ -665,7 +665,7 @@ function registerScreen(extra) {
       <h3><span class="tag gold">1</span> ตึก/หน่วยงานที่ปฏิบัติงาน</h3>
       <p class="tiny muted" style="margin:.1rem 0 .4rem">เลือกได้มากกว่า 1 ตึก (ตึกแรกใช้ค้นหารายชื่อ)</p>
       ${['IPD', 'OPD'].map(t => groups[t].length ? `<div class="grp-t">${t === 'IPD' ? 'ผู้ป่วยใน (IPD)' : 'ผู้ป่วยนอก (OPD)'}</div>
-        ${t === 'OPD' ? '<p class="tiny muted" style="margin:-.15rem 0 .4rem"><i class="fa-solid fa-user-shield"></i> หน่วยที่ขึ้นต้นด้วย OPD และเวรเปล สุปเป็นผู้บันทึก ลงทะเบียนเพื่อดูข้อมูลได้</p>' : ''}
+        ${t === 'OPD' ? '<p class="tiny muted" style="margin:-.15rem 0 .4rem"><i class="fa-solid fa-user-shield"></i> หน่วยที่ขึ้นต้นด้วย OPD และเวรเปล ผู้ตรวจการเป็นผู้บันทึก ลงทะเบียนเพื่อดูข้อมูลได้</p>' : ''}
         <div class="wgrid">${groups[t].map(n => `<button class="wopt ${R.wards.includes(n) ? 'on' : ''}" onclick="regToggleWard('${esc(n)}')">${esc(n)}</button>`).join('')}</div>` : '').join('')}
     </div>
     <div class="card">
@@ -745,7 +745,7 @@ function visitsOf(ward, date, shift) {
   const mm = monthOf(date); if (!mm) return [];
   return (mm.data.visits || []).filter(v => wardKey(v['หน่วยงาน']) === wardKey(ward) && (sameShift(v['ID เวร'], date, shift) || (beNum(v['วันที่']) === beNum(date) && v['เวร'] === shift)));
 }
-// เวรที่สุปสแกน QR และลงชื่อแล้ว = ล็อก (ตึกแก้ได้ผ่านคำขอให้สุป/แอดมินยืนยัน)
+// เวรที่ผู้ตรวจการสแกน QR และลงชื่อแล้ว = ล็อก (ตึกแก้ได้ผ่านคำขอให้ผู้ตรวจการ/แอดมินยืนยัน)
 function signedOf(ward, date, shift) { return visitsOf(ward, date, shift).find(v => String(v['ลายเซ็นสุป'] || '').trim()) || null; }
 function reqsOf(ward, date, shift) {
   const mm = monthOf(date); if (!mm) return [];
@@ -836,7 +836,7 @@ async function renderEntry() {
         <div class="ward-badge">${esc(ward.length > 5 ? ward.slice(0, 4) : ward)}</div>
         <div class="grow"><h2 style="margin:0">${esc(ward)}</h2>
           <div class="row wrap" style="gap:.35rem;margin-top:.2rem"><span class="tag green">${type}</span><span class="tag">${shifts.length} เวร</span>
-          ${(d.supOnly || supOnly(ward)) ? '<span class="tag gold">สุปบันทึกเสมอ</span>' : d.mode === 'x' ? '<span class="tag gold">ผู้ตรวจการกรอกให้</span>' : '<span class="tag">ตึกกรอกเอง</span>'}</div></div>
+          ${(d.supOnly || supOnly(ward)) ? '<span class="tag gold">ผู้ตรวจการบันทึกเสมอ</span>' : ''}</div></div>
       </div>
       <div class="datebar" style="margin-top:.85rem">
         <button class="dbtn" onclick="shiftDate(-1)" aria-label="วันก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
@@ -845,16 +845,16 @@ async function renderEntry() {
         <button class="dbtn" onclick="shiftDate(1)" aria-label="วันถัดไป" ${S.date === todayBE() ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-right"></i></button>
       </div>
       <div class="shifts" style="grid-template-columns:repeat(${shifts.length},1fr)">${shifts.map(chip).join('')}</div>
-      ${visits.length ? visits.map(visitHtml).join('') : `<p class="tiny muted" style="margin:.55rem .2rem 0"><i class="fa-solid fa-signature"></i> ยังไม่มีสุปสแกน QR เยี่ยมตึกเวรนี้</p>`}
+      ${visits.length ? visits.map(visitHtml).join('') : `<p class="tiny muted" style="margin:.55rem .2rem 0"><i class="fa-solid fa-signature"></i> ยังไม่มีผู้ตรวจการสแกน QR เยี่ยมตึกเวรนี้</p>`}
     </div>
     <div id="entryBody"></div>`;
   const body = $('#entryBody');
   if (isFuture) { body.innerHTML = `<div class="card empty"><i class="fa-regular fa-calendar"></i>ยังไม่ถึงวันที่เลือก</div>`; return; }
   if (!edit) {
-    const why = (d.supOnly || supOnly(ward)) ? 'หน่วยงานนี้สุปเป็นผู้บันทึกข้อมูล — ดูข้อมูลที่สุปบันทึกได้อย่างเดียว'
+    const why = (d.supOnly || supOnly(ward)) ? 'หน่วยงานนี้ผู้ตรวจการเป็นผู้บันทึกข้อมูล — ดูข้อมูลที่ผู้ตรวจการบันทึกได้อย่างเดียว'
       : d.mode === 'x' ? 'ตึกนี้ตั้งค่าให้ผู้ตรวจการเป็นผู้กรอกข้อมูล — ดูข้อมูลได้อย่างเดียว' : 'ดูข้อมูลได้อย่างเดียว (บันทึกได้เฉพาะเจ้าหน้าที่ของตึก)';
     body.innerHTML = `<div class="notice gold"><i class="fa-solid fa-eye"></i><div>${why}</div></div>` +
-      (entry ? detailCard('ข้อมูลที่ตึกลง', entry, type) : '') + (sup ? detailCard('ข้อมูลที่สุปบันทึก', sup, type) : '') +
+      (entry ? detailCard('ข้อมูลที่ตึกลง', entry, type) : '') + (sup ? detailCard('ข้อมูลที่ผู้ตรวจการบันทึก', sup, type) : '') +
       (!entry && !sup ? '<div class="card empty"><i class="fa-regular fa-folder-open"></i>ยังไม่มีข้อมูลของเวรนี้</div>' : '');
     return;
   }
@@ -865,12 +865,12 @@ async function renderEntry() {
   let notes = '';
   if (pend) notes += `<div class="notice gold"><i class="fa-solid fa-cloud-arrow-up"></i><div>เวรนี้บันทึกไว้ในเครื่องแล้ว กำลังรอส่งเข้าระบบ${pend.error ? ` — <b>ระบบไม่รับ:</b> ${esc(pend.error)}` : ''}${pend.photoDropped ? ' (รูปแนบเก็บในเครื่องไม่พอ กรุณาแนบใหม่เมื่อมีสัญญาณ)' : ''}</div></div>`;
   if (draft) notes += `<div class="notice gold"><i class="fa-solid fa-clock-rotate-left"></i><div>กู้คืนข้อมูลที่กรอกค้างไว้ (${esc(timeOf(draft.at) || '')}) <button class="linkbtn" onclick="discardDraft()">ล้างร่าง</button></div></div>`;
-  if (sup) notes += `<div class="notice green"><i class="fa-solid fa-user-shield"></i><div>สุปบันทึกเวรนี้ของตึกแล้ว — ข้อมูลที่ตึกแก้หลังจากนี้ สุปกด "ดึงข้อมูลที่ตึกลง" เพื่ออัปเดตได้</div></div>`;
+  if (sup) notes += `<div class="notice green"><i class="fa-solid fa-user-shield"></i><div>ผู้ตรวจการบันทึกเวรนี้ของตึกแล้ว — ข้อมูลที่ตึกแก้หลังจากนี้ ผู้ตรวจการกด "ดึงข้อมูลที่ตึกลง" เพื่ออัปเดตได้</div></div>`;
   const signed = signedOf(ward, S.date, S.shift), locked = lockedFor(ward, S.date, S.shift);
   const reqs = reqsOf(ward, S.date, S.shift), pendingReq = reqs.find(r => r['สถานะ'] === 'รอยืนยัน'), lastDone = reqs.find(r => r['สถานะ'] === 'ยืนยันแล้ว' || r['สถานะ'] === 'ไม่อนุมัติ');
-  if (locked) notes += `<div class="lockbar"><i class="fa-solid fa-lock"></i> <b>สุปลงชื่อรับรองเวรนี้แล้ว</b>${signed['สุปผู้เยี่ยม'] ? ` (${esc(signed['สุปผู้เยี่ยม'])} ${esc(timeOf(signed['ลงชื่อเมื่อ'] || signed['เวลาสแกน']))})` : ''}<br>
-      แก้ไขยอดผู้ป่วยหรือรายชื่อเจ้าหน้าที่ได้โดย <b>ส่งคำขอแก้ไข</b> ให้สุปหรือแอดมินยืนยันก่อน</div>`;
-  if (pendingReq) notes += `<div class="notice gold"><i class="fa-solid fa-hourglass-half"></i><div><b>รอสุป/แอดมินยืนยันคำขอแก้ไข</b> (ส่งเมื่อ ${esc(timeOf(pendingReq['ขอเมื่อ']))} โดย ${esc(pendingReq['ผู้ขอ'])})
+  if (locked) notes += `<div class="lockbar"><i class="fa-solid fa-lock"></i> <b>ผู้ตรวจการลงชื่อรับรองเวรนี้แล้ว</b>${signed['สุปผู้เยี่ยม'] ? ` (${esc(signed['สุปผู้เยี่ยม'])} ${esc(timeOf(signed['ลงชื่อเมื่อ'] || signed['เวลาสแกน']))})` : ''}<br>
+      แก้ไขยอดผู้ป่วยหรือรายชื่อเจ้าหน้าที่ได้โดย <b>ส่งคำขอแก้ไข</b> ให้ผู้ตรวจการหรือแอดมินยืนยันก่อน</div>`;
+  if (pendingReq) notes += `<div class="notice gold"><i class="fa-solid fa-hourglass-half"></i><div><b>รอผู้ตรวจการ/แอดมินยืนยันคำขอแก้ไข</b> (ส่งเมื่อ ${esc(timeOf(pendingReq['ขอเมื่อ']))} โดย ${esc(pendingReq['ผู้ขอ'])})
       <ul class="req-list">${Object.keys(pendingReq.changes || {}).map(h => `<li>${esc(h)}: ${esc(pendingReq.changes[h][0] || '-')} → <b>${esc(pendingReq.changes[h][1] || '-')}</b></li>`).join('')}</ul>
       <div class="tiny">ส่งคำขอใหม่จะแทนที่คำขอนี้</div></div></div>`;
   else if (lastDone && lastDone['สถานะ'] === 'ไม่อนุมัติ') notes += `<div class="notice red"><i class="fa-solid fa-circle-xmark"></i><div>คำขอแก้ไขล่าสุด<b>ไม่ได้รับอนุมัติ</b> โดย ${esc(lastDone['ผู้พิจารณา'])}${lastDone['หมายเหตุผู้พิจารณา'] ? ' — ' + esc(lastDone['หมายเหตุผู้พิจารณา']) : ''}</div></div>`;
@@ -887,8 +887,8 @@ async function renderEntry() {
 }
 function visitHtml(v) {
   const sig = isUrl(v['ลายเซ็นสุป']) ? directLink(v['ลายเซ็นสุป']) : '';
-  return `<div class="visit">${sig ? `<img class="sig" src="${esc(sig)}" alt="ลายเซ็นสุป" onclick="viewImg('${esc(sig)}')">` : '<div class="ico"><i class="fa-solid fa-qrcode"></i></div>'}
-    <div class="grow"><div style="font-weight:800;color:#6A4B10"><i class="fa-solid fa-user-shield"></i> สุปมาเยี่ยมตึก ${esc(timeOf(v['เวลาสแกน']))}</div>
+  return `<div class="visit">${sig ? `<img class="sig" src="${esc(sig)}" alt="ลายเซ็นผู้ตรวจการ" onclick="viewImg('${esc(sig)}')">` : '<div class="ico"><i class="fa-solid fa-qrcode"></i></div>'}
+    <div class="grow"><div style="font-weight:800;color:#6A4B10"><i class="fa-solid fa-user-shield"></i> ผู้ตรวจการมาเยี่ยมตึก ${esc(timeOf(v['เวลาสแกน']))}</div>
     <div class="small">${esc(v['สุปผู้เยี่ยม'] || '')}</div>
     <div class="tiny muted">${v['ลงชื่อเมื่อ'] ? 'ลงชื่อ ' + esc(timeOf(v['ลงชื่อเมื่อ'])) : 'สแกนแล้ว ยังไม่ลงชื่อ'}</div></div></div>`;
 }
@@ -1129,9 +1129,9 @@ async function saveEntry() {
         renderEntry();
       } else swal({ icon: 'error', title: 'บันทึกในเครื่องไม่ได้', text: 'พื้นที่ในเครื่องเต็ม กรุณาลองใหม่เมื่อมีสัญญาณ' });
     } else if (e.code === 'LOCKED') {
-      // สุปเพิ่งลงชื่อระหว่างที่กรอก: โหลดข้อมูลใหม่แล้วเสนอให้ส่งเป็นคำขอแก้ไข
+      // ผู้ตรวจการเพิ่งลงชื่อระหว่างที่กรอก: โหลดข้อมูลใหม่แล้วเสนอให้ส่งเป็นคำขอแก้ไข
       const p = bePart(date); await loadMonth(ward, p.y, p.m, true).catch(() => {});
-      const c = await swal({ icon: 'info', title: 'สุปลงชื่อรับรองเวรนี้แล้ว', text: 'ส่งการแก้ไขนี้เป็นคำขอให้สุปหรือแอดมินยืนยันไหม?', showCancelButton: true, confirmButtonText: 'ส่งคำขอแก้ไข', cancelButtonText: 'ยกเลิก' });
+      const c = await swal({ icon: 'info', title: 'ผู้ตรวจการลงชื่อรับรองเวรนี้แล้ว', text: 'ส่งการแก้ไขนี้เป็นคำขอให้ผู้ตรวจการหรือแอดมินยืนยันไหม?', showCancelButton: true, confirmButtonText: 'ส่งคำขอแก้ไข', cancelButtonText: 'ยกเลิก' });
       if (c.isConfirmed) { btn.disabled = false; return requestEdit(job); }
       renderEntry();
     } else swal({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: e.message });
@@ -1139,7 +1139,7 @@ async function saveEntry() {
 }
 async function requestEdit(job) {
   if (navigator.onLine === false) return swal({ icon: 'warning', title: 'ต้องมีสัญญาณ', text: 'การส่งคำขอแก้ไขต้องเชื่อมต่อระบบ กรุณาลองใหม่เมื่อมีสัญญาณ' });
-  const r = await Swal.fire({ title: 'ส่งคำขอแก้ไข', input: 'textarea', inputLabel: 'เหตุผลที่ขอแก้ไข (สุป/แอดมินจะเห็นข้อความนี้)', inputPlaceholder: 'เช่น นับยอดผู้ป่วยผิด รับย้ายเพิ่ม 1 ราย',
+  const r = await Swal.fire({ title: 'ส่งคำขอแก้ไข', input: 'textarea', inputLabel: 'เหตุผลที่ขอแก้ไข (ผู้ตรวจการ/แอดมินจะเห็นข้อความนี้)', inputPlaceholder: 'เช่น นับยอดผู้ป่วยผิด รับย้ายเพิ่ม 1 ราย',
     showCancelButton: true, confirmButtonText: 'ส่งคำขอ', cancelButtonText: 'ยกเลิก', confirmButtonColor: '#165A37', inputValidator: v => !String(v || '').trim() && 'กรุณาระบุเหตุผล' });
   if (!r.isConfirmed) return;
   const btn = $('#btnSave'); if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> กำลังส่ง...'; }
@@ -1149,7 +1149,7 @@ async function requestEdit(job) {
     const req = await api('wardEditRequest', { ward: job.ward, date: job.date, shift: job.shift, record: rec, reason: r.value.trim() });
     const mm = monthOf(job.date); if (mm) { (mm.data.requests = (mm.data.requests || []).filter(x => !(x['คีย์ตึกเวร'] === req['คีย์ตึกเวร'] && x['สถานะ'] === 'รอยืนยัน'))).push(req); }
     lsDel(draftKey()); S.photo = null;
-    swal({ icon: 'success', title: 'ส่งคำขอแก้ไขแล้ว', text: 'รอสุปหรือแอดมินยืนยัน — การ์ดของตึกจะกะพริบในหน้าบันทึกข้อมูลรายวันของสุป', timer: 2600, showConfirmButton: false });
+    swal({ icon: 'success', title: 'ส่งคำขอแก้ไขแล้ว', text: 'รอผู้ตรวจการหรือแอดมินยืนยัน — การ์ดของตึกจะกะพริบในหน้าบันทึกข้อมูลรายวันของผู้ตรวจการ', timer: 2600, showConfirmButton: false });
   } catch (e) { swal({ icon: 'error', title: 'ส่งคำขอไม่สำเร็จ', text: e.message }); }
   finally { if (btn) btn.disabled = false; renderEntry(); }
 }
@@ -1202,10 +1202,10 @@ async function renderHistory(force) {
       return `<button class="hrow" onclick="openShift('${be}','${s}')">
         <span class="sh ${SHIFT_CLS[s]}">${SHIFT_SHORT[s]}</span>
         <span class="grow small">${q ? '<span class="tag gold"><i class="fa-solid fa-cloud-arrow-up"></i> รอส่ง</span>' : e ? `<span class="tag green"><i class="fa-solid fa-check"></i> ตึกลงแล้ว</span>` : '<span class="tag gray">ตึกยังไม่ลง</span>'}
-          ${su ? ' <span class="tag"><i class="fa-solid fa-user-shield"></i> สุปบันทึก</span>' : ''}
-          ${e && vs.some(v => String(v['ลายเซ็นสุป'] || '').trim()) ? ' <span class="tag gold"><i class="fa-solid fa-lock"></i> สุปรับรอง</span>' : ''}
+          ${su ? ' <span class="tag"><i class="fa-solid fa-user-shield"></i> ผู้ตรวจการบันทึก</span>' : ''}
+          ${e && vs.some(v => String(v['ลายเซ็นสุป'] || '').trim()) ? ' <span class="tag gold"><i class="fa-solid fa-lock"></i> ผู้ตรวจการรับรอง</span>' : ''}
           ${(data.requests || []).some(r => wardKey(r['หน่วยงาน']) === wardKey(ward) && sameShift(r['ID เวร'], be, s) && r['สถานะ'] === 'รอยืนยัน') ? ' <span class="tag gold"><i class="fa-solid fa-hourglass-half"></i> รอยืนยันแก้ไข</span>' : ''}
-          ${vs.length ? `<div class="tiny" style="color:#7A5614;margin-top:.2rem"><i class="fa-solid fa-signature"></i> ${esc(vs[0]['สุปผู้เยี่ยม'] || 'สุป')} ${esc(timeOf(vs[0]['เวลาสแกน']))}</div>` : ''}</span>
+          ${vs.length ? `<div class="tiny" style="color:#7A5614;margin-top:.2rem"><i class="fa-solid fa-signature"></i> ${esc(vs[0]['สุปผู้เยี่ยม'] || 'ผู้ตรวจการ')} ${esc(timeOf(vs[0]['เวลาสแกน']))}</div>` : ''}</span>
         ${sig ? `<img class="sig-mini" src="${esc(directLink(sig['ลายเซ็นสุป']))}" alt="">` : ''}
         <span class="val">${esc(val)}</span></button>`;
     }).join('');
@@ -1222,8 +1222,8 @@ async function renderHistory(force) {
       </div>
       <div class="tiles" style="margin-top:.8rem">
         <div class="tile"><b>${done}<small style="font-size:.7em;color:var(--muted)">/${expected}</small></b><span>เวรที่ตึกลงแล้ว</span></div>
-        <div class="tile"><b>${sups.length}</b><span>เวรที่สุปบันทึก</span></div>
-        <div class="tile"><b>${vCount}</b><span>สุปเยี่ยม+ลงชื่อ</span></div>
+        <div class="tile"><b>${sups.length}</b><span>เวรที่ผู้ตรวจการบันทึก</span></div>
+        <div class="tile"><b>${vCount}</b><span>ผู้ตรวจการเยี่ยม+ลงชื่อ</span></div>
       </div>
     </div>
     ${html ? `<div class="hist-grid">${html}</div>` : '<div class="card empty"><i class="fa-regular fa-calendar"></i>ยังไม่มีข้อมูลในเดือนนี้</div>'}`;
@@ -1240,7 +1240,7 @@ function openShift(be, s) { S.date = be; S.shift = s; S.photo = null; go('entry'
 const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
 const fmt = (n, d) => (Math.round(n * Math.pow(10, d || 0)) / Math.pow(10, d || 0)).toLocaleString('th-TH');
 const NON_NUM = ['หมายเหตุ', 'แนบรูป', 'แพทย์', 'เวร EKG', 'เวลา', 'ช่วยงานตึก'];
-/** ข้อมูลของเวร: ใช้ที่ตึกลงก่อน ถ้าไม่มีใช้ที่สุปบันทึก */
+/** ข้อมูลของเวร: ใช้ที่ตึกลงก่อน ถ้าไม่มีใช้ที่ผู้ตรวจการบันทึก */
 function shiftRow(data, type, ward, date, shift) {
   const e = findIn(data[type], ward, date, shift); if (e) return { row: e, src: 'ward' };
   const s2 = findIn(data['sup' + type], ward, date, shift); return s2 ? { row: s2, src: 'sup' } : null;
@@ -1288,8 +1288,8 @@ async function renderDashDay() {
     if (r) dayItems.push({ row: r.row, date: S.dDate, shift: sh });
     if (sig) signedN++;
     const head = `<div class="row between wrap" style="gap:.4rem;margin-bottom:.45rem"><div class="row" style="gap:.4rem"><span class="sh ${SHIFT_CLS[sh]}" style="padding:.15rem .6rem;border-radius:10px;font-weight:800">${esc(sh)}</span>
-      ${r ? (r.src === 'ward' ? '<span class="tag green">ตึกลง</span>' : '<span class="tag">สุปบันทึก</span>') : '<span class="tag gray">ยังไม่มีข้อมูล</span>'}
-      ${sig ? '<span class="tag gold"><i class="fa-solid fa-lock"></i> สุปรับรอง</span>' : ''}</div>
+      ${r ? (r.src === 'ward' ? '<span class="tag green">ตึกลง</span>' : '<span class="tag">ผู้ตรวจการบันทึก</span>') : '<span class="tag gray">ยังไม่มีข้อมูล</span>'}
+      ${sig ? '<span class="tag gold"><i class="fa-solid fa-lock"></i> ผู้ตรวจการรับรอง</span>' : ''}</div>
       ${sig ? `<span class="tiny" style="color:#7A5614"><i class="fa-solid fa-signature"></i> ${esc(sig['สุปผู้เยี่ยม'] || '')} ${esc(timeOf(sig['เวลาสแกน']))}</span>` : ''}</div>`;
     if (!r) return `<div class="shift-card">${head}<div class="muted small">ยังไม่ได้ลงข้อมูลเวรนี้</div></div>`;
     filled++;
@@ -1320,7 +1320,7 @@ async function renderDashDay() {
           <input type="date" value="${beToIso(S.dDate)}" max="${beToIso(todayBE())}" onchange="if(this.value){S.dDate=isoToBe(this.value);renderDashDay()}"></label>
         <button class="dbtn" onclick="dashDayMove(1)" aria-label="วันถัดไป" ${S.dDate === todayBE() ? 'disabled style="opacity:.35"' : ''}><i class="fa-solid fa-chevron-right"></i></button>
       </div>
-      <p class="tiny muted" style="margin:.6rem 0 0">ลงข้อมูลแล้ว ${filled}/${shifts.length} เวร • สุปลงชื่อ ${signedN} เวร • บุคลากร ${staffN} คน-เวร</p>
+      <p class="tiny muted" style="margin:.6rem 0 0">ลงข้อมูลแล้ว ${filled}/${shifts.length} เวร • ผู้ตรวจการลงชื่อ ${signedN} เวร • บุคลากร ${staffN} คน-เวร</p>
     </div>${dayItems.length ? statCardsHtml(statsOf(dayItems, type, ward), type) : ''}<h3 class="sc-h" style="margin:.4rem .2rem .5rem"><i class="fa-solid fa-clock"></i> รายละเอียดแต่ละเวร</h3><div class="shift-grid">${cards}</div>`;
 }
 function dashDayMove(n) { let d = addDays(S.dDate, n); if (beNum(d) > beNum(todayBE())) d = todayBE(); S.dDate = d; renderDashDay(); }
@@ -1437,7 +1437,7 @@ async function renderDashRange() {
   $('#drOut').innerHTML = drCompute(ward, type, shifts, sel, data);
 }
 
-// ---------- การ์ดสถิติแบบหน้าสุป (เฉพาะยอดของตึก) ----------
+// ---------- การ์ดสถิติแบบหน้าผู้ตรวจการ (เฉพาะยอดของตึก) ----------
 const O2_KEYS = [
   { k: 'On Respirator', re: /^on\s*respirator$/i, icon: 'fa-lungs-virus', c: 'red' },
   { k: 'On HFNC', re: /^on\s*hfnc$/i, icon: 'fa-wind', c: 'orange' },
@@ -1540,10 +1540,10 @@ function drCompute(ward, type, shifts, sel, data) {
   });
   const isIPD = type === 'IPD', pct = slots ? Math.round(filled / slots * 100) : 0;
   const head = `<div class="card"><div class="kpis">
-    <div class="kpi"><b>${pct}%</b><span>เวรที่มีข้อมูล</span><small>${filled}/${slots} เวร (ตึกลง ${fromWard} • สุป ${fromSup})</small></div>
+    <div class="kpi"><b>${pct}%</b><span>เวรที่มีข้อมูล</span><small>${filled}/${slots} เวร (ตึกลง ${fromWard} • ผู้ตรวจการ ${fromSup})</small></div>
     <div class="kpi"><b>${isIPD ? fmt(maxMain) : (nMain ? fmt(sumMain / nMain, 1) : '-')}</b><span>${isIPD ? 'ยอดผู้ป่วยสูงสุดต่อเวร' : 'ผู้รับบริการเฉลี่ยต่อเวร'}</span></div>
     <div class="kpi"><b>${isIPD ? (sumRN ? fmt(sumMainRN / sumRN, 1) + ' : 1' : '-') : Object.keys(people).length}</b><span>${isIPD ? 'ผู้ป่วยต่อ RN 1 คน' : 'บุคลากรที่ขึ้นเวร (คน)'}</span></div>
-    <div class="kpi"><b>${signed}</b><span>สุปเยี่ยม+ลงชื่อ</span><small>ครั้ง</small></div></div></div>`;
+    <div class="kpi"><b>${signed}</b><span>ผู้ตรวจการเยี่ยม+ลงชื่อ</span><small>ครั้ง</small></div></div></div>`;
   const maxBar = Math.max(1, ...perMonth.map(x => isIPD ? x.avg : x.sum));
   const monthBars = perMonth.length > 1 ? `<div class="card"><h3><i class="fa-solid fa-calendar-days" style="color:var(--goldd)"></i> ${isIPD ? 'ยอดผู้ป่วยเฉลี่ยต่อเวร รายเดือน' : 'ผู้รับบริการรวม รายเดือน'}</h3>
     <div class="bars">${perMonth.map(x => { const v = isIPD ? x.avg : x.sum; return `<div class="bar-row"><span>${monthLabel(x.o)}</span><div class="track"><div class="fill" style="width:${v / maxBar * 100}%"></div></div><span class="v">${x.filled ? fmt(v, isIPD ? 1 : 0) : '-'}</span></div>
@@ -1610,7 +1610,7 @@ function editStaff(id) {
   openSheet(s ? 'แก้ไขรายชื่อ' : 'เพิ่มบุคลากรของตึก ' + esc(S.ward),
     `<div class="fld"><label>ชื่อ-นามสกุล</label><input class="ipt" id="stName" value="${esc(s ? s.name : '')}" placeholder="ไม่ต้องใส่คำนำหน้า"></div>
      <div class="fld" style="margin-top:.7rem"><label>ตำแหน่ง</label><select class="ipt" id="stPos">${POSITIONS.map(p => `<option ${s && s.pos === p ? 'selected' : ''}>${p}</option>`).join('')}</select></div>
-     <p class="tiny muted" style="margin-top:.7rem">ชื่อจะบันทึกลงชีต HR ของตึก ${esc(S.ward)} และใช้เลือกในฟอร์มของทั้งตึกและสุป</p>`,
+     <p class="tiny muted" style="margin-top:.7rem">ชื่อจะบันทึกลงชีต HR ของตึก ${esc(S.ward)} และใช้เลือกในฟอร์มของทั้งตึกและผู้ตรวจการ</p>`,
     `<button class="btn btn-line" onclick="closeSheet()">ยกเลิก</button><button class="btn btn-green" style="flex:1" onclick="submitStaff('${s ? esc(s.id) : ''}')"><i class="fa-solid fa-floppy-disk"></i> บันทึก</button>`);
 }
 async function submitStaff(id) {
@@ -1633,7 +1633,7 @@ function openAccount() {
   openSheet('บัญชีของฉัน', `
     <div class="row" style="gap:.75rem;margin-bottom:.8rem"><div class="avatar" style="width:3rem;height:3rem">${(S.prof && S.prof.pictureUrl) ? `<img src="${esc(S.prof.pictureUrl)}" alt="">` : '<i class="fa-solid fa-user"></i>'}</div>
       <div class="grow"><b>${esc((u && u.name) || (S.prof && S.prof.displayName) || '')}</b><div class="tiny muted">LINE: ${esc((S.prof && S.prof.displayName) || '-')}</div>
-      <div class="row wrap" style="gap:.3rem;margin-top:.25rem">${roles().map(r => `<span class="tag green">${esc(r)}</span>`).join('')}${(u && u.wards || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div></div></div>
+      <div class="row wrap" style="gap:.3rem;margin-top:.25rem">${roles().map(r => `<span class="tag green">${esc(r === 'สุป' ? 'พยาบาลตรวจการ' : r)}</span>`).join('')}${(u && u.wards || []).map(w => `<span class="tag">${esc(w)}</span>`).join('')}</div></div></div>
     <div class="fld"><label>ขนาดตัวอักษร</label><div class="row" style="gap:.4rem">
       <button class="fchip ${gx ? '' : 'on'}" onclick="setFont('y')" aria-label="ตัวอักษรขนาดปกติ"><span style="font-size:12px;line-height:1">A</span></button><button class="fchip ${gx ? 'on' : ''}" onclick="setFont('x')" aria-label="ตัวอักษรใหญ่"><span style="font-size:19px;line-height:1">A</span></button></div></div>
     <div style="display:grid;gap:.5rem;margin-top:1rem">
