@@ -1047,7 +1047,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
   body.lux .lx-kicker{font-size:9px;letter-spacing:.26em;}
   body.lux .lx-brand{gap:9px;}
 }
-  /* ===================== ขนาดตัวอักษร: Gen Y up (พอดีจอ) / Gen X (ตัวใหญ่) ===================== */
+  /* ===================== ขนาดตัวอักษร: A เล็ก (พอดีจอ) / A ใหญ่ (class gen-x) ===================== */
   @media (max-width:640px){:root{font-size:15px;}}
   :root.gen-x{font-size:18.5px;}
   @media (max-width:640px){:root.gen-x{font-size:18px;}}
@@ -1351,8 +1351,8 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
           </button>
         </div>
         <div class="gen-toggle ml-auto flex-shrink-0" role="group" aria-label="ขนาดตัวอักษร">
-          <button type="button" data-mode="y" onclick="setFontMode('y')" title="ตัวอักษรพอดีจอมือถือ"><i class="fa-solid fa-mobile-screen"></i> Gen Y up</button>
-          <button type="button" data-mode="x" onclick="setFontMode('x')" title="ตัวอักษรใหญ่ อ่านง่าย"><i class="fa-solid fa-glasses"></i> Gen X</button>
+          <button type="button" data-mode="y" onclick="setFontMode('y')" title="ตัวอักษรขนาดปกติ" aria-label="ตัวอักษรขนาดปกติ"><span style="font-size:12px;line-height:1">A</span></button>
+          <button type="button" data-mode="x" onclick="setFontMode('x')" title="ตัวอักษรใหญ่ อ่านง่าย" aria-label="ตัวอักษรใหญ่"><span style="font-size:19px;line-height:1">A</span></button>
         </div>
         </div>
         
@@ -2051,7 +2051,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     }
 
     // =====================================================================
-    // 🔠 ขนาดตัวอักษร: Gen Y up = พอดีจอมือถือ / Gen X = ตัวใหญ่ อ่านง่าย (จำค่าไว้ในเครื่อง)
+    // 🔠 ขนาดตัวอักษร: A เล็ก = พอดีจอมือถือ / A ใหญ่ = อ่านง่าย (จำค่าไว้ในเครื่อง)
     // =====================================================================
     function fontMode() { try { return localStorage.getItem('supv:font') === 'x' ? 'x' : 'y'; } catch (e) { return 'y'; } }
     function setFontMode(m) {
@@ -2076,17 +2076,17 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
     // หน้าตึก (ward.html) เปิดใช้ได้ตลอด • ปุ่ม "ดึงข้อมูลที่ตึกลง" ในฟอร์มสุปเปิดพร้อมสวิตช์สแกน QR เยี่ยมตึก
     function wardPullOn() { const st = AUTH.me && AUTH.me.settings; return !!(st && (st.wardPull || st.qr)); }
     const WARD_PAGE = 'ward.html';
-    // โหมดกรอกข้อมูลรายตึก: 'y' = Gen Y ตึกกรอกเอง (ค่าเริ่มต้น) / 'x' = Gen X สุปกรอกให้
+    // โหมดกรอกข้อมูลรายตึก: 'y' = ตึกกรอกเอง (ค่าเริ่มต้น) / 'x' = สุปกรอกให้
     function wardMode(ward) { const m = (AUTH.me && AUTH.me.settings && AUTH.me.settings.wardModes) || {}; return m[String(ward || '').trim()] === 'x' ? 'x' : 'y'; }
     function wardCantEdit(ward) { return !!myUser() && !hasRole('แอดมิน') && !hasRole('สุป') && hasRole('ตึก') && wardMode(ward) === 'x'; }
-    function modeChipHtml(ward) { return wardMode(ward) === 'x' ? '<div class="mode-chip" title="สุปเป็นผู้กรอกข้อมูลให้"><i class="fa-solid fa-user-nurse"></i> Gen X • สุปกรอก</div>' : ''; }
+    function modeChipHtml(ward) { return wardMode(ward) === 'x' ? '<div class="mode-chip" title="สุปเป็นผู้กรอกข้อมูลให้"><i class="fa-solid fa-user-nurse"></i> สุปกรอกให้</div>' : ''; }
     function showRecordReadOnly(sheet, idx, ward) {
       const row = idx !== null && idx !== undefined ? (globalData.tables[sheet] || [])[idx] : null;
       const rows = row ? Object.keys(row).filter(k => !['Code', 'ID'].includes(k) && String(row[k] ?? '').trim() !== '' && String(row[k]) !== '0')
         .map(k => `<div class="flex justify-between gap-3 py-1 border-b border-slate-100"><span class="text-slate-500">${esc(k)}</span><b class="text-right">${esc(row[k])}</b></div>`).join('') : '';
       Swal.fire({
         title: `ตึก ${esc(ward)}`, width: 560,
-        html: `<div class="text-sm text-left"><div class="p-2 mb-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-user-nurse"></i> ตึกนี้ใช้โหมด <b>Gen X</b> — สุปเป็นผู้กรอกข้อมูลให้ ตึกดูข้อมูลได้อย่างเดียว</div>${rows || '<div class="text-center text-slate-400 py-4">สุปยังไม่ได้กรอกข้อมูลเวรนี้</div>'}</div>`,
+        html: `<div class="text-sm text-left"><div class="p-2 mb-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800"><i class="fa-solid fa-user-nurse"></i> ตึกนี้ตั้งค่าให้ <b>สุปเป็นผู้กรอกข้อมูล</b> ตึกดูข้อมูลได้อย่างเดียว</div>${rows || '<div class="text-center text-slate-400 py-4">สุปยังไม่ได้กรอกข้อมูลเวรนี้</div>'}</div>`,
         confirmButtonText: 'ปิด'
       });
     }
@@ -2860,10 +2860,10 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
               <button type="button" onclick="copyText(wardPageUrl())" aria-label="คัดลอกลิงก์"><i class="fa-regular fa-copy"></i></button></div>
             <p class="text-xs text-slate-500 mb-1"><b>หน่วยงานที่ขึ้นต้นด้วย OPD และเวรเปล</b> สุปเป็นผู้บันทึกเสมอ ตึกดูข้อมูลได้อย่างเดียว</p>
             <p class="text-xs text-slate-500 mb-1"><b>จำนวนเวร</b> = เวรที่ตึกลงข้อมูลเองในหน้าตึก (3 เวร = เช้า บ่าย ดึก • 2 เวร = เช้า บ่าย) ค่าเริ่มต้น IPD 3 เวร / OPD 2 เวร</p>
-            <p class="text-xs text-slate-500 mb-3"><b>Gen Y</b> = ตึกกรอกยอดเองผ่านโทรศัพท์ • <b>Gen X</b> = สุปเป็นผู้กรอกให้ (ตึกดูได้อย่างเดียว) • ตอนนี้ Gen X ${nX} ตึก / Gen Y ${wards.length - nX} ตึก</p>
+            <p class="text-xs text-slate-500 mb-3"><b>ตึกกรอกเอง</b> = ตึกกรอกยอดผ่านโทรศัพท์ • <b>สุปกรอกให้</b> = ตึกดูได้อย่างเดียว • ตอนนี้สุปกรอกให้ ${nX} ตึก / ตึกกรอกเอง ${wards.length - nX} ตึก</p>
             <div class="flex flex-wrap gap-2 mb-3">
-              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('y')"><i class="fa-solid fa-mobile-screen"></i> ทุกตึก Gen Y</button>
-              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('x')"><i class="fa-solid fa-user-nurse"></i> ทุกตึก Gen X</button>
+              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('y')"><i class="fa-solid fa-mobile-screen"></i> ทุกตึกกรอกเอง</button>
+              <button type="button" class="rd-allpass" style="margin-left:0" onclick="draftAllWards('x')"><i class="fa-solid fa-user-nurse"></i> สุปกรอกให้ทุกตึก</button>
             </div>
             <div class="mode-list">${wards.map((w, i) => { const m = d.wardModes[w], n = d.wardShifts[w];
               const changed = ((saved.wardModes || {})[w] === 'x' ? 'x' : 'y') !== m || (((saved.wardShifts || {})[w] === 2) ? 2 : 3) !== n;
@@ -2871,7 +2871,7 @@ body.lux #modalContent .border-t,body.lux #modalContent .border-b{border-color:#
               return `<div class="mode-item${changed ? ' changed' : ''}"><b>${esc(w)}</b>
                 <span class="flex flex-wrap gap-1 justify-end">
                 <span class="set-seg" title="จำนวนเวรที่ตึกลงข้อมูล"><button type="button" class="${n === 3 ? 'on' : ''}" onclick="draftShifts(${i}, 3)">3 เวร</button><button type="button" class="${n === 2 ? 'on' : ''}" onclick="draftShifts(${i}, 2)">2 เวร</button></span>
-                <span class="set-seg"><button type="button" class="${m === 'x' ? 'on x' : ''}" onclick="draftWard(${i}, 'x')">Gen X สุปกรอก</button><button type="button" class="${m === 'y' ? 'on' : ''}" onclick="draftWard(${i}, 'y')">Gen Y ตึกกรอก</button></span></span></div>`; }).join('')}</div>
+                <span class="set-seg"><button type="button" class="${m === 'x' ? 'on x' : ''}" onclick="draftWard(${i}, 'x')">สุปกรอกให้</button><button type="button" class="${m === 'y' ? 'on' : ''}" onclick="draftWard(${i}, 'y')">ตึกกรอกเอง</button></span></span></div>`; }).join('')}</div>
           </section>
 
           <section class="rd-sec">
